@@ -1,29 +1,29 @@
 # Roadmap
 
-## Role
+## Vai trò
 
-The roadmap gives a **time-phased view** of what the product will deliver and when. It sequences epics and PRDs into releases or horizons so stakeholders can see priorities and dependencies at a glance.
+Roadmap cho thấy **góc nhìn theo từng giai đoạn thời gian** về việc sản phẩm sẽ bàn giao cái gì và khi nào. Nó sắp xếp các Epic và PRD thành các đợt phát hành hoặc các mốc thời gian (horizon), để các bên liên quan thấy được ưu tiên và phụ thuộc chỉ trong một cái nhìn.
 
-> VI: Roadmap cho thấy lộ trình theo thời gian: cái gì sẽ ra mắt và khi nào.
+> EN: The roadmap gives a time-phased view of what the product will deliver and when.
 
-## What goes here
+## Chứa gì
 
-- Now / Next / Later boards, quarterly roadmaps, or release timelines.
-- Theme-based or outcome-based sequencing tied to PRDs and epics.
+- Bảng Now / Next / Later (Hiện tại / Tiếp theo / Sau này), roadmap theo quý, hoặc lịch trình phát hành.
+- Sắp xếp trình tự theo chủ đề (theme) hoặc theo kết quả (outcome), gắn với PRD và Epic.
 
-## Naming convention
+## Quy ước đặt tên
 
-`ROADMAP-<scope>.md` — e.g. `ROADMAP-2026-Q1.md` or `ROADMAP-novaapp-wallet.md`.
+`ROADMAP-<scope>.md` — ví dụ `ROADMAP-2026-Q1.md` hoặc `ROADMAP-novaapp-wallet.md`.
 
-## Traceability
+## Truy vết (Upstream/Downstream)
 
-- **Upstream:** **PRDs** in [`../prd/`](../prd/README.md) and business goals from BRDs.
-- **Downstream:** Informs **Epics** in [`../../04-delivery/epics/`](../../04-delivery/epics/README.md).
+- **Upstream (phía trước):** **PRD** trong [`../prd/`](../prd/README.md) và các mục tiêu kinh doanh từ BRD.
+- **Downstream (phía sau):** Cung cấp thông tin cho **Epic** trong [`../../04-delivery/epics/`](../../04-delivery/epics/README.md).
 
 ## Template
 
-No template — roadmaps are best kept as a simple table or Now/Next/Later list. Include `id`, `title`, `status`, `owner`, `updated` frontmatter.
+Không có template — roadmap nên giữ ở dạng bảng đơn giản hoặc danh sách Now/Next/Later. Hãy gắn frontmatter (siêu dữ liệu ở đầu tệp) `id`, `title`, `status`, `owner`, `updated`.
 
-## Owner
+## Người sở hữu
 
-**Product Manager**.
+**Quản lý Sản phẩm / Product Manager**.

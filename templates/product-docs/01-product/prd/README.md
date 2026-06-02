@@ -1,31 +1,31 @@
 # PRD — Product Requirements Documents
 
-## Role
+## Vai trò
 
-A PRD is the **authoritative product specification**: it defines the product's overview, problem, goals and non-goals, personas, requirement summary, and success metrics. It is the source from which precise functional and non-functional requirements are derived.
+Một PRD (Product Requirements Document — tài liệu yêu cầu sản phẩm) là **đặc tả sản phẩm chính thức**: nó định nghĩa tổng quan, vấn đề, mục tiêu và phi-mục-tiêu (non-goals), persona (chân dung người dùng đại diện), tóm tắt yêu cầu và chỉ số thành công của sản phẩm. Đây là nguồn để dẫn xuất các yêu cầu functional (chức năng) và non-functional (phi chức năng) một cách chính xác.
 
-> VI: PRD là đặc tả sản phẩm chính thức, là nguồn để dẫn xuất các yêu cầu chức năng và phi chức năng.
+> EN: A PRD is the authoritative product specification from which precise requirements are derived.
 
-## What goes here
+## Chứa gì
 
-- One PRD per product or major feature.
-- Overview, problem, goals/non-goals, personas, requirements summary, success metrics, and links to FRs.
+- Mỗi sản phẩm hoặc tính năng lớn có một PRD.
+- Tổng quan, vấn đề, mục tiêu/phi-mục-tiêu, persona, tóm tắt yêu cầu, chỉ số thành công và liên kết tới các FR.
 
-## Naming convention
+## Quy ước đặt tên
 
-`PRD-001-short-slug.md` — e.g. `PRD-001-novaapp-wallet-topup.md`.
+`PRD-001-short-slug.md` — ví dụ `PRD-001-novaapp-wallet-topup.md`.
 
-## Traceability
+## Truy vết (Upstream/Downstream)
 
-- **Upstream:** **BRD** in [`../../00-discovery/brd/`](../../00-discovery/brd/README.md) and brief in [`../product-brief/`](../product-brief/README.md).
-- **Downstream:** Feeds **Functional Requirements** in [`../../02-requirements/functional/`](../../02-requirements/functional/README.md) and **Non-Functional Requirements** in [`../../02-requirements/non-functional/`](../../02-requirements/non-functional/README.md).
+- **Upstream (phía trước):** **BRD** trong [`../../00-discovery/brd/`](../../00-discovery/brd/README.md) và brief trong [`../product-brief/`](../product-brief/README.md).
+- **Downstream (phía sau):** Cấp nguồn cho **Functional Requirements (yêu cầu chức năng)** trong [`../../02-requirements/functional/`](../../02-requirements/functional/README.md) và **Non-Functional Requirements (yêu cầu phi chức năng)** trong [`../../02-requirements/non-functional/`](../../02-requirements/non-functional/README.md).
 
-Chain position: `BRD → **PRD** → FR/NFR → Epic → User Story → Test`.
+Vị trí trong chuỗi: `BRD → **PRD** → FR/NFR → Epic → User Story → Test`.
 
 ## Template
 
 [`_TEMPLATE-prd.md`](_TEMPLATE-prd.md)
 
-## Owner
+## Người sở hữu
 
-**Product Manager**.
+**Quản lý Sản phẩm / Product Manager**.

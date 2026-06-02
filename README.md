@@ -1,75 +1,102 @@
-<!-- Language: [English](README.md) | [Tiếng Việt](README.vi.md) -->
+<!-- Ngôn ngữ: [Tiếng Việt](README.md) | [English](README.en.md) -->
 
 # docs-as-code-kit
 
-> A teaching kit **and** installable tools, agents, and skills for adopting **Documentation-as-Code** in product teams — Claude Code first, with best-effort Cursor & Codex support.
+> Bộ **giáo cụ** kèm **công cụ, agent, skill cài được** để áp dụng **Documentation-as-Code** (tài liệu hoá như mã nguồn) cho đội sản phẩm — ưu tiên Claude Code, hỗ trợ best-effort Cursor & Codex.
 
 [![License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
 [![Content: CC BY 4.0](https://img.shields.io/badge/Content-CC--BY--4.0-lightgrey.svg)](LICENSE-CONTENT)
 [![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-plugin-7C3AED.svg)](.claude-plugin/plugin.json)
 
-**English** | [Tiếng Việt](README.vi.md)
+**Tiếng Việt** | [English](README.en.md)
 
 ---
 
-## What is this?
+## Đây là gì?
 
-`docs-as-code-kit` is a **reference implementation that teaches by example**. The repository is itself a working demonstration of Documentation-as-Code: its structure, commit history, pull-request flow, and CI are part of the lesson.
+`docs-as-code-kit` là một **bản triển khai mẫu dạy bằng ví dụ**. Bản thân repo này là một minh hoạ chạy được của Documentation-as-Code: cấu trúc thư mục, lịch sử commit, luồng pull request (PR) và CI đều là nội dung bài học.
 
-It serves two purposes at once:
+Phục vụ hai mục đích cùng lúc:
 
-1. **A teaching artifact** — for onboarding a 20–40 person team to docs-as-code practices.
-2. **Installable tooling** — skills, agents, and commands you can install into Claude Code (and adapt to Cursor/Codex) to actually *do* docs-as-code.
+1. **Giáo cụ** — đào tạo một đội 20–40 người về thực hành docs-as-code.
+2. **Công cụ cài được** — skill, agent, command cài vào Claude Code (và chuyển đổi cho Cursor/Codex) để thực sự *làm* docs-as-code.
 
-## Quick start (Claude Code)
+> **Ngôn ngữ:** Tiếng Việt là ngôn ngữ chính. Thuật ngữ kỹ thuật giữ tiếng Anh, giải thích trong ngoặc lần đầu. Bản English: [README.en.md](README.en.md).
+
+---
+
+## 🚀 Bắt đầu từ đâu? (lộ trình học)
+
+Chọn theo nhu cầu của bạn:
+
+| Bạn là... | Đi đường này |
+|---|---|
+| **Mới với docs-as-code** | Đọc [5 bài học nền tảng](docs/lessons/) theo thứ tự 1 → 5 |
+| **Muốn áp dụng ngay vào dự án** | Copy [`templates/product-docs/`](templates/product-docs/) vào `docs/` của repo bạn |
+| **Muốn cài công cụ vào Claude Code** | Xem [Cài đặt nhanh](#cài-đặt-nhanh-claude-code) bên dưới |
+| **Muốn hiểu toàn repo** | Mỗi thư mục có `README.md` mô tả vai trò — cứ mở thư mục là hiểu |
+
+### Lộ trình 5 bài học nền tảng (Track A)
+
+| # | Bài học | Nội dung |
+|---|---|---|
+| 1 | [Tại sao Docs-as-Code](docs/lessons/fundamentals/lesson-1-tai-sao-docs-as-code.md) | Nguyên lý + 4 thói quen + bối cảnh super-app/mini-app |
+| 2 | [Viết bằng Markdown](docs/lessons/fundamentals/lesson-2-viet-bang-markdown.md) | Authoring, frontmatter, diagram-as-code |
+| 3 | [Kiến trúc tài liệu & Traceability](docs/lessons/fundamentals/lesson-3-kien-truc-tai-lieu-traceability.md) | BRD → PRD → FR → User Story → Test |
+| 4 | [Git & Pull Request cho docs](docs/lessons/fundamentals/lesson-4-git-pull-request.md) | Cộng tác, review docs như code |
+| 5 | [Tự động hoá & Mở rộng](docs/lessons/fundamentals/lesson-5-tu-dong-hoa-mo-rong.md) | CI/CD, docs site, rollout đội |
+
+> **Track B — Agentic Workflow** (dùng AI agent với docs-as-code): sắp ra mắt.
+
+---
+
+## Cài đặt nhanh (Claude Code)
 
 ```bash
-# Add the marketplace, then install the plugin
+# Thêm marketplace rồi cài plugin
 /plugin marketplace add leduykhuong-daniel/OSS-docs-as-code-kit
 /plugin install docs-as-code-kit
 ```
 
-Or clone and explore the structure directly:
+Hoặc clone về xem cấu trúc trực tiếp:
 
 ```bash
 git clone https://github.com/leduykhuong-daniel/OSS-docs-as-code-kit.git
 ```
 
-## What's inside
+## Bên trong có gì
 
-| Path | What it is |
-|------|------------|
-| `skills/` | **Source of truth** — Claude Code `SKILL.md` files (the docs-as-code lessons & tools) |
-| `commands/` | Slash commands |
-| `agents/` | Subagents |
-| `AGENTS.md` | Cross-tool baseline (Codex/Cursor/Copilot read this — [agents.md](https://agents.md) standard) |
-| `.cursor/rules/` | Cursor pointer rules (best-effort) |
-| `docs/` | Supplementary documentation site source |
-| `examples/` | Worked examples |
-| `templates/product-docs/` | Copyable **product-docs architecture** (BRD → PRD → FR/NFR → Epic → Story → Test + traceability) — every folder self-documents its role |
+| Đường dẫn | Là gì |
+|---|---|
+| [`docs/lessons/`](docs/lessons/) | **Giáo trình** — 5 bài học nền tảng (Track A) |
+| [`templates/product-docs/`](templates/product-docs/) | **Kiến trúc tài liệu sản phẩm** (BRD → PRD → FR/NFR → Epic → Story → Test + traceability) — mỗi thư mục tự mô tả vai trò |
+| [`skills/`](skills/) | **Nguồn chân lý** — các file `SKILL.md` của Claude Code |
+| [`commands/`](commands/) | Slash command |
+| [`agents/`](agents/) | Subagent |
+| [`AGENTS.md`](AGENTS.md) | Tầng nền cross-tool (Codex/Cursor đọc file này — chuẩn [agents.md](https://agents.md)) |
+| [`docs/`](docs/) | Tài liệu bổ sung |
+| [`scripts/`](scripts/) | Script kiểm tra (CI) |
 
-## Multi-tool support
+## Hỗ trợ đa công cụ
 
-- **Claude Code** — primary. Skills authored as `SKILL.md`, full plugin structure.
-- **Codex / Cursor / others** — best-effort via root [`AGENTS.md`](AGENTS.md) (the cross-tool standard) + `.cursor/rules/`.
+- **Claude Code** — chính. Skill viết dạng `SKILL.md`, cấu trúc plugin đầy đủ.
+- **Codex / Cursor / khác** — best-effort qua [`AGENTS.md`](AGENTS.md) (chuẩn chung) + `.cursor/rules/`.
 
-## Documentation-as-Code, in one line
+## Documentation-as-Code, một câu
 
-> Treat documentation like source code: plain text (Markdown), versioned in Git, reviewed via pull requests, and built/validated by CI.
+> Coi tài liệu như mã nguồn: plain text (Markdown), versioned trong Git, review qua pull request, build/kiểm tra bằng CI.
 
-See [`docs/getting-started.md`](docs/getting-started.md) to begin.
+## Đóng góp
 
-## Contributing
+Dự án dùng mô hình **BDFL-hybrid**: nhóm core tin cậy có quyền ghi; người khác đóng góp qua pull request kèm CI + review. Xem [CONTRIBUTING.md](CONTRIBUTING.md) và [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
-We welcome contributions. This project uses a **BDFL-hybrid** model: a trusted core team has write access; everyone else contributes via pull requests through CI + review. See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+## Giấy phép
 
-## License
+Dual-license để cân bằng adoption và ghi danh:
 
-Dual-licensed to balance adoption and attribution:
+- **Code** (script, config, tooling) — [MIT](LICENSE)
+- **Nội dung** (skill, prompt, docs, ví dụ) — [CC BY 4.0](LICENSE-CONTENT) (bắt buộc ghi danh)
 
-- **Code** (scripts, configs, tooling) — [MIT](LICENSE)
-- **Content** (skills, prompts, docs, examples) — [CC BY 4.0](LICENSE-CONTENT) (attribution required)
-
-## Author
+## Tác giả
 
 **Lê Duy Khương (Daniel)** — [leduykhuong.com](https://leduykhuong.com) · [GitHub](https://github.com/leduykhuong-daniel)

@@ -1,36 +1,36 @@
-# 04 — Delivery
+# 04 — Delivery (Bàn giao)
 
-## Role
+## Vai trò
 
-The delivery layer is where requirements become **executable work and verification**. Epics group related work, user stories are the unit of delivery, and test plans prove the requirements are met. This is the right edge of the traceability chain.
+Tầng bàn giao là nơi các yêu cầu trở thành **công việc thực thi được và phần kiểm chứng**. Epic gom nhóm các phần việc liên quan, User Story là đơn vị bàn giao, và Test Plan chứng minh các yêu cầu đã được đáp ứng. Đây là rìa phải của chuỗi truy vết (traceability).
 
-> VI: Tầng triển khai là nơi yêu cầu trở thành công việc thực thi và kiểm thử.
+> EN: The delivery layer is where requirements become executable work and verification.
 
-## What goes here
+## Chứa gì
 
-- Epics grouping related stories toward an outcome.
-- User stories (the delivery unit) with acceptance criteria.
-- Test plans and cases validating FRs/NFRs and stories.
+- Epic gom nhóm các Story liên quan hướng tới một kết quả.
+- User Story (đơn vị bàn giao) kèm acceptance criteria (tiêu chí chấp nhận).
+- Test Plan và test case kiểm định FR/NFR và Story.
 
-## Naming convention
+## Quy ước đặt tên
 
-- Epics: `EPIC-001-short-slug.md` (in `epics/`).
-- Stories: `STORY-001-short-slug.md` (in `stories/`).
-- Test plans: `TEST-001-short-slug.md` (in `test-plans/`).
+- Epic: `EPIC-001-short-slug.md` (trong `epics/`).
+- Story: `STORY-001-short-slug.md` (trong `stories/`).
+- Test plan: `TEST-001-short-slug.md` (trong `test-plans/`).
 
-## Traceability
+## Truy vết (Upstream/Downstream)
 
-- **Upstream:** **FR/NFR** ([`../02-requirements/`](../02-requirements/README.md)), informed by **Design** ([`../03-design/`](../03-design/README.md)).
-- **Downstream:** Working software and its **test evidence**; results roll up into [`../traceability/`](../traceability/README.md).
+- **Upstream (phía trước):** **FR/NFR** ([`../02-requirements/`](../02-requirements/README.md)), được định hướng bởi **Design (thiết kế)** ([`../03-design/`](../03-design/README.md)).
+- **Downstream (phía sau):** Phần mềm hoạt động được và **bằng chứng kiểm thử (test evidence)** của nó; kết quả tổng hợp về [`../traceability/`](../traceability/README.md).
 
-Chain position: `BRD → PRD → FR/NFR → **Epic → User Story → Test**`.
+Vị trí trong chuỗi: `BRD → PRD → FR/NFR → **Epic → User Story → Test**`.
 
-## Sub-folders
+## Thư mục con
 
-- [`epics/`](epics/README.md) — Large bodies of work.
-- [`stories/`](stories/README.md) — User stories.
-- [`test-plans/`](test-plans/README.md) — Test plans and cases.
+- [`epics/`](epics/README.md) — Các khối công việc lớn.
+- [`stories/`](stories/README.md) — User Story.
+- [`test-plans/`](test-plans/README.md) — Test plan và test case.
 
-## Owner
+## Người sở hữu
 
-**Product Manager / Delivery Lead** (epics, stories) and **QA** (test plans).
+**Quản lý Sản phẩm / Product Manager — Delivery Lead** (Epic, Story) và **QA** (Test Plan).

@@ -1,34 +1,34 @@
-# 03 — Design
+# 03 — Design (Thiết kế)
 
-## Role
+## Vai trò
 
-The design layer answers **how** the product will be built. It holds solution/system architecture, the decision records (ADRs) that capture significant choices, and the UX flows. Design does not sit on the linear requirement chain — instead it **informs** delivery (epics, stories) and constrains how requirements are satisfied.
+Tầng thiết kế trả lời câu hỏi **"làm thế nào"** để xây dựng sản phẩm. Nó lưu giữ kiến trúc giải pháp/hệ thống, các bản ghi quyết định (ADR — Architecture Decision Record) ghi lại những lựa chọn quan trọng, và các luồng UX. Thiết kế không nằm trên chuỗi yêu cầu tuyến tính — thay vào đó nó **định hướng** cho khâu bàn giao (Epic, Story) và ràng buộc cách thức đáp ứng yêu cầu.
 
-> VI: Tầng thiết kế trả lời "làm thế nào" để xây dựng sản phẩm; nó định hướng cho khâu triển khai.
+> EN: The design layer answers **how** the product will be built; it informs delivery.
 
-## What goes here
+## Chứa gì
 
-- Architecture documents (context, containers, components).
-- Architecture Decision Records (ADRs).
-- UX flows, wireframes, and interaction specifications.
+- Tài liệu kiến trúc (context, container, component).
+- ADR (Architecture Decision Record — bản ghi quyết định kiến trúc).
+- Luồng UX, wireframe và đặc tả tương tác.
 
-## Naming convention
+## Quy ước đặt tên
 
-- Architecture: `ARCH-001-short-slug.md` (in `architecture/`).
-- ADRs: `ADR-001-short-slug.md` (in `adr/`).
-- UX: `UX-001-short-slug.md` (in `ux/`).
+- Kiến trúc: `ARCH-001-short-slug.md` (trong `architecture/`).
+- ADR: `ADR-001-short-slug.md` (trong `adr/`).
+- UX: `UX-001-short-slug.md` (trong `ux/`).
 
-## Traceability
+## Truy vết (Upstream/Downstream)
 
-- **Upstream:** **PRD** ([`../01-product/prd/`](../01-product/prd/README.md)) and **NFRs** ([`../02-requirements/non-functional/`](../02-requirements/non-functional/README.md)).
-- **Downstream:** Informs **Epics/Stories** in [`../04-delivery/`](../04-delivery/README.md). (Cross-cutting — not a linear chain node.)
+- **Upstream (phía trước):** **PRD** ([`../01-product/prd/`](../01-product/prd/README.md)) và **NFR** ([`../02-requirements/non-functional/`](../02-requirements/non-functional/README.md)).
+- **Downstream (phía sau):** Định hướng cho **Epic/Story** trong [`../04-delivery/`](../04-delivery/README.md). (Cross-cutting — xuyên suốt, không phải một nút trên chuỗi tuyến tính.)
 
-## Sub-folders
+## Thư mục con
 
-- [`architecture/`](architecture/README.md) — System/solution architecture.
+- [`architecture/`](architecture/README.md) — Kiến trúc hệ thống/giải pháp.
 - [`adr/`](adr/README.md) — Architecture Decision Records.
-- [`ux/`](ux/README.md) — UX flows and interaction specs.
+- [`ux/`](ux/README.md) — Luồng UX và đặc tả tương tác.
 
-## Owner
+## Người sở hữu
 
-**Tech Lead / Architect** (architecture, ADRs) and **UX Designer** (ux).
+**Tech Lead / Architect (Kiến trúc sư)** (architecture, ADR) và **UX Designer (Nhà thiết kế trải nghiệm người dùng)** (ux).

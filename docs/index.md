@@ -1,21 +1,19 @@
-# docs-as-code-kit — Documentation
+# docs-as-code-kit — Tài liệu
 
-Welcome. This is the supplementary documentation for **docs-as-code-kit** — a teaching kit and
-installable tooling for adopting Documentation-as-Code.
+> **Vai trò:** tài liệu bổ sung cho kit — giáo trình + hướng dẫn. Tiếng Việt là ngôn ngữ chính.
 
-> Tài liệu này có cả bản tiếng Việt trong từng trang khi cần. Bắt đầu ở
-> [getting-started](getting-started.md).
+## Nội dung
 
-## Contents
+- [Giáo trình (lessons/)](lessons/) — 5 bài học nền tảng (Track A) + Track B (sắp ra mắt).
+- [Bắt đầu nhanh](getting-started.md) — nguyên lý + ba bước đầu tiên.
+- Skill nằm trong [`../skills/`](../skills/) — mỗi `SKILL.md` là một bài học/công cụ độc lập.
+- Kiến trúc tài liệu sản phẩm: [`../templates/product-docs/`](../templates/product-docs/).
 
-- [Getting started](getting-started.md) — the principle and your first three steps.
-- Skills live in [`../skills/`](../skills/) — each `SKILL.md` is a self-contained lesson/tool.
+## Đọc repo này như một bài học
 
-## How to read this repo as a lesson
+Repo này **tự làm gương**: cách nó được tổ chức, versioned, và kiểm tra chính là thực hành nó dạy. Khi duyệt qua, để ý:
 
-This repository is **self-exemplifying**: the way it is organized, versioned, and validated is
-the practice it teaches. As you browse, notice:
-
-- Documentation lives in plain Markdown beside the code.
-- Every change is a commit; meaningful changes go through pull requests.
-- CI (`.github/workflows/validate.yml`) validates structure on every PR.
+- Tài liệu nằm ở Markdown plain-text cạnh code.
+- Mỗi thay đổi là một commit; thay đổi có ý nghĩa đi qua pull request.
+- CI ([`.github/workflows/validate.yml`](../.github/workflows/validate.yml)) kiểm tra cấu trúc mỗi PR.
+- **Mỗi thư mục có `README.md`** mô tả vai trò của nó — cứ mở thư mục là hiểu.

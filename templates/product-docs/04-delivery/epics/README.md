@@ -1,29 +1,29 @@
 # Epics
 
-## Role
+## Vai trò
 
-An epic is a **large body of work** that groups related user stories toward a single outcome. It provides the bridge between requirements and the granular stories the team executes, keeping a coherent goal visible across a sprint or release.
+Một Epic là **một khối công việc lớn** gom nhóm các User Story liên quan hướng tới một kết quả duy nhất. Nó là cầu nối giữa các yêu cầu và những Story chi tiết mà đội ngũ thực thi, giữ cho một mục tiêu mạch lạc luôn hiển hiện xuyên suốt một sprint hoặc một đợt phát hành.
 
-> VI: Epic là một khối công việc lớn nhóm các user story liên quan hướng tới một kết quả.
+> EN: An epic is a large body of work grouping related user stories toward one outcome.
 
-## What goes here
+## Chứa gì
 
-- One file per epic.
-- Summary, goal, scope, child stories, and links to the PRD/FRs it realizes.
+- Mỗi Epic một tệp.
+- Tóm tắt, mục tiêu, phạm vi, các Story con, và liên kết tới PRD/FR mà nó hiện thực.
 
-## Naming convention
+## Quy ước đặt tên
 
-`EPIC-001-short-slug.md` — e.g. `EPIC-001-novaapp-wallet-topup.md`.
+`EPIC-001-short-slug.md` — ví dụ `EPIC-001-novaapp-wallet-topup.md`.
 
-## Traceability
+## Truy vết (Upstream/Downstream)
 
-- **Upstream:** **PRD** ([`../../01-product/prd/`](../../01-product/prd/README.md)) and **FR/NFR** ([`../../02-requirements/`](../../02-requirements/README.md)); informed by **Design** ([`../../03-design/`](../../03-design/README.md)).
-- **Downstream:** Decomposes into **User Stories** in [`../stories/`](../stories/README.md).
+- **Upstream (phía trước):** **PRD** ([`../../01-product/prd/`](../../01-product/prd/README.md)) và **FR/NFR** ([`../../02-requirements/`](../../02-requirements/README.md)); được định hướng bởi **Design (thiết kế)** ([`../../03-design/`](../../03-design/README.md)).
+- **Downstream (phía sau):** Phân rã thành các **User Story** trong [`../stories/`](../stories/README.md).
 
 ## Template
 
 [`_TEMPLATE-epic.md`](_TEMPLATE-epic.md)
 
-## Owner
+## Người sở hữu
 
-**Product Manager / Delivery Lead**.
+**Quản lý Sản phẩm / Product Manager — Delivery Lead**.

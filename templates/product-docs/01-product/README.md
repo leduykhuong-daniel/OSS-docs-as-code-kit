@@ -1,36 +1,36 @@
-# 01 — Product
+# 01 — Product (Sản phẩm)
 
-## Role
+## Vai trò
 
-The product layer translates **why** (discovery) into **what** we will build. It frames the product with a brief, specifies it with a PRD, and sequences it with a roadmap. It is the bridge between business intent and concrete requirements.
+Tầng sản phẩm chuyển từ **"tại sao"** (khám phá) sang **"cái gì"** chúng ta sẽ xây dựng. Nó định hình sản phẩm bằng một brief (bản tóm tắt định hướng), đặc tả bằng một PRD và sắp xếp trình tự bằng một roadmap (lộ trình). Đây là cầu nối giữa ý định kinh doanh và các yêu cầu cụ thể.
 
-> VI: Tầng sản phẩm chuyển từ "tại sao" (khám phá) sang "cái gì" chúng ta sẽ xây dựng.
+> EN: The product layer translates **why** (discovery) into **what** we will build.
 
-## What goes here
+## Chứa gì
 
-- Product briefs (lightweight framing).
-- Product Requirements Documents (PRDs).
-- Roadmaps sequencing delivery over time.
+- Product brief (bản tóm tắt sản phẩm, định hình nhẹ nhàng).
+- PRD (Product Requirements Document — tài liệu yêu cầu sản phẩm).
+- Roadmap sắp xếp việc bàn giao theo thời gian.
 
-## Naming convention
+## Quy ước đặt tên
 
-- Briefs: `BRIEF-001-short-slug.md` (in `product-brief/`).
-- PRDs: `PRD-001-short-slug.md` (in `prd/`).
-- Roadmaps: `ROADMAP-2026-Q1.md` or `ROADMAP-novaapp-wallet.md` (in `roadmap/`).
+- Brief: `BRIEF-001-short-slug.md` (trong `product-brief/`).
+- PRD: `PRD-001-short-slug.md` (trong `prd/`).
+- Roadmap: `ROADMAP-2026-Q1.md` hoặc `ROADMAP-novaapp-wallet.md` (trong `roadmap/`).
 
-## Traceability
+## Truy vết (Upstream/Downstream)
 
-- **Upstream:** **BRDs** in [`../00-discovery/brd/`](../00-discovery/brd/README.md).
-- **Downstream:** Feeds **Functional** and **Non-Functional** requirements in [`../02-requirements/`](../02-requirements/README.md).
+- **Upstream (phía trước):** **BRD** trong [`../00-discovery/brd/`](../00-discovery/brd/README.md).
+- **Downstream (phía sau):** Cấp nguồn cho yêu cầu **Functional (chức năng)** và **Non-Functional (phi chức năng)** trong [`../02-requirements/`](../02-requirements/README.md).
 
-Chain position: `BRD → **PRD** → FR/NFR → Epic → User Story → Test`.
+Vị trí trong chuỗi: `BRD → **PRD** → FR/NFR → Epic → User Story → Test`.
 
-## Sub-folders
+## Thư mục con
 
-- [`product-brief/`](product-brief/README.md) — One-page product framing.
-- [`prd/`](prd/README.md) — Full product specifications.
-- [`roadmap/`](roadmap/README.md) — Time-phased delivery view.
+- [`product-brief/`](product-brief/README.md) — Định hình sản phẩm trong một trang.
+- [`prd/`](prd/README.md) — Đặc tả sản phẩm đầy đủ.
+- [`roadmap/`](roadmap/README.md) — Góc nhìn bàn giao theo từng giai đoạn thời gian.
 
-## Owner
+## Người sở hữu
 
-**Product Manager**.
+**Quản lý Sản phẩm / Product Manager**.

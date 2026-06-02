@@ -1,29 +1,29 @@
 # Product Brief
 
-## Role
+## Vai trò
 
-A product brief is a **one-page framing** of a product or feature: the problem, target users, proposed direction, and rough success criteria. It exists to align stakeholders quickly **before** the team invests in a full PRD.
+Product brief là **bản định hình một trang** cho một sản phẩm hoặc tính năng: vấn đề, người dùng mục tiêu, hướng đi đề xuất và tiêu chí thành công sơ bộ. Nó tồn tại để nhanh chóng tạo đồng thuận giữa các bên liên quan **trước khi** đội ngũ đầu tư vào một PRD đầy đủ.
 
-> VI: Product brief là bản tóm tắt một trang để thống nhất hướng đi trước khi viết PRD đầy đủ.
+> EN: A product brief is a one-page framing to align stakeholders before a full PRD.
 
-## What goes here
+## Chứa gì
 
-- One brief per product or significant feature.
-- Problem summary, target persona, proposed approach, scope sketch, and high-level metrics.
+- Mỗi sản phẩm hoặc tính năng đáng kể có một brief.
+- Tóm tắt vấn đề, persona (chân dung người dùng) mục tiêu, cách tiếp cận đề xuất, phác thảo phạm vi và các chỉ số ở mức tổng quát.
 
-## Naming convention
+## Quy ước đặt tên
 
-`BRIEF-001-short-slug.md` — e.g. `BRIEF-001-novaapp-rewards-tier.md`.
+`BRIEF-001-short-slug.md` — ví dụ `BRIEF-001-novaapp-rewards-tier.md`.
 
-## Traceability
+## Truy vết (Upstream/Downstream)
 
-- **Upstream:** **BRDs** in [`../../00-discovery/brd/`](../../00-discovery/brd/README.md).
-- **Downstream:** Expands into a **PRD** in [`../prd/`](../prd/README.md).
+- **Upstream (phía trước):** **BRD** trong [`../../00-discovery/brd/`](../../00-discovery/brd/README.md).
+- **Downstream (phía sau):** Mở rộng thành một **PRD** trong [`../prd/`](../prd/README.md).
 
 ## Template
 
 [`_TEMPLATE-product-brief.md`](_TEMPLATE-product-brief.md)
 
-## Owner
+## Người sở hữu
 
-**Product Manager**.
+**Quản lý Sản phẩm / Product Manager**.

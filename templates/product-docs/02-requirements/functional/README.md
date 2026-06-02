@@ -1,29 +1,29 @@
 # Functional Requirements (FR)
 
-## Role
+## Vai trò
 
-Functional requirements describe **specific behavior the system must exhibit** — the actor, preconditions, the behavior itself, and the acceptance criteria that prove it. Each FR is atomic and testable, derived directly from a PRD requirement.
+Functional Requirements (FR — yêu cầu chức năng) mô tả **hành vi cụ thể mà hệ thống phải thể hiện** — actor (tác nhân), điều kiện tiền đề, bản thân hành vi, và acceptance criteria (tiêu chí chấp nhận) để chứng minh nó. Mỗi FR là nguyên tử (atomic — không thể chia nhỏ thêm) và kiểm thử được, dẫn xuất trực tiếp từ một yêu cầu trong PRD.
 
-> VI: Yêu cầu chức năng mô tả hành vi cụ thể mà hệ thống phải thực hiện.
+> EN: Functional requirements describe specific behavior the system must exhibit.
 
-## What goes here
+## Chứa gì
 
-- One file per functional requirement (or a tight cluster of closely related ones).
-- Actor, preconditions, behavior, acceptance criteria, and the upstream PRD link.
+- Mỗi yêu cầu chức năng một tệp (hoặc một cụm nhỏ gọn các yêu cầu liên quan chặt chẽ).
+- Actor (tác nhân), điều kiện tiền đề, hành vi, acceptance criteria, và liên kết upstream tới PRD.
 
-## Naming convention
+## Quy ước đặt tên
 
-`FR-001-short-slug.md` — e.g. `FR-001-novaapp-wallet-topup-bank.md`.
+`FR-001-short-slug.md` — ví dụ `FR-001-novaapp-wallet-topup-bank.md`.
 
-## Traceability
+## Truy vết (Upstream/Downstream)
 
-- **Upstream:** **PRD** in [`../../01-product/prd/`](../../01-product/prd/README.md).
-- **Downstream:** Realized by **Epics/User Stories** in [`../../04-delivery/`](../../04-delivery/README.md) and verified by **Test Plans** in [`../../04-delivery/test-plans/`](../../04-delivery/test-plans/README.md).
+- **Upstream (phía trước):** **PRD** trong [`../../01-product/prd/`](../../01-product/prd/README.md).
+- **Downstream (phía sau):** Được hiện thực bởi **Epic/User Story** trong [`../../04-delivery/`](../../04-delivery/README.md) và được kiểm chứng bởi **Test Plan** trong [`../../04-delivery/test-plans/`](../../04-delivery/test-plans/README.md).
 
 ## Template
 
 [`_TEMPLATE-fr.md`](_TEMPLATE-fr.md)
 
-## Owner
+## Người sở hữu
 
-**Business Analyst**.
+**Chuyên viên Phân tích Nghiệp vụ / Business Analyst**.

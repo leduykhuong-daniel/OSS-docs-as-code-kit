@@ -1,29 +1,29 @@
 # Test Plans
 
-## Role
+## Vai trò
 
-A test plan defines **how requirements and stories are verified**. It states the scope of testing, enumerates test cases, and links each case back to the FR/NFR or story it validates — closing the traceability loop from business need to proven behavior.
+Một Test Plan định nghĩa **cách kiểm chứng các yêu cầu và Story**. Nó nêu phạm vi kiểm thử, liệt kê các test case, và liên kết mỗi case ngược về FR/NFR hoặc Story mà nó kiểm định — khép kín vòng truy vết (traceability) từ nhu cầu kinh doanh tới hành vi đã được chứng minh.
 
-> VI: Test plan định nghĩa cách kiểm chứng yêu cầu và story, khép kín vòng truy vết.
+> EN: A test plan defines how requirements and stories are verified, closing the loop.
 
-## What goes here
+## Chứa gì
 
-- One test plan per epic, story cluster, or release.
-- Scope, a test-case table, and links to the FR/NFR/story being verified.
+- Mỗi Epic, cụm Story, hoặc đợt phát hành có một Test Plan.
+- Phạm vi, một bảng test case, và liên kết tới FR/NFR/Story đang được kiểm chứng.
 
-## Naming convention
+## Quy ước đặt tên
 
-`TEST-001-short-slug.md` — e.g. `TEST-001-novaapp-wallet-topup.md`.
+`TEST-001-short-slug.md` — ví dụ `TEST-001-novaapp-wallet-topup.md`.
 
-## Traceability
+## Truy vết (Upstream/Downstream)
 
-- **Upstream:** **User Stories** ([`../stories/`](../stories/README.md)) and **FR/NFR** ([`../../02-requirements/`](../../02-requirements/README.md)).
-- **Downstream:** Test evidence/results, rolled up into [`../../traceability/`](../../traceability/README.md).
+- **Upstream (phía trước):** **User Story** ([`../stories/`](../stories/README.md)) và **FR/NFR** ([`../../02-requirements/`](../../02-requirements/README.md)).
+- **Downstream (phía sau):** Bằng chứng/kết quả kiểm thử, được tổng hợp về [`../../traceability/`](../../traceability/README.md).
 
 ## Template
 
 [`_TEMPLATE-test-plan.md`](_TEMPLATE-test-plan.md)
 
-## Owner
+## Người sở hữu
 
 **QA**.

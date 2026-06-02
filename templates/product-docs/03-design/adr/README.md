@@ -1,29 +1,29 @@
 # ADR — Architecture Decision Records
 
-## Role
+## Vai trò
 
-An ADR captures a **single significant architectural decision** — its context, the decision made, its status, and its consequences. ADRs form an immutable, append-only log so future teams understand *why* the system looks the way it does.
+Một ADR (Architecture Decision Record — bản ghi quyết định kiến trúc) ghi lại **một quyết định kiến trúc quan trọng duy nhất** — bối cảnh, quyết định đã ra, trạng thái và hệ quả của nó. Các ADR tạo thành một nhật ký bất biến, chỉ thêm-vào (append-only), để các đội ngũ về sau hiểu được *vì sao* hệ thống có hình hài như hiện tại.
 
-> VI: ADR ghi lại một quyết định kiến trúc quan trọng cùng bối cảnh và hệ quả của nó.
+> EN: An ADR captures a single significant architectural decision and its consequences.
 
-## What goes here
+## Chứa gì
 
-- One ADR per decision (e.g. "Use queue-based top-up confirmation").
-- Context, decision, status, consequences, and considered alternatives (MADR-style).
+- Mỗi quyết định một ADR (ví dụ "Dùng xác nhận nạp tiền dựa trên queue/hàng đợi").
+- Bối cảnh, quyết định, trạng thái, hệ quả và các phương án đã cân nhắc (theo phong cách MADR).
 
-## Naming convention
+## Quy ước đặt tên
 
-`ADR-001-short-slug.md` — e.g. `ADR-001-novaapp-topup-async-confirmation.md`. ADRs are numbered sequentially and never renumbered.
+`ADR-001-short-slug.md` — ví dụ `ADR-001-novaapp-topup-async-confirmation.md`. Các ADR được đánh số tuần tự và không bao giờ đánh số lại.
 
-## Traceability
+## Truy vết (Upstream/Downstream)
 
-- **Upstream:** **Architecture** ([`../architecture/`](../architecture/README.md)), **PRD**, and **NFRs**.
-- **Downstream:** Constrains **Epics/Stories** in [`../../04-delivery/`](../../04-delivery/README.md). A superseded ADR links forward to the ADR that replaces it.
+- **Upstream (phía trước):** **Architecture (kiến trúc)** ([`../architecture/`](../architecture/README.md)), **PRD** và **NFR**.
+- **Downstream (phía sau):** Ràng buộc **Epic/Story** trong [`../../04-delivery/`](../../04-delivery/README.md). Một ADR đã bị thay thế (superseded) sẽ liên kết tiến về ADR thay thế nó.
 
 ## Template
 
 [`_TEMPLATE-adr.md`](_TEMPLATE-adr.md)
 
-## Owner
+## Người sở hữu
 
-**Tech Lead / Architect** (proposed and reviewed by the engineering team).
+**Tech Lead / Architect (Kiến trúc sư)** (do đội ngũ kỹ thuật đề xuất và rà soát).

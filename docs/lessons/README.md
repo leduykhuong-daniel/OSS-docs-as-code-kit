@@ -1,0 +1,33 @@
+# Giáo trình Documentation-as-Code
+
+> Lộ trình học docs-as-code cho người viết tài liệu + đội sản phẩm. Tiếng Việt là ngôn ngữ chính.
+
+Giáo trình chia 2 track (lộ trình). **Học Track A trước** — nó là nền tảng cho Track B.
+
+## Track A — Nền tảng (Fundamentals) · 5 bài
+
+Học theo đúng thứ tự 1 → 5. Mỗi bài 5–8 "trang", có **mục tiêu học tập**, nội dung, và **bài tập thực hành** (áp vào một mini-app giả định).
+
+| # | Bài học | Bạn sẽ học được gì |
+|---|---|---|
+| 1 | [Tại sao Documentation-as-Code](fundamentals/lesson-1-tai-sao-docs-as-code.md) | Vì sao tài liệu mục nát, nguyên lý "coi docs như code", 4 thói quen cốt lõi |
+| 2 | [Viết tài liệu bằng Markdown](fundamentals/lesson-2-viet-bang-markdown.md) | Markdown, frontmatter, diagram-as-code (Mermaid), viết cho người đọc |
+| 3 | [Kiến trúc tài liệu & Traceability](fundamentals/lesson-3-kien-truc-tai-lieu-traceability.md) | Chuỗi BRD → PRD → FR/NFR → Epic → Story → Test + truy vết |
+| 4 | [Git & Pull Request cho tài liệu](fundamentals/lesson-4-git-pull-request.md) | Cộng tác qua Git, review docs như review code, CODEOWNERS |
+| 5 | [Tự động hoá & Mở rộng](fundamentals/lesson-5-tu-dong-hoa-mo-rong.md) | CI/CD cho docs, docs site, rollout cho đội 20–40 người |
+
+**Sau Track A:** bạn copy được [`templates/product-docs/`](../../templates/product-docs/) và vận hành một quy trình tài liệu hoàn chỉnh.
+
+## Track B — Agentic Workflow · 5 bài (sắp ra mắt)
+
+Dùng AI agent (Claude Code/Cursor) với docs-as-code: sinh nháp BRD/PRD/FR bằng agent, agent giữ traceability, agent review PR, xây skill cài-được, pipeline end-to-end.
+
+> ⏳ Track B đang được triển khai — sẽ bổ sung sau.
+
+## Cách dùng giáo trình
+
+- **Tự học:** đọc tuần tự, làm bài tập mỗi bài trên một mini-app giả định (hoặc dự án thật của bạn).
+- **Dạy nhóm:** mỗi bài ~1 buổi; bài tập làm theo nhóm nhỏ, review chéo ở Lesson 4.
+- **Tham chiếu:** mỗi bài trỏ tới skill (`skills/`) và template (`templates/product-docs/`) tương ứng để thực hành ngay.
+
+> Mọi ví dụ dùng super-app hư cấu **"NovaApp"** (mini-app Payments, Booking, Wallet, Rewards) — generic, không gắn dự án thật nào.

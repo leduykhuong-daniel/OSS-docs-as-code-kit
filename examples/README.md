@@ -1,12 +1,13 @@
-# Examples
+# examples/ — Ví dụ thực hành
 
-Worked examples that demonstrate Documentation-as-Code in practice.
+> **Vai trò:** chứa các ví dụ minh hoạ Documentation-as-Code trong thực tế, dùng để học theo.
 
-> Ví dụ thực hành minh hoạ Documentation-as-Code.
+## Dự kiến
 
-## Planned
+- `runbook-before-after/` — một runbook từ tài liệu chia sẻ được chuyển thành file Markdown có review + CI (trước/sau), cho thấy diff và luồng pull request.
 
-- `runbook-before-after/` — a shared-document runbook converted into a reviewed, CI-validated
-  Markdown file (before/after), showing the diff and the pull-request flow.
+Mọi ví dụ dùng super-app hư cấu **"NovaApp"** (mini-app Payments, Booking, Wallet, Rewards) — generic, không gắn dự án thật.
 
-Contributions of additional examples are welcome — see [CONTRIBUTING.md](../CONTRIBUTING.md).
+## Liên quan
+
+Đóng góp thêm ví dụ: xem [`CONTRIBUTING.md`](../CONTRIBUTING.md).

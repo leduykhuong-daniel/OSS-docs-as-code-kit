@@ -1,33 +1,33 @@
-# 02 — Requirements
+# 02 — Requirements (Yêu cầu)
 
-## Role
+## Vai trò
 
-The requirements layer turns the PRD into **precise, verifiable requirements**. It separates *what the system must do* (functional) from *how well it must do it* (non-functional). These requirements are the contract that delivery and testing are measured against.
+Tầng yêu cầu biến PRD thành các **yêu cầu chính xác, có thể kiểm chứng**. Nó tách bạch *hệ thống phải làm gì* (functional — chức năng) với *làm tốt đến mức nào* (non-functional — phi chức năng). Các yêu cầu này là bản giao kèo mà khâu bàn giao và kiểm thử được đo lường dựa trên đó.
 
-> VI: Tầng yêu cầu biến PRD thành các yêu cầu chính xác, có thể kiểm chứng.
+> EN: The requirements layer turns the PRD into precise, verifiable requirements.
 
-## What goes here
+## Chứa gì
 
-- Functional Requirements (FRs) — observable system behavior.
-- Non-Functional Requirements (NFRs) — performance, security, scalability, availability, and other quality attributes.
+- Functional Requirements (FR — yêu cầu chức năng) — hành vi quan sát được của hệ thống.
+- Non-Functional Requirements (NFR — yêu cầu phi chức năng) — hiệu năng, bảo mật, khả năng mở rộng, tính sẵn sàng và các thuộc tính chất lượng khác.
 
-## Naming convention
+## Quy ước đặt tên
 
-- Functional: `FR-001-short-slug.md` (in `functional/`).
-- Non-functional: `NFR-001-short-slug.md` (in `non-functional/`).
+- Functional: `FR-001-short-slug.md` (trong `functional/`).
+- Non-functional: `NFR-001-short-slug.md` (trong `non-functional/`).
 
-## Traceability
+## Truy vết (Upstream/Downstream)
 
-- **Upstream:** **PRD** in [`../01-product/prd/`](../01-product/prd/README.md).
-- **Downstream:** Feeds **Epics** and **User Stories** in [`../04-delivery/`](../04-delivery/README.md), and **Test Plans** that verify them. Design (`../03-design/`) constrains how requirements are met.
+- **Upstream (phía trước):** **PRD** trong [`../01-product/prd/`](../01-product/prd/README.md).
+- **Downstream (phía sau):** Cấp nguồn cho **Epic** và **User Story** trong [`../04-delivery/`](../04-delivery/README.md), cùng các **Test Plan** kiểm chứng chúng. Thiết kế (`../03-design/`) ràng buộc cách thức đáp ứng yêu cầu.
 
-Chain position: `BRD → PRD → **FR/NFR** → Epic → User Story → Test`.
+Vị trí trong chuỗi: `BRD → PRD → **FR/NFR** → Epic → User Story → Test`.
 
-## Sub-folders
+## Thư mục con
 
 - [`functional/`](functional/README.md) — Functional Requirements.
 - [`non-functional/`](non-functional/README.md) — Non-Functional Requirements.
 
-## Owner
+## Người sở hữu
 
-**Business Analyst** (functional) and **Tech Lead / Architect** (non-functional).
+**Chuyên viên Phân tích Nghiệp vụ / Business Analyst** (functional) và **Tech Lead / Architect (Kiến trúc sư)** (non-functional).

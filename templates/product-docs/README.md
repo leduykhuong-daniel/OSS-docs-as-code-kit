@@ -1,43 +1,43 @@
-# Product Documentation Architecture
+# Kiến trúc Tài liệu Sản phẩm (Product Documentation Architecture)
 
-A copyable, tool-agnostic **product-docs architecture** for docs-as-code teams. Drop it into any repository's `docs/` folder and you get a numbered, traceable structure that walks an idea from discovery all the way to test coverage — with every folder self-documenting its role, owner, and place in the traceability chain.
+Một **kiến trúc product-docs (tài liệu sản phẩm)** sao chép được, độc lập công cụ (tool-agnostic), dành cho các nhóm làm docs-as-code (viết tài liệu như viết mã). Thả nó vào thư mục `docs/` của bất kỳ repository nào và bạn có ngay một cấu trúc được đánh số, truy vết được (traceable), dẫn dắt một ý tưởng đi từ khám phá cho tới khâu phủ kiểm thử — với mỗi thư mục tự ghi chú vai trò, người sở hữu và vị trí của nó trong chuỗi truy vết (traceability).
 
-> VI: Một kiến trúc tài liệu sản phẩm dùng chung, độc lập công cụ, dành cho các nhóm làm docs-as-code.
+> EN: A copyable, tool-agnostic product-docs architecture for docs-as-code teams.
 
-All examples use a **fictional super-app called "NovaApp"** with generic mini-apps (Payments, Booking, Wallet, Rewards). The patterns are industry-generic super-app patterns (publicly known from Grab/Gojek/WeChat-style ecosystems) and contain no proprietary information.
+Mọi ví dụ đều dùng một **super-app giả định tên "NovaApp"** với các mini-app chung chung (Payments, Booking, Wallet, Rewards). Các pattern (khuôn mẫu) ở đây là pattern super-app phổ biến trong ngành (công khai từ các hệ sinh thái kiểu Grab/Gojek/WeChat) và không chứa thông tin độc quyền nào.
 
 ---
 
-## The tree (one-line role per folder)
+## Cây thư mục (mỗi thư mục một dòng vai trò)
 
 ```
 product-docs/
-├── 00-discovery/        # Why are we building this? Raw business needs + research.
-│   ├── brd/             # Business Requirements Documents (the "what & why" from the business).
-│   └── research/        # User/market research feeding discovery.
-├── 01-product/          # What product are we building? Brief, PRD, roadmap.
-│   ├── product-brief/   # One-page product framing before a full PRD.
-│   ├── prd/             # Product Requirements Documents (the product spec).
-│   └── roadmap/         # Time-phased view of what ships when.
-├── 02-requirements/     # Precise requirements derived from the PRD.
-│   ├── functional/      # Functional Requirements (behavior the system must exhibit).
-│   └── non-functional/  # Non-Functional Requirements (performance, security, etc.).
-├── 03-design/           # How will we build it? Architecture, decisions, UX.
-│   ├── architecture/    # System/solution architecture documents.
+├── 00-discovery/        # Vì sao ta xây cái này? Nhu cầu kinh doanh thô + nghiên cứu.
+│   ├── brd/             # Business Requirements Documents ("cái gì & vì sao" từ phía nghiệp vụ).
+│   └── research/        # Nghiên cứu người dùng/thị trường cấp nguồn cho khám phá.
+├── 01-product/          # Ta xây sản phẩm gì? Brief, PRD, roadmap.
+│   ├── product-brief/   # Định hình sản phẩm trong một trang, trước PRD đầy đủ.
+│   ├── prd/             # Product Requirements Documents (đặc tả sản phẩm).
+│   └── roadmap/         # Góc nhìn theo thời gian: cái gì ra mắt khi nào.
+├── 02-requirements/     # Yêu cầu chính xác dẫn xuất từ PRD.
+│   ├── functional/      # Functional Requirements (hành vi hệ thống phải thể hiện).
+│   └── non-functional/  # Non-Functional Requirements (hiệu năng, bảo mật, v.v.).
+├── 03-design/           # Ta sẽ xây thế nào? Kiến trúc, quyết định, UX.
+│   ├── architecture/    # Tài liệu kiến trúc hệ thống/giải pháp.
 │   ├── adr/             # Architecture Decision Records.
-│   └── ux/              # UX flows, wireframes, interaction specs.
-├── 04-delivery/         # How is work broken down and verified?
-│   ├── epics/           # Large bodies of work grouping related stories.
-│   ├── stories/         # User stories — the unit of delivery.
-│   └── test-plans/      # Test plans and cases validating requirements.
-└── traceability/        # The end-to-end matrix linking every layer together.
+│   └── ux/              # Luồng UX, wireframe, đặc tả tương tác.
+├── 04-delivery/         # Công việc được chia nhỏ và kiểm chứng thế nào?
+│   ├── epics/           # Khối công việc lớn gom nhóm các Story liên quan.
+│   ├── stories/         # User Story — đơn vị bàn giao.
+│   └── test-plans/      # Test plan và test case kiểm định yêu cầu.
+└── traceability/        # Ma trận đầu-cuối liên kết mọi tầng với nhau.
 ```
 
 ---
 
-## Traceability chain
+## Chuỗi truy vết (Traceability chain)
 
-The core idea: every artifact links **upstream** (where it came from) and **downstream** (what it feeds). Design (architecture + ADRs) informs delivery rather than sitting in the linear flow.
+Ý tưởng cốt lõi: mỗi tài liệu liên kết **upstream** (đến từ đâu — phía trước) và **downstream** (cấp nguồn cho cái gì — phía sau). Thiết kế (architecture + ADR) định hướng cho khâu bàn giao thay vì nằm trên dòng chảy tuyến tính.
 
 ```mermaid
 flowchart LR
@@ -56,34 +56,34 @@ flowchart LR
     UX[UX<br/>03-design] -.informs.-> STORY
 ```
 
-**Linear chain:** `BRD → PRD → FR / NFR → Epic → User Story → Test`
-**Cross-cutting:** Design (`architecture` + `adr`) and `ux` inform delivery; `research` feeds discovery.
+**Chuỗi tuyến tính:** `BRD → PRD → FR / NFR → Epic → User Story → Test`
+**Xuyên suốt (cross-cutting):** Thiết kế (`architecture` + `adr`) và `ux` định hướng cho khâu bàn giao; `research` cấp nguồn cho khám phá.
 
 ---
 
-## How to use
+## Cách dùng
 
-1. **Copy** this `product-docs/` folder into your repository's `docs/` directory (e.g. `docs/product-docs/`).
-2. **Delete** the layers or sub-folders you do not need — the structure degrades gracefully.
-3. **Start at `00-discovery/`**: capture business needs in a BRD, then move rightward through the numbered folders as your idea matures.
-4. **Copy a `_TEMPLATE-*.md`** in the relevant folder, rename it per that folder's naming convention, and fill in the blanks.
-5. **Maintain `traceability/`** as the single map linking BRD → PRD → FR/NFR → Epic → Story → Test.
+1. **Sao chép** thư mục `product-docs/` này vào thư mục `docs/` của repository của bạn (ví dụ `docs/product-docs/`).
+2. **Xóa** những tầng hoặc thư mục con bạn không cần — cấu trúc vẫn suy giảm một cách duyên dáng (degrades gracefully).
+3. **Bắt đầu tại `00-discovery/`**: ghi nhận nhu cầu kinh doanh vào một BRD, rồi tiến dần sang phải qua các thư mục được đánh số khi ý tưởng chín dần.
+4. **Sao chép một `_TEMPLATE-*.md`** trong thư mục liên quan, đổi tên theo quy ước đặt tên của thư mục đó, rồi điền vào các chỗ trống.
+5. **Duy trì `traceability/`** như tấm bản đồ duy nhất liên kết BRD → PRD → FR/NFR → Epic → Story → Test.
 
-Each folder contains its own `README.md` describing its role, what goes in it, naming convention, traceability links, template, and owning role.
+Mỗi thư mục có `README.md` riêng mô tả vai trò, chứa gì, quy ước đặt tên, liên kết truy vết, template và vai trò sở hữu.
 
 ---
 
-## Numbering rationale
+## Lý do đánh số
 
-The `00 → 04` prefixes encode the **SDLC flow** so the folders sort in lifecycle order on disk and in any file tree:
+Các tiền tố `00 → 04` mã hóa **dòng chảy SDLC** (Software Development Life Cycle — vòng đời phát triển phần mềm), để các thư mục sắp xếp theo đúng thứ tự vòng đời trên đĩa và trong mọi cây tệp:
 
-| Prefix | Stage | Question answered |
+| Tiền tố | Giai đoạn | Câu hỏi được trả lời |
 |--------|-------|-------------------|
-| `00`   | Discovery     | Why are we building this? |
-| `01`   | Product       | What product solves it? |
-| `02`   | Requirements  | What exactly must it do? |
-| `03`   | Design        | How will we build it? |
-| `04`   | Delivery      | How is it built and verified? |
-| `traceability/` | Cross-cutting | How does everything link end to end? |
+| `00`   | Discovery (Khám phá)     | Vì sao ta xây cái này? |
+| `01`   | Product (Sản phẩm)       | Sản phẩm nào giải quyết nó? |
+| `02`   | Requirements (Yêu cầu)  | Chính xác nó phải làm gì? |
+| `03`   | Design (Thiết kế)        | Ta sẽ xây nó thế nào? |
+| `04`   | Delivery (Bàn giao)      | Nó được xây và kiểm chứng thế nào? |
+| `traceability/` | Cross-cutting (Xuyên suốt) | Mọi thứ liên kết đầu-cuối ra sao? |
 
-Numbering is reserved up to `05` so teams can insert an additional stage (e.g. `05-operations/`) without renumbering existing folders.
+Số thứ tự được dự trữ tới `05`, để các nhóm có thể chèn thêm một giai đoạn (ví dụ `05-operations/`) mà không cần đánh số lại các thư mục hiện có.

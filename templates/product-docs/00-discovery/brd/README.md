@@ -1,29 +1,29 @@
 # BRD — Business Requirements Documents
 
-## Role
+## Vai trò
 
-A BRD states the **business problem, goals, and scope** for an initiative in business language — before any product or technical solution is designed. It is the anchor artifact that every downstream document traces back to.
+Một BRD (Business Requirements Document — tài liệu yêu cầu nghiệp vụ) phát biểu **vấn đề kinh doanh, mục tiêu và phạm vi** của một sáng kiến bằng ngôn ngữ nghiệp vụ — trước khi thiết kế bất kỳ giải pháp sản phẩm hay kỹ thuật nào. Đây là tài liệu mỏ neo mà mọi tài liệu downstream (phía sau) đều truy vết (traceability — lần theo nguồn gốc) ngược về.
 
-> VI: BRD nêu vấn đề kinh doanh, mục tiêu và phạm vi bằng ngôn ngữ nghiệp vụ trước khi thiết kế giải pháp.
+> EN: A BRD states the business problem, goals, and scope before any solution is designed.
 
-## What goes here
+## Chứa gì
 
-- One BRD per business initiative or major capability.
-- Business problem, objectives, in/out-of-scope boundaries, stakeholders, success metrics, and constraints.
+- Mỗi sáng kiến kinh doanh hoặc năng lực lớn có một BRD.
+- Vấn đề kinh doanh, mục tiêu, ranh giới in/out-of-scope (trong/ngoài phạm vi), bên liên quan, chỉ số thành công và ràng buộc.
 
-## Naming convention
+## Quy ước đặt tên
 
-`BRD-001-short-slug.md` — e.g. `BRD-001-novaapp-wallet-topup.md`.
+`BRD-001-short-slug.md` — ví dụ `BRD-001-novaapp-wallet-topup.md`.
 
-## Traceability
+## Truy vết (Upstream/Downstream)
 
-- **Upstream:** Business strategy, stakeholder requests, and research in [`../research/`](../research/README.md).
-- **Downstream:** Feeds one or more **PRDs** in [`../../01-product/prd/`](../../01-product/prd/README.md).
+- **Upstream (phía trước):** Chiến lược kinh doanh, yêu cầu từ bên liên quan và nghiên cứu trong [`../research/`](../research/README.md).
+- **Downstream (phía sau):** Cấp nguồn cho một hoặc nhiều **PRD** trong [`../../01-product/prd/`](../../01-product/prd/README.md).
 
 ## Template
 
 [`_TEMPLATE-brd.md`](_TEMPLATE-brd.md)
 
-## Owner
+## Người sở hữu
 
-**Business Analyst**.
+**Chuyên viên Phân tích Nghiệp vụ / Business Analyst**.

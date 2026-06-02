@@ -1,31 +1,31 @@
 # UX
 
-## Role
+## Vai trò
 
-This folder holds the **user-experience design** for the product: user flows, wireframes, and interaction specifications. UX translates requirements into concrete screens and journeys that user stories implement.
+Thư mục này lưu giữ phần **thiết kế trải nghiệm người dùng (UX)** cho sản phẩm: các luồng người dùng (user flow), wireframe và đặc tả tương tác. UX chuyển các yêu cầu thành những màn hình và hành trình cụ thể mà User Story hiện thực.
 
-> VI: Thư mục này chứa thiết kế trải nghiệm người dùng: luồng, wireframe và đặc tả tương tác.
+> EN: This folder holds the user-experience design for the product.
 
-## What goes here
+## Chứa gì
 
-- User flows and journey maps.
-- Wireframes and screen specifications.
-- Interaction and state specifications (loading, empty, error states).
-- Links to external design files (e.g. Figma) where the canonical source lives.
+- Luồng người dùng (user flow) và bản đồ hành trình (journey map).
+- Wireframe và đặc tả màn hình.
+- Đặc tả tương tác và trạng thái (loading/đang tải, empty/rỗng, error/lỗi).
+- Liên kết tới các tệp thiết kế bên ngoài (ví dụ Figma) — nơi đặt nguồn chuẩn (canonical source).
 
-## Naming convention
+## Quy ước đặt tên
 
-`UX-001-short-slug.md` — e.g. `UX-001-novaapp-topup-flow.md`.
+`UX-001-short-slug.md` — ví dụ `UX-001-novaapp-topup-flow.md`.
 
-## Traceability
+## Truy vết (Upstream/Downstream)
 
-- **Upstream:** **PRD** ([`../../01-product/prd/`](../../01-product/prd/README.md)) and **Functional Requirements** ([`../../02-requirements/functional/`](../../02-requirements/functional/README.md)).
-- **Downstream:** Informs **User Stories** in [`../../04-delivery/stories/`](../../04-delivery/stories/README.md).
+- **Upstream (phía trước):** **PRD** ([`../../01-product/prd/`](../../01-product/prd/README.md)) và **Functional Requirements (yêu cầu chức năng)** ([`../../02-requirements/functional/`](../../02-requirements/functional/README.md)).
+- **Downstream (phía sau):** Định hướng cho **User Story** trong [`../../04-delivery/stories/`](../../04-delivery/stories/README.md).
 
 ## Template
 
-No template — UX artifacts are visual. Keep a short Markdown spec with frontmatter (`id`, `title`, `status`, `owner`, `date`) and link to the canonical design file.
+Không có template — tài liệu UX mang tính trực quan. Hãy giữ một đặc tả Markdown ngắn kèm frontmatter (siêu dữ liệu ở đầu tệp) (`id`, `title`, `status`, `owner`, `date`) và liên kết tới tệp thiết kế chuẩn.
 
-## Owner
+## Người sở hữu
 
-**UX Designer**.
+**UX Designer (Nhà thiết kế trải nghiệm người dùng)**.

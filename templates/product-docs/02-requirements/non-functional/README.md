@@ -1,29 +1,29 @@
 # Non-Functional Requirements (NFR)
 
-## Role
+## Vai trò
 
-Non-functional requirements describe **quality attributes** the system must meet — performance, security, scalability, availability, and similar "-ilities". Each NFR pairs a measurable metric with a target and a rationale so it can be verified, not just asserted.
+Non-Functional Requirements (NFR — yêu cầu phi chức năng) mô tả các **thuộc tính chất lượng** mà hệ thống phải đạt — hiệu năng, bảo mật, khả năng mở rộng, tính sẵn sàng và các "-ilities" tương tự. Mỗi NFR ghép một metric (chỉ số) đo được với một mục tiêu (target) và một lý do (rationale), để có thể kiểm chứng chứ không chỉ khẳng định suông.
 
-> VI: Yêu cầu phi chức năng mô tả thuộc tính chất lượng như hiệu năng, bảo mật, khả năng mở rộng.
+> EN: Non-functional requirements describe quality attributes the system must meet.
 
-## What goes here
+## Chứa gì
 
-- One file per non-functional requirement.
-- Category, the metric, its target, and the rationale.
+- Mỗi yêu cầu phi chức năng một tệp.
+- Hạng mục, metric (chỉ số), mục tiêu của nó, và lý do.
 
-## Naming convention
+## Quy ước đặt tên
 
-`NFR-001-short-slug.md` — e.g. `NFR-001-novaapp-topup-latency.md`.
+`NFR-001-short-slug.md` — ví dụ `NFR-001-novaapp-topup-latency.md`.
 
-## Traceability
+## Truy vết (Upstream/Downstream)
 
-- **Upstream:** **PRD** in [`../../01-product/prd/`](../../01-product/prd/README.md); often informed by **Architecture / ADRs** in [`../../03-design/`](../../03-design/README.md).
-- **Downstream:** Constrains **Epics/Stories** in [`../../04-delivery/`](../../04-delivery/README.md) and is validated by **Test Plans** in [`../../04-delivery/test-plans/`](../../04-delivery/test-plans/README.md).
+- **Upstream (phía trước):** **PRD** trong [`../../01-product/prd/`](../../01-product/prd/README.md); thường được định hướng bởi **Architecture / ADR** trong [`../../03-design/`](../../03-design/README.md).
+- **Downstream (phía sau):** Ràng buộc **Epic/Story** trong [`../../04-delivery/`](../../04-delivery/README.md) và được kiểm định bởi **Test Plan** trong [`../../04-delivery/test-plans/`](../../04-delivery/test-plans/README.md).
 
 ## Template
 
 [`_TEMPLATE-nfr.md`](_TEMPLATE-nfr.md)
 
-## Owner
+## Người sở hữu
 
-**Tech Lead / Architect**.
+**Tech Lead / Architect (Kiến trúc sư)**.
