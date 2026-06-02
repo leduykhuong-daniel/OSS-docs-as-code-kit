@@ -50,10 +50,11 @@ Bộ kiểm tra tài liệu cơ bản chỉ gồm 3 thứ:
 | **Link check** | Link nội bộ hoặc ngoài bị gãy | lychee, markdown-link-check |
 | **Frontmatter** | Thiếu trường bắt buộc (`title`, `status`...) | script nhỏ tự viết |
 
-Chính repo này có một script kiểm tra như vậy: [`scripts/validate-skills.sh`](../../../scripts/validate-skills.sh). Nó làm hai việc đơn giản:
+Chính repo này có một script kiểm tra như vậy: [`scripts/validate-skills.sh`](../../../scripts/validate-skills.sh). Nó làm ba việc đơn giản:
 
 1. Kiểm `plugin.json` có phải JSON hợp lệ không.
-2. Kiểm mỗi `SKILL.md` có đủ frontmatter `name` và `description` không.
+2. Kiểm `marketplace.json` có phải JSON hợp lệ không.
+3. Kiểm mỗi `SKILL.md` có đủ frontmatter `name` và `description` không.
 
 Nếu thiếu, script in dòng `ERR` và thoát với mã lỗi khác 0 — tức là "có vấn đề, dừng lại". Bạn chạy thử ngay ở máy:
 
@@ -73,16 +74,19 @@ Bạn chỉ cần một file cấu hình. Repo này dùng [`.github/workflows/va
 
 ```yaml
 name: validate
-on: [pull_request, push]      # chạy mỗi PR và mỗi lần push
+on:
+  pull_request:                # chạy mỗi PR
+  push:
+    branches: [main]           # và mỗi lần push vào main
 jobs:
-  validate:
+  validate-skills:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4              # lấy code về
       - run: bash scripts/validate-skills.sh   # chạy đúng script ở phần 2
 ```
 
-Đọc nó như một câu: *"Mỗi khi có pull request, hãy lấy code về và chạy `validate-skills.sh`."*
+Đọc nó như một câu: *"Mỗi khi có pull request (hoặc push vào main), hãy lấy code về và chạy `validate-skills.sh`."* (Snippet trên đã lược bớt bước cài Python để gọn — mở file thật để xem đầy đủ.)
 
 Kết quả hiện ngay trong PR:
 

@@ -105,6 +105,10 @@ Ba điều cần nắm về cây này:
 
 > 💡 **Quy tắc đặt file một dòng:** *Riêng của một đội → trong thư mục mini-app đó. Là ranh giới giữa các đội → `contracts/`. Dùng chung mọi đội → `docs/platform/`.* Ba câu này quyết định 95% chuyện "file này để đâu".
 
+<!-- -->
+
+> 📂 **Có ví dụ chạy được:** [`examples/nova-superapp/`](../../../examples/nova-superapp/) là bản NovaApp đã dựng thật để bạn nghiên cứu. **Lưu ý:** ví dụ đó cố ý dùng layout *đơn giản hoá* để golden thread dễ theo trên lần đọc đầu — product-docs đặt ở `docs/product-docs/` cấp super-app (thay vì lồng trong từng mini-app) và contract để phẳng dạng `contracts/payments-refund.contract.md` (thay vì `contracts/payments/refund-v1.md` + `refund-v2.md`). Cây ở trên là layout **đầy đủ-quy mô** cho đội lớn nhiều mini-app. *Cả hai đều hợp lệ* — chọn layout phẳng khi mới bắt đầu, tách subfolder khi số mini-app và số phiên bản contract tăng lên.
+
 ### 2.2 Sơ đồ luồng: ai đọc tài liệu của ai
 
 Cấu trúc trên không phải để trang trí — nó *mã hóa* các đường đọc giữa các đội. Sơ đồ dưới cho thấy đội Booking đọc contract của Payments thế nào (chính là đường mà Minh đã đi sai ở Lesson 1):

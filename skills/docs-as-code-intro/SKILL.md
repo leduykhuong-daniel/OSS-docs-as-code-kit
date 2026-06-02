@@ -35,8 +35,9 @@ Concretely, that means four habits:
 
 ## Worked example
 
-See [`examples/`](../../examples/) for a before/after of a runbook converted from a shared
-document into a reviewed, CI-validated Markdown file.
+See [`examples/nova-superapp/`](../../examples/nova-superapp/) for a complete super-app
+documented end-to-end in Markdown: a single feature traced from business need (BRD) all the
+way to test plan and inter-team API contract, with CODEOWNERS and a CI workflow.
 
 ## Where to go next
 

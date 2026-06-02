@@ -16,3 +16,5 @@ jobs:
           python-version: "3.x"
       - name: Validate plugin manifest + skills
         run: bash scripts/validate-skills.sh
+      - name: Verify contracts have required frontmatter
+        run: bash scripts/check-contracts.sh

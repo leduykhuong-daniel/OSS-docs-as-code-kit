@@ -19,3 +19,9 @@ docs/_site/
 
 # Logs
 *.log
+
+# Meta-cognitive command outputs (red-team, verify, etc.) — local only
+.auto/
+
+# Obsidian per-user workspace config — not part of the kit
+.obsidian/

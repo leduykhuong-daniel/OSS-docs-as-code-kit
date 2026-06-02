@@ -6,6 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
 [![Content: CC BY 4.0](https://img.shields.io/badge/Content-CC--BY--4.0-lightgrey.svg)](LICENSE-CONTENT)
+[![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-plugin-7C3AED.svg)](.claude-plugin/plugin.json)
 
 [Tiếng Việt](README.md) | **English**
 
@@ -26,10 +27,24 @@ Two purposes at once:
 
 | You are… | Take this path |
 |---|---|
-| New to docs-as-code | Read the [5 fundamental lessons](docs/lessons/) in order (currently Vietnamese-first) |
+| New to docs-as-code | Read the [6 fundamental lessons](docs/lessons/) in order (currently Vietnamese-first) |
 | Ready to apply it | Copy [`templates/product-docs/`](templates/product-docs/) into your repo's `docs/` |
+| Want a full, real example | Read [`examples/nova-superapp/`](examples/nova-superapp/) — a complete super-app documented end-to-end |
 | Want the tooling | See Quick start below |
 | Want to understand the repo | Every folder has a `README.md` describing its role |
+
+### Track A — Fundamentals (6 lessons)
+
+| # | Lesson | What you'll learn |
+|---|---|---|
+| 1 | [Why Docs-as-Code](docs/lessons/fundamentals/lesson-1-tai-sao-docs-as-code.md) | Principle + 4 core habits + super-app/mini-app context |
+| 2 | [Writing in Markdown](docs/lessons/fundamentals/lesson-2-viet-bang-markdown.md) | Authoring, frontmatter, diagram-as-code |
+| 3 | [Doc Architecture & Traceability](docs/lessons/fundamentals/lesson-3-kien-truc-tai-lieu-traceability.md) | BRD → PRD → FR → Story → Test |
+| 4 | [Git & Pull Requests for docs](docs/lessons/fundamentals/lesson-4-git-pull-request.md) | Collaborate, review docs like code |
+| 5 | [Automation & Scaling](docs/lessons/fundamentals/lesson-5-tu-dong-hoa-mo-rong.md) | CI/CD, docs site, team rollout |
+| 6 | [Capstone — Super-App Strategy](docs/lessons/fundamentals/lesson-6-capstone-super-app.md) | Recap + end-to-end case study |
+
+> **Track B — Agentic Workflow** (using AI agents with docs-as-code): coming soon.
 
 ## Quick start (Claude Code)
 
@@ -42,12 +57,17 @@ Two purposes at once:
 
 | Path | What it is |
 |---|---|
-| `docs/lessons/` | The curriculum — 5 fundamental lessons (Track A) |
+| `docs/lessons/` | The curriculum — 6 fundamental lessons (Track A) |
+| `examples/nova-superapp/` | A complete worked example — NovaApp super-app, fully documented (traceable golden thread) |
 | `templates/product-docs/` | Product-docs architecture (BRD → PRD → FR/NFR → Epic → Story → Test + traceability) |
 | `skills/` | Source of truth — Claude Code `SKILL.md` files |
 | `commands/`, `agents/` | Slash commands and subagents |
 | `AGENTS.md` | Cross-tool baseline ([agents.md](https://agents.md) standard) |
 | `docs/`, `scripts/` | Supplementary docs and CI scripts |
+
+## Contributing
+
+This project uses a **BDFL-hybrid** model: a trusted core team has write access; everyone else contributes via pull requests with CI + review. See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## License
 

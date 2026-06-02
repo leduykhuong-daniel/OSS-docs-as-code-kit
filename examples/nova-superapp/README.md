@@ -91,4 +91,8 @@ nova-superapp/
 - ID chảy theo đúng thứ tự: **BRD-001 → PRD-001 → FR-001 (+NFR-001) → EPIC-001 → STORY-001 → TEST-001**, với **ADR-001** dẫn dắt thiết kế và **contract `payments-refund`** là artifact giao diện.
 - Contract `payments-refund` **v2** là **single source of truth** *(nguồn chân lý duy nhất)* — cả `payments/docs/refund-api.md` và `booking/docs/refund-integration.md` đều trỏ về nó, không bản nào tự mô tả lại field để tránh lệch (drift).
 
+> **Lưu ý về layout:** ví dụ này cố ý dùng cấu trúc *đơn giản hoá* để golden thread dễ theo — product-docs đặt ở `docs/product-docs/` cấp super-app và contract để phẳng (`contracts/payments-refund.contract.md`). [Lesson 6 §2.1](../../docs/lessons/fundamentals/lesson-6-capstone-super-app.md) trình bày layout **đầy đủ-quy mô** cho đội lớn (product-docs lồng trong từng mini-app, `contracts/payments/refund-v1.md` + `refund-v2.md`). Cả hai đều hợp lệ — bắt đầu phẳng, tách subfolder khi quy mô tăng.
+
+<!-- -->
+
 > Đây là tài liệu mẫu để học. Mọi tên đội (`@team-payments`...) là placeholder. CI ở đây là minh hoạ — GitHub chỉ chạy `.github/` ở gốc repo thật, không phải trong thư mục ví dụ này.

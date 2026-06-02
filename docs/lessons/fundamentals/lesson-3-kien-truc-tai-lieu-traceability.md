@@ -305,6 +305,7 @@ Mục tiêu: tự tay đi MỘT sợi chỉ traceability hoàn chỉnh.
    - `00-discovery/brd/BRD-001-<slug>.md` — nêu vấn đề nghiệp vụ + mục tiêu đo được.
    - `01-product/prd/PRD-001-<slug>.md` — khung sản phẩm, link upstream BRD-001.
    - `02-requirements/functional/FR-001-<slug>.md` — một hành vi atomic, có acceptance criteria.
+   - `02-requirements/non-functional/NFR-001-<slug>.md` — một thuộc tính chất lượng *đo được* (ví dụ: độ trễ, uptime). Điền `metric:`, `target:`, `rationale:`. *(Nếu tính năng của bạn không có ràng buộc chất lượng rõ ràng, ghi chú "không áp dụng" và để cột NFR trống — nhưng hãy chủ động kiểm tra, đừng bỏ quên.)*
    - `04-delivery/stories/STORY-001-<slug>.md` — câu "As a / I want / so that" + Given/When/Then.
    - `04-delivery/test-plans/TEST-001-<slug>.md` — ít nhất ba ca test, cột "Verifies" trỏ về FR-001.
 
