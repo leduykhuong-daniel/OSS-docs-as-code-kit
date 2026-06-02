@@ -19,13 +19,13 @@ language: vi
 
 Chiều thứ Sáu. Minh — lập trình viên mới của đội **Booking** (đặt chỗ) — cần làm tính năng hoàn tiền cho khách hủy đặt chỗ.
 
-May quá, đội **Payments** (thanh toán) đã có sẵn API hoàn tiền, lại có hẳn tài liệu trên Confluence (wiki nội bộ). Minh mở tài liệu, làm đúng từng chữ: gọi `POST /refunds` với hai trường `order_id` và `amount`. Chạy thử trên máy: ổn. Ship.
+May quá, super-app đã có sẵn API hoàn tiền **dùng chung** — do **đội nền tảng** *(đội super-app, lo các dịch vụ back-end chung cho mọi mini-app)* cung cấp — lại có hẳn tài liệu trên Confluence (wiki nội bộ). Minh mở tài liệu, làm đúng từng chữ: gọi `POST /refunds` với hai trường `order_id` và `amount`. Chạy thử trên máy: ổn. Ship.
 
 Thứ Hai, tổng đài cháy máy. Hàng trăm khách hủy chỗ cuối tuần nhưng **không ai nhận được tiền hoàn**.
 
 Chuyện gì đã xảy ra?
 
-Ba tuần trước, đội Payments thêm một trường **bắt buộc** mới vào API hoàn tiền: `reason` (lý do hoàn tiền), để tuân thủ một quy định mới. Họ sửa code, sửa test, ship lên production. Nhưng tài liệu trên Confluence thì... không ai đụng tới. Nó vẫn ghi API chỉ cần `order_id` và `amount`.
+Ba tuần trước, đội nền tảng thêm một trường **bắt buộc** mới vào API hoàn tiền dùng chung: `reason` (lý do hoàn tiền), để tuân thủ một quy định mới. Họ sửa code, sửa test, ship lên production. Nhưng tài liệu trên Confluence thì... không ai đụng tới. Nó vẫn ghi API chỉ cần `order_id` và `amount`.
 
 Minh làm **đúng tài liệu**. Tài liệu **sai**. Mọi yêu cầu hoàn tiền của Booking bị API trả về lỗi `400 Bad Request` — và vì code Booking không kiểm tra kỹ, lỗi bị nuốt im lặng. Tiền không được hoàn, không một cảnh báo nào, suốt cả cuối tuần.
 
@@ -33,7 +33,7 @@ Kết quả: nửa ngày truy ngược nguyên nhân, một cuộc họp căng t
 
 > **"Tại sao tài liệu lại nói một đằng, code làm một nẻo?"**
 
-Minh không sai. Đội Payments cũng không lười — họ có cập nhật, chỉ là cập nhật *code* mà quên *tài liệu*. Thủ phạm thật sự là một thứ vô hình: **không có gì buộc tài liệu phải đi cùng code.** Khi cập nhật tài liệu là một việc rời, tùy hứng, nó sẽ luôn bị bỏ lại phía sau. Hiện tượng này có tên: **documentation rot** *(tình trạng tài liệu cũ dần và lệch khỏi code đến mức gây hiểu sai)*.
+Minh không sai. Đội nền tảng cũng không lười — họ có cập nhật, chỉ là cập nhật *code* mà quên *tài liệu*. Thủ phạm thật sự là một thứ vô hình: **không có gì buộc tài liệu phải đi cùng code.** Khi cập nhật tài liệu là một việc rời, tùy hứng, nó sẽ luôn bị bỏ lại phía sau. Hiện tượng này có tên: **documentation rot** *(tình trạng tài liệu cũ dần và lệch khỏi code đến mức gây hiểu sai)*.
 
 > 💡 **Hình dung:** Tài liệu tách rời code giống tấm bản đồ giấy của một thành phố đang xây. Bản đồ in hôm nay, ngày mai đã có con đường mới mà nó không biết. Bạn càng tin bản đồ cũ, bạn càng lạc sâu.
 
@@ -67,7 +67,7 @@ Tài liệu viết bằng Markdown (ngôn ngữ đánh dấu văn bản đơn gi
 Tài liệu nằm trong Git, **cùng kho mã với code nó mô tả**. Mỗi lần sửa là một commit (một mốc ghi vào lịch sử). Bạn luôn trả lời được: ai sửa, sửa gì, khi nào, và vì sao.
 
 **3. Review qua pull request.**
-Mọi thay đổi tài liệu đi qua **pull request** / PR *(đề nghị gộp thay đổi để đồng đội xem trước khi nhập vào nhánh chính)*. Nếu đội Payments sửa API trong một PR mà quên tài liệu, người review sẽ hỏi ngay tại cửa: *"Đổi API rồi, tài liệu đâu?"*
+Mọi thay đổi tài liệu đi qua **pull request** / PR *(đề nghị gộp thay đổi để đồng đội xem trước khi nhập vào nhánh chính)*. Nếu đội cung cấp API sửa API trong một PR mà quên tài liệu, người review sẽ hỏi ngay tại cửa: *"Đổi API rồi, tài liệu đâu?"*
 
 **4. CI tự kiểm tra.**
 CI *(Continuous Integration — máy tự chạy kiểm tra mỗi khi có thay đổi)* soi tài liệu giúp bạn: link có gãy không, định dạng có đúng không, thuật ngữ có nhất quán không. Sai thì CI báo đỏ và chặn lại — y như test code thất bại.
@@ -83,7 +83,7 @@ Mấu chốt nằm ở chỗ: **4 thói quen này không rời rạc — chúng 
 Khi tài liệu sống như code, ba điều giá trị xuất hiện — và cái đầu tiên là cả lý do tồn tại của phương pháp này.
 
 **① Tài liệu luôn đồng bộ — vì đi chung một PR với code.**
-Đây là lợi ích lớn nhất, lớn hơn tất cả phần còn lại cộng lại. Khi Payments thêm trường `reason`, họ sửa code **và** sửa tài liệu **trong cùng một pull request**. Người review thấy cả hai cùng lúc. Tài liệu lỗi thời không còn chỗ để âm thầm tồn tại. Câu chuyện của Minh sẽ kết thúc khác: anh đọc tài liệu đã đúng, thêm `reason`, xong.
+Đây là lợi ích lớn nhất, lớn hơn tất cả phần còn lại cộng lại. Khi đội nền tảng thêm trường `reason`, họ sửa code **và** sửa tài liệu **trong cùng một pull request**. Người review thấy cả hai cùng lúc. Tài liệu lỗi thời không còn chỗ để âm thầm tồn tại. Câu chuyện của Minh sẽ kết thúc khác: anh đọc tài liệu đã đúng, thêm `reason`, xong.
 
 **② Ai cũng sửa được — rào cản gần như bằng không.**
 Thấy tài liệu sai? Sửa một file text, mở PR, 2 phút. Không cần xin quyền Confluence, không cần "liên hệ người quản lý trang". Tài liệu thành tài sản chung mà cả đội cùng chăm.
@@ -97,7 +97,7 @@ Trong một ứng dụng đơn lẻ, documentation rot gây phiền. Trong một
 
 | Đặc điểm super-app | Vì sao documentation rot nguy hiểm hơn |
 |---|---|
-| **Nhiều đội đọc tài liệu của nhau** | Booking xài API của Payments. Tài liệu sai của *một* đội thành lỗi của *đội khác* — đúng như Minh. |
+| **Nhiều đội đọc tài liệu của nhau** | Booking xài API hoàn tiền dùng chung (do đội nền tảng cung cấp). Tài liệu sai của *đội cung cấp* thành lỗi của *đội tiêu dùng* — đúng như Minh. |
 | **shell dùng chung** | Mọi **mini-app** *(ứng dụng nhỏ chạy trong super-app)* dựa trên "hợp đồng" của **shell** *(lớp vỏ chung)*. Tài liệu shell sai làm lệch *tất cả* mini-app cùng lúc. |
 | **Vòng đời lệch nhau** | Wallet ship hằng tuần, Rewards hằng tháng. Khi nhịp khác nhau, tài liệu là **ngôn ngữ chung duy nhất** giữ mọi người đồng bộ. Nó sai là mất điểm tựa. |
 
@@ -109,26 +109,29 @@ Trong super-app, tài liệu không phải "ghi chú cho riêng mình" — nó l
 
 ```
 nova-superapp/                          # Repo super-app (monorepo)
-├── shell/                              # Lớp vỏ dùng chung (host shell)
+├── shell/                              # Lớp vỏ dùng chung (đội super-app)
 │   ├── src/
 │   └── docs/                           # tài liệu của shell
+├── bff/                                # ★ Cổng API back-end dùng chung (đội super-app)
+│   ├── src/
+│   └── docs/                           # tài liệu API của BFF (gồm hoàn tiền)
 ├── mini-apps/
 │   ├── payments/
 │   │   ├── src/
-│   │   └── docs/                       # tài liệu riêng của Payments
+│   │   └── docs/                       # tài liệu riêng của Payments (thanh toán/QR)
 │   ├── booking/      # (src/ + docs/)
 │   ├── wallet/       # (src/ + docs/)
 │   └── rewards/      # (src/ + docs/)
-├── contracts/                          # ★ Hợp đồng API giữa shell ↔ mini-app (versioned)
-│   ├── shell-to-miniapp.contract.md
-│   └── payments-refund.contract.md     # ← nơi trường `reason` được khai báo
+├── contracts/                          # ★ Hợp đồng API giữa các đội (versioned)
+│   ├── shell-to-miniapp.contract.md    #   shell ↔ mini-app
+│   └── bff-refund.contract.md          #   mini-app ↔ BFF — nơi trường `reason` được khai báo
 ├── docs/                               # Tài liệu toàn super-app
 │   └── product-docs/                   # kiến trúc BRD → PRD → FR → Story
 ├── .github/workflows/                  # CI: kiểm tra tài liệu + hợp đồng
 └── README.md
 ```
 
-Hãy chú ý thư mục `contracts/` — đây là mảnh ghép biến câu chuyện Minh thành bài học khép kín. Hợp đồng API giữa các đội sống ở đây **dưới dạng tài liệu**, được versioned và review như code. Khi Payments thêm trường `reason`, họ **buộc** phải sửa `payments-refund.contract.md` trong cùng PR. Hệ thống tự gọi đội Booking vào review (bạn sẽ học cơ chế CODEOWNERS ở Lesson 4), và CI có thể kiểm tra xem code có khớp hợp đồng không. Minh được cảnh báo *trước khi* lỗi xảy ra — chứ không phải sau một cuối tuần cháy máy.
+Hai thư mục đáng chú ý. **`bff/`** là **BFF** *(Backend-for-Frontend — cổng API back-end dùng chung do đội super-app sở hữu)*: API mà *nhiều* mini-app cùng cần — như hoàn tiền (Booking hủy chỗ, Wallet hoàn vào ví) — sống ở đây, thay vì nhét trong một mini-app. **`contracts/`** là mảnh ghép biến câu chuyện Minh thành bài học khép kín: hợp đồng API giữa các đội sống ở đây **dưới dạng tài liệu**, versioned và review như code. Khi đội nền tảng thêm trường `reason`, họ **buộc** phải sửa `bff-refund.contract.md` trong cùng PR. Hệ thống tự gọi đội Booking (đội tiêu dùng) vào review (bạn sẽ học cơ chế CODEOWNERS ở Lesson 4), và CI có thể kiểm tra xem code có khớp hợp đồng không. Minh được cảnh báo *trước khi* lỗi xảy ra — chứ không phải sau một cuối tuần cháy máy.
 
 > 📌 Đây mới chỉ là bức phác thảo. Lesson 3 đào sâu **kiến trúc tài liệu sản phẩm** (`product-docs/`), còn Lesson 6 dựng lại **toàn bộ chiến lược** cho super-app — gồm cả `contracts/`, Git strategy và CI/CD đầy đủ. (Ngoài monorepo, super-app cũng có thể tách thành nhiều repo riêng — Lesson 6 so sánh hai cách.)
 
@@ -188,13 +191,17 @@ Mọi file ở đây đều là Markdown, đi qua Git, được review qua PR, v
 
 > 📌 Mở thử `templates/product-docs/00-discovery/brd/_TEMPLATE-brd.md` để thấy một mẫu BRD *(Business Requirements Document — tài liệu yêu cầu nghiệp vụ)* thực tế trông ra sao.
 
+<!-- -->
+
+> 📂 **Muốn xem "đáp án" hoàn chỉnh trước?** Mở [`examples/nova-superapp/`](../../../examples/nova-superapp/) — một super-app NovaApp đã tài liệu hoá trọn vẹn, với đúng câu chuyện `reason` ở trên chảy xuyên từ BRD tới test. Các bài sau, mỗi bài tập đều trỏ về ví dụ này để bạn đối chiếu.
+
 ---
 
 ## 🛠 Bài tập thực hành
 
 Mục tiêu: tập "nhìn" tài liệu qua lăng kính **nguy cơ documentation rot** — kỹ năng quan trọng nhất sau bài này.
 
-**Bước 1 — Liệt kê.** Lập danh sách tài liệu hiện có của đội bạn. Chưa có đội thật? Hãy đóng vai phụ trách mini-app **Booking** của NovaApp và liệt kê tài liệu giả định: tài liệu API đặt chỗ, hướng dẫn tích hợp hoàn tiền với Payments, mô tả luồng hủy chỗ, ghi chú cấu hình shell.
+**Bước 1 — Liệt kê.** Lập danh sách tài liệu hiện có của đội bạn. Chưa có đội thật? Hãy đóng vai phụ trách mini-app **Booking** của NovaApp và liệt kê tài liệu giả định: tài liệu API đặt chỗ, hướng dẫn tích hợp hoàn tiền với BFF, mô tả luồng hủy chỗ, ghi chú cấu hình shell.
 
 **Bước 2 — Chấm nguy cơ.** Mỗi tài liệu gán **Cao / Trung / Thấp** kèm lý do ngắn. Gợi ý:
 
@@ -207,7 +214,7 @@ Mục tiêu: tập "nhìn" tài liệu qua lăng kính **nguy cơ documentation 
 
 | Tài liệu | Nơi lưu hiện tại | Nguy cơ | Lý do |
 |---|---|---|---|
-| API hoàn tiền (tích hợp Booking↔Payments) | Confluence | Cao | Đổi thường xuyên, tách rời code, liên đới 2 đội |
+| API hoàn tiền (tích hợp Booking↔BFF) | Confluence | Cao | Đổi thường xuyên, tách rời code, liên đới 2 đội |
 | ... | ... | ... | ... |
 
 **Bước 4 — Suy ngẫm.** Chọn một tài liệu nguy cơ Cao, viết 2–3 câu: nếu chuyển nó sang Docs-as-Code (Markdown + Git + PR + CI), câu chuyện của Minh sẽ thay đổi thế nào?
