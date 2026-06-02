@@ -46,6 +46,7 @@ git clone https://github.com/leduykhuong-daniel/OSS-docs-as-code-kit.git
 | `.cursor/rules/` | Cursor pointer rules (best-effort) |
 | `docs/` | Supplementary documentation site source |
 | `examples/` | Worked examples |
+| `templates/product-docs/` | Copyable **product-docs architecture** (BRD → PRD → FR/NFR → Epic → Story → Test + traceability) — every folder self-documents its role |
 
 ## Multi-tool support
 

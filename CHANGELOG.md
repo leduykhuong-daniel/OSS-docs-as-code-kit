@@ -15,3 +15,4 @@ All notable changes to this project are documented here. Format based on
 - Dual licensing: code under MIT, content under CC BY 4.0.
 - Governance: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `MAINTAINERS.md`, `CODEOWNERS`.
 - CI: `validate-skills.sh` + GitHub Actions `validate` workflow.
+- `templates/product-docs/` — copyable product-docs architecture (BRD → PRD → FR/NFR → Epic → Story → Test + traceability matrix), 30 files, every folder self-documented. All examples use the fictional "NovaApp" super-app (no proprietary data).
