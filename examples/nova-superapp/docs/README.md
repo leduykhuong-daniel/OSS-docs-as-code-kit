@@ -33,8 +33,8 @@ Toàn bộ `product-docs/` ở đây đã được **điền cho một tính nă
 
 ## Thứ tự đọc (downstream)
 
-`BRD-001 → PRD-001 → FR-001 (+NFR-001) → ADR-001 → contract payments-refund v2 → EPIC-001 → STORY-001 → TEST-001`
+`BRD-001 → PRD-001 → FR-001 (+NFR-001) → ADR-001 → contract bff-refund v2 → EPIC-001 → STORY-001 → TEST-001`
 
 ## Liên hệ contract
 
-Vì tính năng này chạm ranh giới giữa các đội (Payments cung cấp, Booking + Wallet tiêu dùng), sợi chỉ traceability đi *qua* một contract: [`payments-refund`](../contracts/payments-refund.contract.md). Đó là điểm khác biệt so với traceability của một dự án đơn lẻ.
+Vì tính năng này chạm ranh giới giữa các đội (**BFF** (đội super-app) cung cấp, Booking + Wallet tiêu dùng), sợi chỉ traceability đi *qua* một contract: [`bff-refund`](../contracts/bff-refund.contract.md). Đó là điểm khác biệt so với traceability của một dự án đơn lẻ.

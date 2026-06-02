@@ -11,7 +11,7 @@ traceability:
     - EPIC-001-refund-compliance
     - FR-001-refund-reason
   informed_by:
-    - CONTRACT-payments-refund
+    - CONTRACT-bff-refund
   downstream:
     - TEST-001-refund-reason
 ---
@@ -41,6 +41,6 @@ traceability:
 
 - Epic: [`EPIC-001`](../epics/EPIC-001-refund-compliance.md)
 - Requirement: [`FR-001`](../../02-requirements/functional/FR-001-refund-reason.md)
-- Contract (SSOT): [`payments-refund` v2](../../../../contracts/payments-refund.contract.md)
+- Contract (SSOT): [`bff-refund` v2](../../../../contracts/bff-refund.contract.md)
 - Tài liệu tích hợp consumer: [`booking/docs/refund-integration.md`](../../../../mini-apps/booking/docs/refund-integration.md)
 - Test: [`TEST-001`](../test-plans/TEST-001-refund-reason.md)

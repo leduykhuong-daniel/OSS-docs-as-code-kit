@@ -24,19 +24,19 @@ Mini-app không tự ý gọi shell — nó tuân theo một **contract** *(hợ
 
 1. Mini-app khai báo manifest (id, route gốc, quyền cần xin).
 2. Shell nạp mini-app theo `shell-to-miniapp` contract — xem [`../../contracts/shell-to-miniapp.contract.md`](../../contracts/shell-to-miniapp.contract.md).
-3. Khi người dùng mở mini-app, shell thực hiện **auth handshake**: cấp token phiên; mini-app dùng token đó gọi API của mini-app khác (ví dụ Booking gọi `/refunds` của Payments).
+3. Khi người dùng mở mini-app, shell thực hiện **auth handshake**: cấp token phiên; mini-app dùng token đó gọi API của BFF (ví dụ Booking gọi `/refunds` của BFF).
 
 ```mermaid
 flowchart LR
     USER["Người dùng"] --> SHELL["Shell (host)"]
     SHELL -- "auth handshake + token" --> BOOK["Booking mini-app"]
-    SHELL -- "auth handshake + token" --> PAY["Payments mini-app"]
-    BOOK -- "gọi /refunds (kèm token)" --> PAY
+    SHELL -- "auth handshake + token" --> BFF["BFF (đội super-app)"]
+    BOOK -- "gọi /refunds (kèm token)" --> BFF
 ```
 
 ## Liên quan tới golden thread
 
-Khi Booking gọi API hoàn tiền của Payments (golden thread của repo này), *token* đến từ auth handshake của shell, còn *hình dạng request* (bao gồm field `reason` bắt buộc) đến từ contract [`payments-refund`](../../contracts/payments-refund.contract.md). Shell lo phần "ai được gọi"; contract lo phần "gọi thế nào".
+Khi Booking gọi API hoàn tiền của **BFF** (golden thread của repo này), *token* đến từ auth handshake của shell, còn *hình dạng request* (bao gồm field `reason` bắt buộc) đến từ contract [`bff-refund`](../../contracts/bff-refund.contract.md). Shell lo phần "ai được gọi"; contract lo phần "gọi thế nào".
 
 ## Tài liệu liên quan
 

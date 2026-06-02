@@ -19,6 +19,6 @@ language: vi
 
 ## Liên quan golden thread
 
-**Không trực tiếp.** Rewards không phải provider hay consumer của contract `payments-refund`. Nó được đưa vào ví dụ để cho thấy: trong ma trận traceability, sẽ có hàng *không* chạm contract nào (cột Contract để trống) — đó là điều bình thường.
+**Không trực tiếp.** Rewards không phải provider hay consumer của contract `bff-refund`. Nó được đưa vào ví dụ để cho thấy: trong ma trận traceability, sẽ có hàng *không* chạm contract nào (cột Contract để trống) — đó là điều bình thường.
 
 > Tài liệu này cố ý ngắn gọn. Một mini-app độc lập vẫn theo cùng chuẩn product-docs nhưng có chuỗi BRD→Test riêng (không trình bày ở ví dụ tối giản này).

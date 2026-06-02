@@ -2,7 +2,7 @@
 id: BRD-001
 title: "Tuân thủ quy định lưu lý do hoàn tiền"
 status: approved          # draft | in-review | approved | superseded
-owner: "Business Analyst (Payments)"
+owner: "Business Analyst (super-app, Platform)"
 created: "2026-05-15"
 updated: "2026-06-02"
 stakeholders:
@@ -29,7 +29,7 @@ traceability:
 ## 3. Scope
 
 **In scope**
-- Thu thập + lưu lý do cho *mọi* lệnh hoàn tiền qua API của Payments.
+- Thu thập + lưu lý do cho *mọi* lệnh hoàn tiền qua API hoàn tiền của BFF.
 - Mọi mini-app gọi hoàn tiền (Booking, Wallet) phải cung cấp lý do.
 
 **Out of scope**
@@ -41,20 +41,20 @@ traceability:
 | Stakeholder | Role | Interest |
 |-------------|------|----------|
 | Giám đốc tuân thủ | Sponsor | Tránh rủi ro pháp lý / phạt |
-| Trưởng Payments | Business owner | Sở hữu API hoàn tiền |
+| Trưởng super-app (Platform) | Business owner | Sở hữu API hoàn tiền (BFF) |
 | Trưởng Booking | Consumer | Đội gọi hoàn tiền nhiều nhất |
 
 ## 5. Success metrics
 
 | Metric | Baseline | Target | How measured |
 |--------|----------|--------|--------------|
-| % giao dịch hoàn tiền có lý do | 0% | 100% | Log Payments / dashboard tuân thủ |
+| % giao dịch hoàn tiền có lý do | 0% | 100% | Log BFF / dashboard tuân thủ |
 | Số request hoàn tiền thiếu lý do lọt production | (chưa đo) | 0 | CI contract check + monitor |
 
 ## 6. Constraints & assumptions
 
 - **Constraints:** Phải xong trước hạn quy định `2026-07-01`. Là **breaking change** với consumer.
-- **Assumptions:** Mọi lệnh hoàn tiền đều đi qua API của Payments (không có kênh ngầm).
+- **Assumptions:** Mọi lệnh hoàn tiền đều đi qua API hoàn tiền của BFF (không có kênh ngầm).
 
 ## 7. Open questions
 

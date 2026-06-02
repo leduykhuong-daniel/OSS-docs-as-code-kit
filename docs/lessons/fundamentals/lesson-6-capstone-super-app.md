@@ -17,13 +17,13 @@ language: vi
 Sau bài học này, bạn sẽ:
 
 1. Ghép được năm thói quen của Lesson 1–5 thành **một chiến lược thống nhất** cho cả super-app, thay vì năm kỹ thuật rời.
-2. Thiết kế được **cấu trúc repo super-app đầy đủ**: `shell/`, `mini-apps/`, `contracts/`, `docs/product-docs/` — và quyết định được **monorepo vs multi-repo** bằng bảng trade-off.
+2. Thiết kế được **cấu trúc repo super-app đầy đủ**: `shell/`, `bff/`, `mini-apps/`, `contracts/`, `docs/product-docs/` — và quyết định được **monorepo vs multi-repo** bằng bảng trade-off.
 3. Giải thích được vì sao **contract-first** *(định nghĩa hợp đồng trước, code và tài liệu bám theo)* là trái tim của docs cho super-app, và cách contract chặn "sự cố Minh" của Lesson 1.
 4. Áp dụng được **git strategy** xuyên đội: PR xuyên đội (cross-team), `CODEOWNERS` theo mini-app, quy tắc "docs + code trong cùng PR", và quy trình xử lý thay đổi contract.
 5. Mở rộng được CI/CD từ `validate-skills.sh` + `validate.yml` thật của repo lên một **pipeline quy mô super-app**.
 6. Lập được **ma trận traceability** xuyên nhiều mini-app, một mô hình **governance federated** *(mỗi đội tự quản tài liệu của mình theo chuẩn chung)*, và một **kế hoạch rollout 90 ngày** cho đội 20–40 người.
 
-> 📖 Bài này dùng nhiều thuật ngữ tiếng Anh không có từ Việt phổ biến (super-app, mini-app, shell, contract, monorepo, doc drift...). Lần đầu xuất hiện sẽ kèm giải thích; bảng đầy đủ ở [`docs/GLOSSARY.md`](../../GLOSSARY.md).
+> 📖 Bài này dùng nhiều thuật ngữ tiếng Anh không có từ Việt phổ biến (super-app, mini-app, shell, BFF, contract, monorepo, doc drift...). Lần đầu xuất hiện sẽ kèm giải thích; bảng đầy đủ ở [`docs/GLOSSARY.md`](../../GLOSSARY.md).
 
 ---
 
@@ -45,7 +45,7 @@ Mỗi mảnh tự nó đã hữu ích. Nhưng câu hỏi của bài Capstone nà
 
 Đây không còn là chuyện "viết tài liệu cho đẹp". Như Lesson 1 đã chỉ ra, trong super-app tài liệu là **hợp đồng giao tiếp giữa các đội** — một câu sai phá vỡ niềm tin và gây lỗi dây chuyền. Bài này dạy bạn dựng cái hệ thống khiến lỗi đó *gần như không thể xảy ra*.
 
-Chúng ta tiếp tục dùng super-app **hư cấu NovaApp**, gồm bốn mini-app generic: **Payments** (thanh toán), **Booking** (đặt chỗ), **Wallet** (ví), **Rewards** (điểm thưởng). Và xuyên suốt bài, ta sẽ quay lại **câu chuyện Minh** của Lesson 1 — lập trình viên đội Booking gọi API hoàn tiền thiếu trường bắt buộc `reason` vì tài liệu lỗi thời — để cho thấy: với chiến lược đầy đủ trong bài này, sự cố đó bị chặn **ngay tại review và CI**, không bao giờ ra tới production.
+Chúng ta tiếp tục dùng super-app **hư cấu NovaApp**, gồm bốn mini-app generic: **Payments** (thanh toán/QR), **Booking** (đặt chỗ), **Wallet** (ví), **Rewards** (điểm thưởng). Và xuyên suốt bài, ta sẽ quay lại **câu chuyện Minh** của Lesson 1 — lập trình viên đội Booking gọi API hoàn tiền thiếu trường bắt buộc `reason` vì tài liệu lỗi thời — để cho thấy: với chiến lược đầy đủ trong bài này, sự cố đó bị chặn **ngay tại review và CI**, không bao giờ ra tới production.
 
 ---
 
@@ -64,9 +64,14 @@ novaapp/                              # monorepo gốc
 │   └── docs/                         #   tài liệu shell (product-docs riêng của đội shell)
 │       └── product-docs/             #     00-discovery → 04-delivery cho shell
 │
+├── bff/                              # cổng API back-end dùng chung (đội super-app sở hữu)
+│   ├── src/                          #   code BFF (POST /refunds và các API dùng-chung)
+│   └── docs/                         #   tài liệu BFF
+│       └── product-docs/             #     FR/NFR/test cho các API BFF
+│
 ├── mini-apps/
 │   ├── payments/
-│   │   ├── src/                      #   code mini-app Payments
+│   │   ├── src/                      #   code mini-app Payments (thanh toán/QR)
 │   │   └── docs/product-docs/        #   tài liệu Payments (chuỗi BRD→Test riêng)
 │   ├── booking/
 │   │   ├── src/
@@ -78,11 +83,11 @@ novaapp/                              # monorepo gốc
 │       ├── src/
 │       └── docs/product-docs/
 │
-├── contracts/                        # ⭐ hợp đồng API giữa shell ↔ mini-app
+├── contracts/                        # ★ hợp đồng API giữa các đội (shell↔mini-app, mini-app↔BFF)
 │   ├── README.md                     #   quy ước contract + vòng đời
 │   ├── shell-host/                   #   API shell cung cấp cho mini-app
 │   │   └── navigation-v1.md
-│   └── payments/                     #   API Payments cung cấp cho mini-app khác
+│   └── bff/                          #   API BFF cung cấp cho mini-app (hoàn tiền + API dùng chung)
 │       ├── refund-v1.md
 │       └── refund-v2.md              #   phiên bản mới (thêm trường reason)
 │
@@ -100,41 +105,42 @@ novaapp/                              # monorepo gốc
 Ba điều cần nắm về cây này:
 
 - **Mỗi mini-app là một "thế giới con" hoàn chỉnh**: có `src/` (code) *và* `docs/product-docs/` (chuỗi tài liệu BRD→Test của riêng nó, đúng kiến trúc Lesson 3). Đội Payments sở hữu trọn `mini-apps/payments/`.
-- **`contracts/` là tầng đặc biệt, đứng riêng**: nó không thuộc về một đội nào — nó là *ranh giới* giữa các đội. Đây là phần mới so với một dự án đơn lẻ, và là trọng tâm của phần 3.
+- **`bff/` là back-end dùng chung của đội super-app**: nó chứa các API mà nhiều mini-app cùng gọi — như `POST /refunds`. Đội super-app (đội nền tảng) sở hữu `bff/`.
+- **`contracts/` là tầng đặc biệt, đứng riêng**: nó không thuộc về một đội mini-app nào — nó là *ranh giới* giữa các đội. Đây là phần mới so với một dự án đơn lẻ, và là trọng tâm của phần 3.
 - **`docs/` ở gốc chỉ chứa cái *xuyên* mini-app**: tài liệu nền tảng (`platform/`) và ma trận traceability tổng hợp. Cái gì riêng của một mini-app thì *không* để ở đây — nó sống trong mini-app đó.
 
-> 💡 **Quy tắc đặt file một dòng:** *Riêng của một đội → trong thư mục mini-app đó. Là ranh giới giữa các đội → `contracts/`. Dùng chung mọi đội → `docs/platform/`.* Ba câu này quyết định 95% chuyện "file này để đâu".
+> 💡 **Quy tắc đặt file một dòng:** *Riêng của một đội mini-app → trong thư mục mini-app đó. API dùng chung nhiều mini-app → `bff/`. Là ranh giới giữa các đội → `contracts/`. Dùng chung mọi đội → `docs/platform/`.* Bốn câu này quyết định 95% chuyện "file này để đâu".
 
 <!-- -->
 
-> 📂 **Có ví dụ chạy được:** [`examples/nova-superapp/`](../../../examples/nova-superapp/) là bản NovaApp đã dựng thật để bạn nghiên cứu. **Lưu ý:** ví dụ đó cố ý dùng layout *đơn giản hoá* để golden thread dễ theo trên lần đọc đầu — product-docs đặt ở `docs/product-docs/` cấp super-app (thay vì lồng trong từng mini-app) và contract để phẳng dạng `contracts/payments-refund.contract.md` (thay vì `contracts/payments/refund-v1.md` + `refund-v2.md`). Cây ở trên là layout **đầy đủ-quy mô** cho đội lớn nhiều mini-app. *Cả hai đều hợp lệ* — chọn layout phẳng khi mới bắt đầu, tách subfolder khi số mini-app và số phiên bản contract tăng lên.
+> 📂 **Có ví dụ chạy được:** [`examples/nova-superapp/`](../../../examples/nova-superapp/) là bản NovaApp đã dựng thật để bạn nghiên cứu. **Lưu ý:** ví dụ đó cố ý dùng layout *đơn giản hoá* để golden thread dễ theo trên lần đọc đầu — product-docs đặt ở `docs/product-docs/` cấp super-app (thay vì lồng trong từng mini-app) và contract để phẳng dạng `contracts/bff-refund.contract.md` (thay vì `contracts/bff/refund-v1.md` + `refund-v2.md`). Cây ở trên là layout **đầy đủ-quy mô** cho đội lớn nhiều mini-app. *Cả hai đều hợp lệ* — chọn layout phẳng khi mới bắt đầu, tách subfolder khi số mini-app và số phiên bản contract tăng lên.
 
 ### 2.2 Sơ đồ luồng: ai đọc tài liệu của ai
 
-Cấu trúc trên không phải để trang trí — nó *mã hóa* các đường đọc giữa các đội. Sơ đồ dưới cho thấy đội Booking đọc contract của Payments thế nào (chính là đường mà Minh đã đi sai ở Lesson 1):
+Cấu trúc trên không phải để trang trí — nó *mã hóa* các đường đọc giữa các đội. Sơ đồ dưới cho thấy đội Booking đọc contract của BFF thế nào (chính là đường mà Minh đã đi sai ở Lesson 1):
 
 ```mermaid
 flowchart TD
-    subgraph shell["shell/ (đội Shell)"]
-        SH_DOC["docs/product-docs"]
-        SH_CON["contracts/shell-host"]
-    end
-    subgraph pay["mini-apps/payments (đội Payments)"]
-        PAY_SRC["src/"]
-        PAY_DOC["docs/product-docs"]
+    subgraph sa["Đội super-app (Platform)"]
+        SHELL["shell/ — vỏ"]
+        BFF["bff/ — cổng API back-end"]
     end
     subgraph book["mini-apps/booking (đội Booking)"]
         BOOK_SRC["src/"]
     end
-    CON["contracts/payments/refund-v2.md<br/>(hợp đồng hoàn tiền)"]
+    subgraph wal["mini-apps/wallet (đội Wallet)"]
+        WAL_SRC["src/"]
+    end
+    CON["contracts/bff/refund-v2.md<br/>(hợp đồng hoàn tiền)"]
 
-    PAY_SRC -- "phải khớp" --> CON
+    BFF -- "code phải khớp" --> CON
     CON -- "Booking đọc để tích hợp" --> BOOK_SRC
-    SH_CON -- "mọi mini-app tuân theo" --> PAY_SRC
-    SH_CON -- "mọi mini-app tuân theo" --> BOOK_SRC
+    CON -- "Wallet đọc để tích hợp" --> WAL_SRC
+    SHELL -- "host contract: token, vòng đời" --> BOOK_SRC
+    SHELL -- "host contract" --> WAL_SRC
 ```
 
-Điểm mấu chốt: **Booking không đọc *code* của Payments — nó đọc *contract* của Payments.** Code Payments có thể đổi tự do miễn vẫn khớp contract. Contract là ngôn ngữ chung. Đó cũng là chỗ duy nhất cần được canh giữ cực kỳ chặt — vì sai một chỗ thì cả đội khác làm sai theo.
+Điểm mấu chốt: **Booking không đọc *code* của BFF — nó đọc *contract* của BFF.** Code BFF có thể đổi tự do miễn vẫn khớp contract. Contract là ngôn ngữ chung. Đó cũng là chỗ duy nhất cần được canh giữ cực kỳ chặt — vì sai một chỗ thì cả đội khác làm sai theo.
 
 ### 2.3 Monorepo vs multi-repo: chọn cái nào?
 
@@ -171,9 +177,42 @@ flowchart LR
 
 Đây là phần quan trọng nhất của bài, và là phần *mới* so với mọi thứ trước đó. Nếu Lesson 3 dạy bạn tổ chức tài liệu *bên trong* một mini-app, thì **contract** dạy bạn quản lý tài liệu *giữa* các mini-app — đúng chỗ mà sự cố Minh xảy ra.
 
-### 3.1 Contract là gì, và vì sao nó là docs-as-code
+### 3.1 Ba loại ranh giới — đừng lẫn
 
-Nhớ lại sự cố Minh ở Lesson 1: đội Payments thêm trường bắt buộc `reason` vào API hoàn tiền, sửa code, sửa test, ship. Nhưng tài liệu trên wiki thì *không ai đụng tới*. Minh đọc tài liệu cũ, gọi API thiếu `reason`, và hàng trăm khách không nhận được tiền hoàn suốt cuối tuần.
+Người mới hay nghĩ "contract = hai mini-app nói chuyện với nhau". Thực tế super-app có **ba loại ranh giới**, và contract ở mỗi loại trông khác nhau:
+
+| # | Ranh giới | Bản chất | Ai gọi ai | Phổ biến? |
+|---|-----------|----------|-----------|-----------|
+| ① | **Shell ↔ mini-app** | host contract: vòng đời (`onMount`...), điều hướng, cấp token | Shell điều phối mọi mini-app | Bắt buộc với mọi mini-app |
+| ② | **Mini-app ↔ BFF** | API nghiệp vụ (REST/gRPC): endpoint, field, mã lỗi HTTP | Mini-app *(front-end)* gọi BFF *(back-end)* | **Phổ biến nhất** — nơi drift hay xảy ra nhất |
+| ③ | **Mini-app ↔ mini-app** (trực tiếp) | một mini-app gọi thẳng capability của mini-app khác | Hiếm — thường **nên tránh** | Hiếm; gây coupling chặt |
+
+```mermaid
+flowchart TD
+    subgraph sa["Đội super-app (Platform)"]
+        SHELL["shell/ (vỏ)"]
+        BFF["bff/ — cổng API back-end<br/>POST /refunds (reason bắt buộc)"]
+    end
+    subgraph mini["Các đội mini-app (front-end)"]
+        BK["Booking"]
+        WL["Wallet"]
+    end
+    SHELL -- "① host: token, vòng đời" --> BK
+    SHELL -- "①" --> WL
+    BK -- "② API contract: refund" --> BFF
+    WL -- "②" --> BFF
+    BK -. "③ trực tiếp — tránh,<br/>đi vòng qua shell/BFF" .-x WL
+```
+
+**Golden thread của khóa — sự cố Minh — là loại ②, KHÔNG phải ③.** Booking là *mini-app front-end* (người dùng bấm "hủy & hoàn tiền"); nó gọi **BFF** (*back-end* xử lý `POST /refunds`). Hai mini-app front-end **không** tự phơi REST endpoint cho nhau gọi — chỉ **back-end** mới làm thế. Đó là lý do contract refund có `Authorization: Bearer <token>` và mã `400/401/409` — dấu hiệu của một API server.
+
+> 💡 **Vì sao refund ở BFF chứ không ở mini-app Payments?** Vì refund là API mà *nhiều* mini-app cùng cần (Booking hủy chỗ, Wallet hoàn vào ví). API dùng-chung-nhiều-mini-app sống ở **BFF** — cổng back-end của đội super-app — thay vì nhét vào một mini-app. Nếu nhét vào Payments, thì Booking phải phụ thuộc chéo vào Payments (coupling loại ③). BFF cắt nút đó: mini-app chỉ gọi một cổng chung.
+
+> 📌 **Lưu ý đặt tên:** **BFF** *(Backend-for-Frontend — cổng API back-end làm điểm vào chung cho front-end)* do **đội super-app** sở hữu (cùng đội với shell). Mini-app là *consumer*; BFF là *provider*. Đây là ranh giới giữa **hai đội thật** — đúng tinh thần "hai đội không đọc code của nhau, họ đọc contract của nhau".
+
+### 3.2 Contract là gì, và vì sao nó là docs-as-code
+
+Nhớ lại sự cố Minh ở Lesson 1: đội super-app thêm trường bắt buộc `reason` vào API hoàn tiền trong BFF, sửa code, sửa test, ship. Nhưng tài liệu trên wiki thì *không ai đụng tới*. Minh đọc tài liệu cũ, gọi API thiếu `reason`, và hàng trăm khách không nhận được tiền hoàn suốt cuối tuần.
 
 Câu hỏi gốc: **vì sao tài liệu API lại sống *tách rời* code API?** Câu trả lời của super-app là một artifact tên **contract**.
 
@@ -182,32 +221,32 @@ Một **contract** là tài liệu mô tả **giao kèo của một API giữa b
 - **Versioned** *(có phiên bản, lưu trong Git)* — `refund-v1.md`, `refund-v2.md`, không phải một trang wiki bị ghi đè im lặng.
 - **Reviewed** — mọi thay đổi contract đi qua PR; người tiêu dùng (consumer) được mời review.
 - **CI-checked** — máy kiểm code provider có *thực sự* khớp contract không.
-- **Sống cạnh code** — `contracts/payments/refund-v2.md` nằm cùng monorepo với `mini-apps/payments/src/`.
+- **Sống cạnh code** — `contracts/bff/refund-v2.md` nằm cùng monorepo với `bff/src/`.
 
 Khác biệt sống còn so với wiki của Minh: contract **không thể đổi âm thầm**. Đổi nó là một commit, một PR, một lượt review của các đội tiêu dùng. Cái lỗ hổng "không gì buộc tài liệu đi cùng code" (chẩn đoán của Lesson 1) bị **bịt kín tại tầng contract**.
 
 > 💡 **Một câu để nhớ:** Trong một dự án đơn lẻ, contract ẩn — code tự nói chuyện với nhau. Trong super-app nhiều đội, contract phải **hiện ra thành tài liệu** — vì hai đội không đọc code của nhau, họ đọc contract của nhau. Contract là tài liệu *bắt buộc* duy nhất trong cả khóa.
 
-### 3.2 Một contract mẫu trông như thế nào
+### 3.3 Một contract mẫu trông như thế nào
 
-Đây là `contracts/payments/refund-v2.md` — chính là contract mà *giá như* đã tồn tại thì Minh đã không sai. Để ý frontmatter khai báo phiên bản, consumer, và liên kết traceability ngược về yêu cầu:
+Đây là `contracts/bff/refund-v2.md` — chính là contract mà *giá như* đã tồn tại thì Minh đã không sai. Để ý frontmatter khai báo phiên bản, consumer, và liên kết traceability ngược về yêu cầu:
 
 ```markdown
 ---
-id: CONTRACT-payments-refund
+id: CONTRACT-bff-refund
 version: 2.0.0
 status: active           # draft | active | deprecated
-provider: payments
+provider: bff
 consumers: [booking, wallet]
 supersedes: refund-v1.md
 traceability:
   upstream:
-    - FR-014-payments-refund-reason
-    - BRD-007-payments-refund-compliance
+    - FR-014-bff-refund-reason
+    - BRD-007-bff-refund-compliance
 updated: "2026-06-02"
 ---
 
-# Contract — Payments Refund API (v2)
+# Contract — BFF Refund API (v2)
 
 ## Endpoint
 `POST /refunds`
@@ -245,9 +284,9 @@ Hãy đối chiếu với sự cố Minh. Nếu contract này tồn tại:
 2. Bảng lỗi nói rõ `400` khi thiếu `reason`, và dặn "**không** nuốt im lặng" — đúng cái bẫy đã hại Booking.
 3. Code Booking thêm `reason`. Không có cuối tuần cháy máy.
 
-Tài liệu *đúng*, vì nó **không thể trôi khỏi code** — phần 3.3 và 5 sẽ cho thấy cơ chế buộc nó đúng.
+Tài liệu *đúng*, vì nó **không thể trôi khỏi code** — phần 3.4 và 5 sẽ cho thấy cơ chế buộc nó đúng.
 
-### 3.3 Vòng đời một contract
+### 3.4 Vòng đời một contract
 
 Contract không bất biến — nó tiến hóa. Nhưng nó tiến hóa *có kỷ luật*, theo một vòng đời rõ ràng:
 
@@ -268,7 +307,7 @@ Hai loại thay đổi, hai cách xử lý khác nhau hẳn:
 - **Thay đổi không phá vỡ (non-breaking):** thêm một trường *optional*, thêm một mã lỗi mới. Consumer cũ vẫn chạy. → **bump minor** (v2.0 → v2.1), cùng file, ghi changelog.
 - **Thay đổi phá vỡ (breaking):** thêm trường *bắt buộc* (đúng case `reason`), đổi kiểu dữ liệu, gỡ endpoint. Consumer cũ sẽ *vỡ*. → **tạo phiên bản mới** (`refund-v2.md`), đánh dấu bản cũ `deprecated` kèm **hạn migration**, và — quan trọng nhất — **thông báo mọi consumer** (phần 4.4).
 
-> 📌 Quy tắc vàng của contract: **thêm trường bắt buộc luôn là breaking change.** Đây chính xác là cái mà đội Payments của Lesson 1 đã làm mà không coi là breaking — họ xử lý `reason` như một sửa đổi nội bộ, không phải một thay đổi giao kèo. Contract-first buộc bạn gọi đúng tên nó và kích hoạt quy trình thông báo.
+> 📌 Quy tắc vàng của contract: **thêm trường bắt buộc luôn là breaking change.** Đây chính xác là cái mà đội super-app của Lesson 1 đã làm mà không coi là breaking — họ xử lý `reason` như một sửa đổi nội bộ BFF, không phải một thay đổi giao kèo. Contract-first buộc bạn gọi đúng tên nó và kích hoạt quy trình thông báo.
 
 ---
 
@@ -281,25 +320,25 @@ Có cấu trúc repo (phần 2) và contract (phần 3) rồi, giờ cần **quy
 Trong monorepo, mọi đội chia sẻ một nhánh `main`. Quy ước đặt tên nhánh (mở rộng Lesson 4) thêm *tên mini-app* để biết ngay thay đổi thuộc đội nào:
 
 ```
-<loại>/<mini-app>/<mô-tả-ngắn-kebab-case>
+<loại>/<mini-app hoặc bff>/<mô-tả-ngắn-kebab-case>
 
 docs/booking/cancel-window-2h          # chỉ tài liệu Booking
-feat/payments/refund-reason-field      # code Payments (kèm contract + docs)
-contract/payments/refund-v2            # đổi contract (đụng nhiều đội)
+feat/bff/refund-reason-field           # code BFF (kèm contract + docs)
+contract/bff/refund-v2                 # đổi contract (đụng nhiều đội)
 ```
 
-Tiền tố `contract/` đáng có riêng: nó báo hiệu PR này chạm vào *ranh giới giữa các đội*, nên cần nhiều mắt hơn bình thường. Một người review PR `contract/payments/refund-v2` biết ngay: "đây không phải sửa nội bộ, đây là thay đổi giao kèo — phải kéo consumer vào".
+Tiền tố `contract/` đáng có riêng: nó báo hiệu PR này chạm vào *ranh giới giữa các đội*, nên cần nhiều mắt hơn bình thường. Một người review PR `contract/bff/refund-v2` biết ngay: "đây không phải sửa nội bộ, đây là thay đổi giao kèo — phải kéo consumer vào".
 
 ### 4.2 Pull request xuyên đội (cross-team)
 
 PR thông thường (Lesson 4) chỉ cần đội của mình review. PR xuyên đội thì khác: nó đụng tài liệu/contract mà *đội khác phụ thuộc*. Quy trình:
 
-1. Provider (Payments) mở PR đổi contract.
+1. Provider (đội super-app, chủ sở hữu BFF) mở PR đổi contract.
 2. `CODEOWNERS` **tự động gán** các consumer (Booking, Wallet) làm reviewer (phần 4.3).
 3. PR **không merge được** cho tới khi mỗi consumer bị ảnh hưởng *approve* — họ xác nhận "đội tôi đã biết và sẽ migrate".
 4. Mô tả PR phải nêu rõ: **ai bị ảnh hưởng**, **breaking hay không**, **hạn migration**.
 
-Đây là nâng cấp lớn so với sự cố Minh: thay vì Payments đổi API trong im lặng, giờ **Booking *bắt buộc* được mời vào bàn** trước khi thay đổi thành sự thật. Review xuyên đội biến "thông báo sau khi đã vỡ" thành "đồng thuận trước khi đổi".
+Đây là nâng cấp lớn so với sự cố Minh: thay vì đội super-app đổi API BFF trong im lặng, giờ **Booking *bắt buộc* được mời vào bàn** trước khi thay đổi thành sự thật. Review xuyên đội biến "thông báo sau khi đã vỡ" thành "đồng thuận trước khi đổi".
 
 ### 4.3 `CODEOWNERS` gán reviewer theo mini-app
 
@@ -315,17 +354,18 @@ PR thông thường (Lesson 4) chỉ cần đội của mình review. PR xuyên 
 /mini-apps/wallet/              @team-wallet
 /mini-apps/rewards/             @team-rewards
 
-# Shell: đội nền tảng
-/shell/                         @team-shell
-/docs/product-docs/platform/    @team-shell
+# Shell + BFF: đội super-app (đội nền tảng)
+/shell/                         @team-super-app
+/bff/                           @team-super-app
+/docs/product-docs/platform/    @team-super-app
 
 # ⭐ Contract: provider SỞ HỮU, nhưng consumer được gán review
 # (nhiều owner trên một dòng = tất cả được mời review)
-/contracts/payments/            @team-payments @team-booking @team-wallet
-/contracts/shell-host/          @team-shell @team-payments @team-booking @team-wallet @team-rewards
+/contracts/bff/                 @team-super-app @team-booking @team-wallet
+/contracts/shell-host/          @team-super-app @team-payments @team-booking @team-wallet @team-rewards
 ```
 
-Dòng `/contracts/payments/` là tinh túy của cả chiến lược: **đổi contract hoàn tiền của Payments → Booking và Wallet tự động bị kéo vào review.** Không ai phải nhớ "Booking đang dùng API này" — Git nhớ giúp, đúng như Lesson 4 đã hứa, nhưng giờ ở quy mô liên đội.
+Dòng `/contracts/bff/` là tinh túy của cả chiến lược: **đổi contract hoàn tiền của BFF → Booking và Wallet tự động bị kéo vào review.** Không ai phải nhớ "Booking đang dùng API này" — Git nhớ giúp, đúng như Lesson 4 đã hứa, nhưng giờ ở quy mô liên đội.
 
 ### 4.4 Docs + code + contract trong CÙNG một PR
 
@@ -333,10 +373,10 @@ Dòng `/contracts/payments/` là tinh túy của cả chiến lược: **đổi 
 
 ```mermaid
 flowchart LR
-    subgraph PR["MỘT pull request: feat/payments/refund-reason-field"]
-        CODE["① Code<br/>mini-apps/payments/src/refund.ts<br/>(thêm validate reason)"]
-        CONTRACT["② Contract<br/>contracts/payments/refund-v2.md<br/>(reason = bắt buộc)"]
-        DOCS["③ Docs<br/>mini-apps/payments/docs/...<br/>(FR + test plan cập nhật)"]
+    subgraph PR["MỘT pull request: feat/bff/refund-reason-field"]
+        CODE["① Code<br/>bff/src/refund.ts<br/>(thêm validate reason)"]
+        CONTRACT["② Contract<br/>contracts/bff/refund-v2.md<br/>(reason = bắt buộc)"]
+        DOCS["③ Docs<br/>bff/docs/product-docs/...<br/>(FR + test plan cập nhật)"]
     end
     PR --> REVIEW["Reviewer thấy cả ba<br/>cạnh nhau trong một diff"]
     REVIEW --> MERGE["merge → main"]
@@ -356,15 +396,15 @@ Checklist PR của repo (`CONTRIBUTING.md`) đã có ô *"Docs and code changed 
 
 ### 4.5 Xử lý thay đổi contract: provider sửa → consumer được notify
 
-Gói lại toàn bộ phần 4 bằng quy trình đầu-cuối khi Payments đổi contract hoàn tiền:
+Gói lại toàn bộ phần 4 bằng quy trình đầu-cuối khi đội super-app đổi contract hoàn tiền trong BFF:
 
 | Bước | Ai | Làm gì | Cơ chế |
 |------|-----|--------|--------|
-| 1 | Payments | Mở PR `contract/payments/refund-v2`, đánh dấu breaking | Branch + PR |
+| 1 | Đội super-app | Mở PR `contract/bff/refund-v2`, đánh dấu breaking | Branch + PR |
 | 2 | (tự động) | Booking + Wallet được gán reviewer | `CODEOWNERS` |
 | 3 | Booking + Wallet | Đọc contract, xác nhận ảnh hưởng, approve | Review xuyên đội |
-| 4 | (tự động) | CI kiểm code Payments khớp contract v2 | Contract test (phần 5) |
-| 5 | Payments | Merge; v1 thành `deprecated` kèm hạn `2026-07-01` | Branch protection |
+| 4 | (tự động) | CI kiểm code BFF khớp contract v2 | Contract test (phần 5) |
+| 5 | Đội super-app | Merge; v1 thành `deprecated` kèm hạn `2026-07-01` | Branch protection |
 | 6 | Booking + Wallet | Mở PR riêng thêm `reason`, trước hạn | Vòng đời migration |
 
 So với Lesson 1 — nơi mọi thứ này *không* tồn tại và hậu quả là cuối tuần cháy máy — đây là khác biệt giữa "tài liệu là ghi chú tùy hứng" và "tài liệu là hợp đồng có hiệu lực".
@@ -403,15 +443,15 @@ flowchart TD
 
 Đi qua từng tầng:
 
-**① Phát hiện thay đổi có chọn lọc.** Monorepo lớn không nên build *mọi thứ* mỗi PR. CI dò xem PR đụng `mini-apps/booking/` hay `mini-apps/payments/` rồi chỉ chạy phần đó (cộng các consumer của contract bị đổi). Đây là điểm khác lớn nhất so với repo đơn lẻ.
+**① Phát hiện thay đổi có chọn lọc.** Monorepo lớn không nên build *mọi thứ* mỗi PR. CI dò xem PR đụng `mini-apps/booking/` hay `bff/` rồi chỉ chạy phần đó (cộng các consumer của contract bị đổi). Đây là điểm khác lớn nhất so với repo đơn lẻ.
 
-**② Validate per-mini-app.** Đây *chính là* `validate-skills.sh` được tổng quát hóa: thay vì chỉ kiểm `skills/`, nó kiểm mọi file trong `mini-apps/*/docs/` có frontmatter hợp lệ (`status` ∈ `{draft, review, published}`, có `owner`, có khối `traceability`). Cùng cờ `fail`, cùng `exit 1`.
+**② Validate per-mini-app.** Đây *chính là* `validate-skills.sh` được tổng quát hóa: thay vì chỉ kiểm `skills/`, nó kiểm mọi file trong `mini-apps/*/docs/` và `bff/docs/` có frontmatter hợp lệ (`status` ∈ `{draft, review, published}`, có `owner`, có khối `traceability`). Cùng cờ `fail`, cùng `exit 1`.
 
-**③ Contract check — tầng chống-Minh.** Đây là tầng *mới và quan trọng nhất* của super-app. Nó kiểm: **code của provider có thực sự khớp contract không?** Ví dụ contract `refund-v2.md` khai `reason` bắt buộc → một test đối chiếu đảm bảo handler `/refunds` *thật sự từ chối* request thiếu `reason`. Nếu code và contract lệch, CI đỏ. Đây là phiên bản tự động của câu hỏi mà đáng lẽ Payments phải tự hỏi ở Lesson 1.
+**③ Contract check — tầng chống-Minh.** Đây là tầng *mới và quan trọng nhất* của super-app. Nó kiểm: **code của provider có thực sự khớp contract không?** Ví dụ contract `refund-v2.md` khai `reason` bắt buộc → một test đối chiếu đảm bảo handler `/refunds` trong BFF *thật sự từ chối* request thiếu `reason`. Nếu code và contract lệch, CI đỏ. Đây là phiên bản tự động của câu hỏi mà đáng lẽ đội super-app phải tự hỏi ở Lesson 1.
 
 **④ Lint + link docs.** Đúng Lesson 5: `markdownlint-cli2` rà định dạng, `lychee` dò link hỏng — gồm cả link *traceability xuyên mini-app* (một FR Booking trỏ tới `NFR-PLATFORM-003` mà file đó bị xóa → link đỏ).
 
-**⑤ Build docs site tổng hợp.** Generator (Starlight/VitePress, Lesson 5) gộp `docs/product-docs/` của *mọi* mini-app + `docs/platform/` thành một site duy nhất, có search Pagefind xuyên toàn ecosystem. Người đọc gõ "hoàn tiền" và tới thẳng contract Payments, bất kể đội nào viết.
+**⑤ Build docs site tổng hợp.** Generator (Starlight/VitePress, Lesson 5) gộp `docs/product-docs/` của *mọi* mini-app + `bff/docs/` + `docs/platform/` thành một site duy nhất, có search Pagefind xuyên toàn ecosystem. Người đọc gõ "hoàn tiền" và tới thẳng contract BFF, bất kể đội nào viết.
 
 **⑥ Preview deploy per-PR.** Mỗi PR sinh một URL xem thử (Cloudflare Pages/Netlify/Vercel) để reviewer thấy *trang đã render*, không phải Markdown thô — bắt được bảng vỡ, ảnh thiếu trước khi merge.
 
@@ -447,24 +487,24 @@ jobs:
 
       # ④ Lint + link
       - name: Markdown lint
-        run: npx markdownlint-cli2 "mini-apps/**/docs/**/*.md" "docs/**/*.md"
+        run: npx markdownlint-cli2 "mini-apps/**/docs/**/*.md" "bff/docs/**/*.md" "docs/**/*.md"
       - name: Link check
-        run: npx lychee --no-progress "mini-apps/**/docs/**/*.md" "docs/**/*.md"
+        run: npx lychee --no-progress "mini-apps/**/docs/**/*.md" "bff/docs/**/*.md" "docs/**/*.md"
 ```
 
 > 💡 **Mẹo giữ pipeline lành mạnh (Lesson 5):** mỗi check phải *chạy được tại máy* bằng một lệnh `bash scripts/...`. Người đóng góp chạy `bash scripts/check-contracts.sh` ở terminal, thấy đỏ/xanh trong vài giây, thay vì chờ Actions vài phút. Đó là dấu hiệu pipeline trưởng thành.
 
 ### 5.4 Một mẩu CI output mẫu (để cảm nhận)
 
-Khi Payments mở PR thêm `reason` nhưng *quên* cập nhật handler từ chối request thiếu `reason`, tầng ③ bắt được:
+Khi đội super-app mở PR thêm `reason` vào BFF nhưng *quên* cập nhật handler từ chối request thiếu `reason`, tầng ③ bắt được:
 
 ```
 ==> Validating manifest + skills + frontmatter
-  OK  mini-apps/payments/docs/product-docs/02-requirements/functional/FR-014-payments-refund-reason.md
+  OK  bff/docs/product-docs/02-requirements/functional/FR-014-bff-refund-reason.md
 ==> Verifying code matches contracts
   OK  contracts/shell-host/navigation-v1.md  ↔ shell/src/nav.ts
-  ERR contracts/payments/refund-v2.md declares `reason` as REQUIRED,
-      but mini-apps/payments/src/refund.ts accepts requests without it
+  ERR contracts/bff/refund-v2.md declares `reason` as REQUIRED,
+      but bff/src/refund.ts accepts requests without it
       → handler must return 400 when `reason` is missing
 ==> FAILED
 ```
@@ -485,22 +525,22 @@ Khi một yêu cầu chạm ranh giới giữa các đội, sợi chỉ truy v�
 flowchart LR
     BRD["BRD-007<br/>refund compliance"] --> PRD["PRD-007"]
     PRD --> FR["FR-014<br/>refund cần reason"]
-    FR --> CON["CONTRACT<br/>refund-v2.md"]
+    FR --> CON["CONTRACT<br/>bff/refund-v2.md"]
     CON --> EPIC["EPIC<br/>refund v2"]
     EPIC --> STORY["STORY<br/>thêm field reason"]
     STORY --> TEST["TEST<br/>+ contract test"]
     CON -. "Booking là consumer" .-> BFR["FR-Booking<br/>tích hợp refund"]
 ```
 
-Contract đứng *giữa* FR của provider và việc tích hợp của consumer. Booking khai `informed_by: CONTRACT-payments-refund` trong FR của nó — đúng cơ chế `informed_by` mà Lesson 3 đã giới thiệu cho các tầng cắt ngang.
+Contract đứng *giữa* FR của provider (đội super-app/BFF) và việc tích hợp của consumer. Booking khai `informed_by: CONTRACT-bff-refund` trong FR của nó — đúng cơ chế `informed_by` mà Lesson 3 đã giới thiệu cho các tầng cắt ngang.
 
 ### 6.2 Ma trận traceability tổng hợp đa mini-app
 
 Ở `docs/traceability/` cấp super-app, ma trận thêm hai cột so với Lesson 3: **Mini-app** (đội nào sở hữu sợi chỉ) và **Contract** (nếu sợi chỉ chạm ranh giới):
 
-| Mini-app | BRD | PRD | FR | Contract | Story | Test |
-|----------|-----|-----|----|----------|-------|------|
-| Payments | BRD-007-refund-compliance | PRD-007 | FR-014-refund-reason | refund-v2 | STORY-030-add-reason | TEST-014 |
+| Mini-app / đội | BRD | PRD | FR | Contract | Story | Test |
+|----------------|-----|-----|----|----------|-------|------|
+| BFF (super-app) | BRD-007-refund-compliance | PRD-007 | FR-014-refund-reason | refund-v2 *(provider)* | STORY-030-add-reason | TEST-014 |
 | Booking | BRD-021-cancel-refund | PRD-021 | FR-040-booking-refund | refund-v2 *(consumer)* | STORY-061-call-refund | TEST-040 |
 | Wallet | BRD-003-topup | PRD-003 | FR-001-topup-bank | — | STORY-001-select-bank | TEST-001 |
 
@@ -523,9 +563,11 @@ Công cụ và cấu trúc là phần dễ. Phần khó — như Lesson 5 đã c
 | Thành phần | Owner | Chịu trách nhiệm |
 |------------|-------|------------------|
 | `mini-apps/<x>/` (code + docs) | Đội của mini-app đó | Chuỗi BRD→Test của mini-app, giữ docs khớp code |
-| `contracts/<provider>/` | Đội **provider** | Định nghĩa + tiến hóa contract; thông báo consumer khi đổi |
+| `bff/` (code + docs) | Đội super-app (đội nền tảng) | API dùng chung như `/refunds`; giữ code BFF khớp contract |
+| `contracts/bff/` | Đội **super-app** (provider BFF) | Định nghĩa + tiến hóa contract; thông báo consumer khi đổi |
+| `contracts/<provider>/` (các provider khác) | Đội **provider** tương ứng | Định nghĩa + tiến hóa contract; thông báo consumer khi đổi |
 | Review một contract | Đội **consumer** | Xác nhận ảnh hưởng, approve trước khi contract đổi |
-| `shell/` + `docs/product-docs/platform/` | Đội Shell / nền tảng | Quy ước chung, design system, auth, contract của shell |
+| `shell/` + `docs/product-docs/platform/` | Đội super-app / nền tảng | Quy ước chung, design system, auth, contract của shell |
 | `docs/traceability/` (tổng hợp) | Lãnh đạo sản phẩm / BA trưởng | Bức tranh phủ sóng toàn ecosystem |
 | Chuẩn chung (template, CI, style guide) | Core team (BDFL-hybrid) | Một chuẩn cho mọi đội theo |
 
@@ -543,7 +585,7 @@ Lời giải là **federated** *(liên bang)* — điểm cân bằng:
 ```mermaid
 flowchart TD
     CORE["Core team (BDFL-hybrid)<br/>SỞ HỮU: template, CI, style guide, quy ước traceability"]
-    CORE -- "cung cấp chuẩn chung" --> P["Đội Payments<br/>tự quản docs/payments/"]
+    CORE -- "cung cấp chuẩn chung" --> P["Đội super-app<br/>tự quản shell/ + bff/ + contracts/bff/"]
     CORE -- "cung cấp chuẩn chung" --> B["Đội Booking<br/>tự quản docs/booking/"]
     CORE -- "cung cấp chuẩn chung" --> W["Đội Wallet<br/>tự quản docs/wallet/"]
     CORE -- "cung cấp chuẩn chung" --> R["Đội Rewards<br/>tự quản docs/rewards/"]
@@ -565,16 +607,16 @@ flowchart TD
 
 Đây là phần *demonstrate* quan trọng nhất của bài. Ta đi **MỘT tính năng hoàn chỉnh** của NovaApp từ đầu đến cuối, và cho thấy chính sự cố Minh của Lesson 1 — giờ bị chặn ngay tại review và CI. Bối cảnh: một quy định mới buộc mọi giao dịch hoàn tiền phải ghi *lý do*. Payments phải thêm trường bắt buộc `reason` vào API hoàn tiền — đúng thay đổi đã gây ra cuối tuần cháy máy.
 
-> 📂 **Đối chiếu với ví dụ thật:** case study dưới đây dùng đường dẫn theo layout **đầy đủ-quy mô** (product-docs lồng trong mini-app, contract `contracts/payments/refund-v2.md`). Bản dựng thật ở [`examples/nova-superapp/`](../../../examples/nova-superapp/) dùng layout *đơn giản hoá* (product-docs ở gốc, contract phẳng) — cùng một golden thread, chỉ khác cách sắp xếp thư mục (xem note ở §2.1).
+> 📂 **Đối chiếu với ví dụ thật:** case study dưới đây dùng đường dẫn theo layout **đầy đủ-quy mô** (product-docs lồng trong bff/, contract `contracts/bff/refund-v2.md`). Bản dựng thật ở [`examples/nova-superapp/`](../../../examples/nova-superapp/) dùng layout *đơn giản hoá* (product-docs ở gốc, contract phẳng) — cùng một golden thread, chỉ khác cách sắp xếp thư mục (xem note ở §2.1).
 
 ### Bước 1 — BRD: nêu vấn đề nghiệp vụ
 
-Đội Payments (BA) tạo `mini-apps/payments/docs/product-docs/00-discovery/brd/BRD-007-payments-refund-compliance.md`:
+BA của đội super-app tạo `bff/docs/product-docs/00-discovery/brd/BRD-007-bff-refund-compliance.md`:
 
-> **Vấn đề kinh doanh:** Quy định mới yêu cầu mọi giao dịch hoàn tiền phải lưu lý do để phục vụ kiểm toán. API hoàn tiền hiện tại không thu thập lý do → NovaApp đối mặt rủi ro tuân thủ.
+> **Vấn đề kinh doanh:** Quy định mới yêu cầu mọi giao dịch hoàn tiền phải lưu lý do để phục vụ kiểm toán. API hoàn tiền hiện tại trong BFF không thu thập lý do → NovaApp đối mặt rủi ro tuân thủ.
 >
 > **Mục tiêu:** 100% giao dịch hoàn tiền có lý do hợp lệ, trước hạn quy định.
-> **Owner:** Business Analyst (Payments).
+> **Owner:** Business Analyst (đội super-app).
 
 BRD nói bằng ngôn ngữ nghiệp vụ, *không* nhắc API. Nó link downstream tới PRD.
 
@@ -582,20 +624,20 @@ BRD nói bằng ngôn ngữ nghiệp vụ, *không* nhắc API. Nó link downstr
 
 PRD (`PRD-007`) mô tả sản phẩm: thêm bước "chọn lý do hoàn tiền" vào luồng. Từ đó dẫn xuất một FR atomic và testable:
 
-`FR-014-payments-refund-reason.md` (frontmatter theo đúng template repo):
+`FR-014-bff-refund-reason.md` (frontmatter theo đúng template repo):
 
 ```yaml
 ---
 id: FR-014
-title: Refund API yêu cầu trường reason bắt buộc
+title: BFF Refund API yêu cầu trường reason bắt buộc
 status: approved
-owner: BA Payments
+owner: BA đội super-app
 priority: must
 traceability:
   upstream:
-    - PRD-007-payments-refund-compliance
+    - PRD-007-bff-refund-compliance
   downstream:
-    - CONTRACT-payments-refund
+    - CONTRACT-bff-refund
     - STORY-030-add-reason
     - TEST-014-refund-reason
 ---
@@ -603,29 +645,29 @@ traceability:
 
 > **Acceptance criteria:** *Given* một yêu cầu hoàn tiền, *when* thiếu trường `reason`, *then* hệ thống từ chối với `400 Bad Request` và **không** xử lý hoàn tiền.
 
-Để ý dòng `downstream: CONTRACT-payments-refund` — FR này chảy *qua một contract*, vì nó chạm ranh giới đội.
+Để ý dòng `downstream: CONTRACT-bff-refund` — FR này chảy *qua một contract*, vì nó chạm ranh giới đội.
 
 ### Bước 3 — Đổi contract: từ v1 sang v2
 
-Đây là mắt xích mà Lesson 1 *thiếu*. Payments tạo `contracts/payments/refund-v2.md` (đúng mẫu phần 3.2): `reason` chuyển từ *không tồn tại* → *bắt buộc*, đánh dấu **breaking change**, ghi consumer `[booking, wallet]`, hạn migration `2026-07-01`. Bản `refund-v1.md` được đánh dấu `status: deprecated`.
+Đây là mắt xích mà Lesson 1 *thiếu*. Đội super-app tạo `contracts/bff/refund-v2.md` (đúng mẫu phần 3.3): `reason` chuyển từ *không tồn tại* → *bắt buộc*, đánh dấu **breaking change**, ghi consumer `[booking, wallet]`, hạn migration `2026-07-01`. Bản `refund-v1.md` được đánh dấu `status: deprecated`.
 
 ### Bước 4 — MỘT pull request chứa cả ba
 
-Payments mở PR trên nhánh `feat/payments/refund-reason-field`. Diff của PR chứa **đồng thời**:
+Đội super-app mở PR trên nhánh `feat/bff/refund-reason-field`. Diff của PR chứa **đồng thời**:
 
 ```
- mini-apps/payments/src/refund.ts                          | code: validate reason, trả 400 nếu thiếu
- contracts/payments/refund-v2.md                           | contract: reason = bắt buộc (breaking)
- contracts/payments/refund-v1.md                           | đánh dấu deprecated + hạn 2026-07-01
- mini-apps/payments/docs/.../FR-014-payments-refund-reason.md  | FR cập nhật
- mini-apps/payments/docs/.../TEST-014-refund-reason.md     | test plan + contract test
+ bff/src/refund.ts                                             | code: validate reason, trả 400 nếu thiếu
+ contracts/bff/refund-v2.md                                   | contract: reason = bắt buộc (breaking)
+ contracts/bff/refund-v1.md                                   | đánh dấu deprecated + hạn 2026-07-01
+ bff/docs/product-docs/.../FR-014-bff-refund-reason.md        | FR cập nhật
+ bff/docs/product-docs/.../TEST-014-refund-reason.md          | test plan + contract test
 ```
 
 Mô tả PR (theo chuẩn Lesson 4 — *thay đổi gì / vì sao / cần để ý gì*):
 
-> **Tiêu đề:** feat(payments): thêm trường bắt buộc `reason` vào API hoàn tiền (refund v2)
+> **Tiêu đề:** feat(bff): thêm trường bắt buộc `reason` vào API hoàn tiền (refund v2)
 >
-> **Thay đổi gì:** `reason` thành trường bắt buộc. Contract bump v1 → v2 (breaking). Thiếu `reason` → `400`.
+> **Thay đổi gì:** `reason` thành trường bắt buộc trong BFF. Contract bump v1 → v2 (breaking). Thiếu `reason` → `400`.
 >
 > **Vì sao:** Tuân thủ quy định mới — `BRD-007`, `FR-014`.
 >
@@ -633,7 +675,7 @@ Mô tả PR (theo chuẩn Lesson 4 — *thay đổi gì / vì sao / cần để 
 
 ### Bước 5 — CODEOWNERS kéo Booking vào review
 
-PR đụng `contracts/payments/` → `CODEOWNERS` **tự động gán** `@team-booking` và `@team-wallet` làm reviewer (phần 4.3). **Đây chính là khoảnh khắc cứu Minh.** Thay vì Payments đổi API trong im lặng (Lesson 1), Booking *bắt buộc* xuất hiện trên PR *trước khi* thay đổi thành sự thật.
+PR đụng `contracts/bff/` → `CODEOWNERS` **tự động gán** `@team-booking` và `@team-wallet` làm reviewer (phần 4.3). **Đây chính là khoảnh khắc cứu Minh.** Thay vì đội super-app đổi API BFF trong im lặng (Lesson 1), Booking *bắt buộc* xuất hiện trên PR *trước khi* thay đổi thành sự thật.
 
 Một reviewer Booking để lại nhận xét:
 
@@ -643,7 +685,7 @@ So với Lesson 1: cuộc trao đổi này xảy ra **trên PR, trước merge**
 
 ### Bước 6 — CI kiểm, và bắt lỗi nếu có
 
-CI chạy pipeline phần 5. Giả sử Payments *quên* sửa handler từ chối request thiếu `reason` — tầng ③ contract check bắt ngay:
+CI chạy pipeline phần 5. Giả sử đội super-app *quên* sửa handler BFF từ chối request thiếu `reason` — tầng ③ contract check bắt ngay:
 
 ```
 ==> Verifying code matches contracts

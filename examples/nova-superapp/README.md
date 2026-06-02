@@ -8,13 +8,14 @@ maps_to: docs/lessons/fundamentals/lesson-6-capstone-super-app.md
 
 # Ví dụ hoàn chỉnh — NovaApp Super-App (Documentation-as-Code)
 
-> Đây là **phiên bản đã điền đầy đủ** của chiến lược mô tả trong [Lesson 6 — Capstone](../../docs/lessons/fundamentals/lesson-6-capstone-super-app.md). Bạn mở thư mục này ra để *học bằng cách đọc một repo thật* thay vì đọc lý thuyết. Mọi thứ ở đây là **super-app hư cấu NovaApp** với 4 mini-app generic: **Payments** (thanh toán), **Booking** (đặt chỗ), **Wallet** (ví), **Rewards** (điểm thưởng).
+> Đây là **phiên bản đã điền đầy đủ** của chiến lược mô tả trong [Lesson 6 — Capstone](../../docs/lessons/fundamentals/lesson-6-capstone-super-app.md). Bạn mở thư mục này ra để *học bằng cách đọc một repo thật* thay vì đọc lý thuyết. Mọi thứ ở đây là **super-app hư cấu NovaApp** với 4 mini-app generic: **Payments** (thanh toán/QR), **Booking** (đặt chỗ), **Wallet** (ví), **Rewards** (điểm thưởng) — cùng một **BFF** (Backend-for-Frontend, cổng API dùng chung) do đội super-app sở hữu.
 
 ## 1. Đây là gì
 
 Một super-app *(siêu ứng dụng chứa nhiều mini-app bên trong)* tài liệu hóa theo phương pháp docs-as-code. Repo này cho thấy:
 
-- **Cấu trúc repo** đầy đủ: `shell/`, `mini-apps/`, `contracts/`, `docs/product-docs/`.
+- **Cấu trúc repo** đầy đủ: `shell/`, `bff/`, `mini-apps/`, `contracts/`, `docs/product-docs/`.
+- **BFF** *(Backend-for-Frontend)* — tầng API dùng chung do đội super-app sở hữu; API hoàn tiền sống ở đây thay vì trong một mini-app riêng lẻ.
 - **Contract** *(hợp đồng API giữa các đội)* là tầng trung tâm chống doc drift.
 - **Chuỗi product-docs** BRD → PRD → FR/NFR → ADR → Epic → Story → Test, có **ma trận traceability** *(truy vết liên kết)*.
 
@@ -25,6 +26,8 @@ Một super-app *(siêu ứng dụng chứa nhiều mini-app bên trong)* tài l
 > **Tính năng:** *"Refund API phải có trường bắt buộc `reason`"* — lý do hoàn tiền, để tuân thủ một quy định mới.
 
 Đây đúng là **câu chuyện Minh** của Lesson 1: một engineer đội Booking gọi API hoàn tiền thiếu trường `reason` vì tài liệu lỗi thời, gây lỗi dây chuyền. Trong repo này, ta cho thấy chiến lược docs-as-code khiến sự cố đó *bị chặn ngay tại review và CI*.
+
+API hoàn tiền thuộc **BFF** (đội super-app) — không thuộc Payments — vì đây là nghiệp vụ dùng chung cho nhiều mini-app (Booking, Wallet).
 
 **Cách nghiên cứu — chọn một trong hai lối:**
 
@@ -43,7 +46,7 @@ flowchart TD
     PRD --> FR["FR-001<br/>Refund cần field reason"]
     PRD --> NFR["NFR-001<br/>Refund latency p95"]
     FR --> ADR["ADR-001<br/>Make reason REQUIRED<br/>(quyết định thiết kế)"]
-    FR --> CON["CONTRACT<br/>payments-refund v2<br/>(ranh giới giữa đội)"]
+    FR --> CON["CONTRACT<br/>bff-refund v2<br/>(ranh giới giữa đội)"]
     ADR --> CON
     FR --> EPIC["EPIC-001<br/>Refund compliance"]
     NFR --> EPIC
@@ -51,7 +54,7 @@ flowchart TD
     FR --> STORY
     STORY --> TEST["TEST-001<br/>Refund reason<br/>(Given/When/Then)"]
     NFR --> TEST
-    CON -. "Payments cung cấp" .-> PAYAPI["payments/docs/refund-api.md"]
+    CON -. "BFF cung cấp" .-> BFFAPI["bff/docs/refund-api.md"]
     CON -. "Booking tiêu dùng" .-> BOOKINT["booking/docs/refund-integration.md"]
 ```
 
@@ -61,14 +64,15 @@ flowchart TD
 nova-superapp/
 ├── README.md                      ← bạn đang ở đây
 ├── shell/docs/                    vỏ super-app: host + điều hướng mini-app
+├── bff/docs/refund-api.md         ★ BFF provider của contract refund
 ├── mini-apps/
-│   ├── payments/docs/refund-api.md     ★ provider của contract refund
+│   ├── payments/docs/             mini-app thanh toán/QR (không còn sở hữu refund)
 │   ├── booking/docs/refund-integration.md  ★ consumer của contract refund
-│   ├── wallet/docs/                consumer thứ hai (ngắn gọn)
-│   └── rewards/docs/               mini-app độc lập (ngắn gọn)
+│   ├── wallet/docs/               consumer thứ hai (ngắn gọn)
+│   └── rewards/docs/              mini-app độc lập (ngắn gọn)
 ├── contracts/
-│   ├── payments-refund.contract.md     ★ SSOT của API hoàn tiền (v2, có reason)
-│   └── shell-to-miniapp.contract.md    hợp đồng shell ↔ mini-app
+│   ├── bff-refund.contract.md         ★ SSOT của API hoàn tiền (v2, có reason, provider: BFF)
+│   └── shell-to-miniapp.contract.md   hợp đồng shell ↔ mini-app
 ├── docs/product-docs/             chuỗi BRD→Test ĐÃ ĐIỀN cho golden thread
 │   └── traceability/TRACE-matrix.md     ma trận liên kết mọi ID
 ├── .github/workflows/validate.yml CI minh hoạ
@@ -81,8 +85,8 @@ nova-superapp/
 
 | Phần Lesson 6 | Artifact tương ứng trong ví dụ này |
 |---------------|-------------------------------------|
-| §2 Cấu trúc repo | `shell/`, `mini-apps/`, `contracts/`, `docs/` |
-| §3 Contract-first | [`contracts/payments-refund.contract.md`](contracts/payments-refund.contract.md) |
+| §2 Cấu trúc repo | `shell/`, `bff/`, `mini-apps/`, `contracts/`, `docs/` |
+| §3 Contract-first | [`contracts/bff-refund.contract.md`](contracts/bff-refund.contract.md) |
 | §4 Git strategy | [`CODEOWNERS`](CODEOWNERS) |
 | §5 CI/CD | [`.github/workflows/validate.yml`](.github/workflows/validate.yml) |
 | §6 Traceability | [`docs/product-docs/traceability/TRACE-matrix.md`](docs/product-docs/traceability/TRACE-matrix.md) |
@@ -90,10 +94,11 @@ nova-superapp/
 
 ## 6. Quy ước nhất quán (consistency rules)
 
-- ID chảy theo đúng thứ tự: **BRD-001 → PRD-001 → FR-001 (+NFR-001) → EPIC-001 → STORY-001 → TEST-001**, với **ADR-001** dẫn dắt thiết kế và **contract `payments-refund`** là artifact giao diện.
-- Contract `payments-refund` **v2** là **single source of truth** *(nguồn chân lý duy nhất)* — cả `payments/docs/refund-api.md` và `booking/docs/refund-integration.md` đều trỏ về nó, không bản nào tự mô tả lại field để tránh lệch (drift).
+- ID chảy theo đúng thứ tự: **BRD-001 → PRD-001 → FR-001 (+NFR-001) → EPIC-001 → STORY-001 → TEST-001**, với **ADR-001** dẫn dắt thiết kế và **contract `bff-refund`** là artifact giao diện.
+- Contract `bff-refund` **v2** là **single source of truth** *(nguồn chân lý duy nhất)* — cả `bff/docs/refund-api.md` và `booking/docs/refund-integration.md` đều trỏ về nó, không bản nào tự mô tả lại field để tránh lệch (drift).
+- **BFF** (đội super-app) là provider của refund API. Mini-app Payments vẫn tồn tại (thanh toán/QR) nhưng không còn sở hữu contract refund.
 
-> **Lưu ý về layout:** ví dụ này cố ý dùng cấu trúc *đơn giản hoá* để golden thread dễ theo — product-docs đặt ở `docs/product-docs/` cấp super-app và contract để phẳng (`contracts/payments-refund.contract.md`). [Lesson 6 §2.1](../../docs/lessons/fundamentals/lesson-6-capstone-super-app.md) trình bày layout **đầy đủ-quy mô** cho đội lớn (product-docs lồng trong từng mini-app, `contracts/payments/refund-v1.md` + `refund-v2.md`). Cả hai đều hợp lệ — bắt đầu phẳng, tách subfolder khi quy mô tăng.
+> **Lưu ý về layout:** ví dụ này cố ý dùng cấu trúc *đơn giản hoá* để golden thread dễ theo — product-docs đặt ở `docs/product-docs/` cấp super-app và contract để phẳng (`contracts/bff-refund.contract.md`). [Lesson 6 §2.1](../../docs/lessons/fundamentals/lesson-6-capstone-super-app.md) trình bày layout **đầy đủ-quy mô** cho đội lớn (product-docs lồng trong từng mini-app, `contracts/bff/refund-v1.md` + `refund-v2.md`). Cả hai đều hợp lệ — bắt đầu phẳng, tách subfolder khi quy mô tăng.
 
 <!-- -->
 

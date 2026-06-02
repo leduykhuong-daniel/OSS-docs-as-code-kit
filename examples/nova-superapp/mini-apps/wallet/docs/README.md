@@ -15,10 +15,10 @@ language: vi
 |----------|-------|
 | Nạp tiền | Top-up số dư từ tài khoản ngân hàng liên kết |
 | Số dư | Lưu và hiển thị số dư khả dụng |
-| Nhận hoàn tiền | Tiêu dùng contract [`payments-refund`](../../../contracts/payments-refund.contract.md) khi tiền hoàn về ví |
+| Nhận hoàn tiền | Tiêu dùng contract [`bff-refund`](../../../contracts/bff-refund.contract.md) khi tiền hoàn về ví |
 
 ## Liên quan golden thread
 
-Wallet là **consumer thứ hai** của contract refund (sau Booking). Khi contract lên v2, Wallet cũng phải thêm field `reason` trước hạn migration `2026-07-01`. Chi tiết field: xem [contract](../../../contracts/payments-refund.contract.md) — không lặp lại ở đây.
+Wallet là **consumer thứ hai** của contract refund (sau Booking). Khi contract lên v2, Wallet cũng phải thêm field `reason` trước hạn migration `2026-07-01`. Chi tiết field: xem [contract](../../../contracts/bff-refund.contract.md) — không lặp lại ở đây.
 
 > Tài liệu này cố ý ngắn gọn — Wallet không phải trọng tâm golden thread, chỉ minh hoạ rằng *nhiều* consumer cùng phụ thuộc một contract.

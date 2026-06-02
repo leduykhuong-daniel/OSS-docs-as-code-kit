@@ -11,14 +11,14 @@ traceability:
     - FR-001-refund-reason
     - NFR-001-refund-latency
   informed_by:
-    - CONTRACT-payments-refund
+    - CONTRACT-bff-refund
 ---
 
 # TEST-001: Refund reason — kiểm field bắt buộc + latency
 
 ## Scope
 
-> Xác minh API hoàn tiền (contract [`payments-refund` v2](../../../../contracts/payments-refund.contract.md)) thực thi đúng field `reason` bắt buộc theo [`FR-001`](../../02-requirements/functional/FR-001-refund-reason.md), và giữ ngưỡng latency theo [`NFR-001`](../../02-requirements/non-functional/NFR-001-refund-latency.md). **Bao gồm một contract test** chạy được trong CI ([`validate.yml`](../../../../.github/workflows/validate.yml)).
+> Xác minh API hoàn tiền (contract [`bff-refund` v2](../../../../contracts/bff-refund.contract.md)) thực thi đúng field `reason` bắt buộc theo [`FR-001`](../../02-requirements/functional/FR-001-refund-reason.md), và giữ ngưỡng latency theo [`NFR-001`](../../02-requirements/non-functional/NFR-001-refund-latency.md). **Bao gồm một contract test** chạy được trong CI ([`validate.yml`](../../../../.github/workflows/validate.yml)).
 
 ## Test environment
 
@@ -54,4 +54,4 @@ traceability:
 - [ ] Không defect critical/blocker mở.
 
 ---
-**Liên kết:** Story [`STORY-001`](../stories/STORY-001-booking-pass-refund-reason.md) · Contract [`payments-refund` v2](../../../../contracts/payments-refund.contract.md)
+**Liên kết:** Story [`STORY-001`](../stories/STORY-001-booking-pass-refund-reason.md) · Contract [`bff-refund` v2](../../../../contracts/bff-refund.contract.md)

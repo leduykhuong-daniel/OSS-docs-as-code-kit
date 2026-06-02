@@ -13,7 +13,7 @@ language: vi
 
 # Contract — Shell ↔ Mini-app
 
-> Hợp đồng *mọi* mini-app phải tuân theo để được shell host. Khác với [`payments-refund`](payments-refund.contract.md) (chỉ liên quan vài đội), contract này áp dụng cho **toàn bộ** mini-app.
+> Hợp đồng *mọi* mini-app phải tuân theo để được shell host. Khác với [`bff-refund`](bff-refund.contract.md) (chỉ liên quan vài đội), contract này áp dụng cho **toàn bộ** mini-app.
 
 ## 1. Vòng đời (lifecycle)
 
@@ -51,7 +51,7 @@ sequenceDiagram
 
 ## 4. Liên hệ golden thread
 
-Khi Booking gọi `/refunds` của Payments, token đính kèm đến từ `ctx.token` của handshake này. Còn *hình dạng* request (gồm field `reason` bắt buộc) do contract [`payments-refund`](payments-refund.contract.md) quy định, **không** phải contract này. Tách bạch: shell lo *ai được gọi*, payments-refund lo *gọi thế nào*.
+Khi Booking gọi `/refunds` của BFF, token đính kèm đến từ `ctx.token` của handshake này. Còn *hình dạng* request (gồm field `reason` bắt buộc) do contract [`bff-refund`](bff-refund.contract.md) quy định, **không** phải contract này. Tách bạch: shell lo *ai được gọi*, bff-refund lo *gọi thế nào*.
 
 ## 5. Vòng đời contract
 

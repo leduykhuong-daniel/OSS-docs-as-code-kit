@@ -2,7 +2,7 @@
 id: PRD-001
 title: "Refunds — thu thập lý do hoàn tiền"
 status: approved          # draft | in-review | approved | shipped | superseded
-owner: "Product Manager (Payments)"
+owner: "Product Manager (super-app, Platform)"
 created: "2026-05-18"
 updated: "2026-06-02"
 traceability:
@@ -27,7 +27,7 @@ Truy tới [`BRD-001`](../../00-discovery/brd/BRD-001-refund-compliance.md): quy
 
 **Goals**
 - Mọi request hoàn tiền mang theo lý do *bắt buộc*.
-- Provider (Payments) từ chối request thiếu lý do.
+- Provider (BFF) từ chối request thiếu lý do.
 
 **Non-goals**
 - Phân loại / chuẩn hóa lý do thành mã (giai đoạn sau).
@@ -56,7 +56,7 @@ Truy tới [`BRD-001`](../../00-discovery/brd/BRD-001-refund-compliance.md): quy
 
 ## 7. Dependencies & assumptions
 
-- Phụ thuộc: contract [`payments-refund`](../../../../contracts/payments-refund.contract.md) phải bump v2 (breaking).
+- Phụ thuộc: contract [`bff-refund`](../../../../contracts/bff-refund.contract.md) phải bump v2 (breaking).
 - Giả định: Booking + Wallet là consumer duy nhất của `/refunds`.
 
 ## 8. Open questions

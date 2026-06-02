@@ -2,7 +2,7 @@
 id: NFR-001
 title: "Refund API giữ p95 latency dù thêm validate reason"
 status: approved          # draft | approved | implemented | verified | deprecated
-owner: "Tech Lead (Payments)"
+owner: "Tech Lead (super-app, Platform)"
 category: performance     # performance | security | scalability | availability | usability | maintainability | compliance
 priority: must            # must | should | could | wont
 created: "2026-05-20"

@@ -11,14 +11,16 @@ language: vi
 
 ## 1. Vì sao contracts đứng riêng một tầng
 
-`contracts/` không thuộc về một mini-app nào. Nó là **ranh giới** giữa các đội. Đây là phần khác biệt cốt lõi giữa một dự án đơn lẻ và một super-app: cái mà ở dự án đơn lẻ là "API ngầm giữa các module" thì ở super-app phải *hiện ra thành tài liệu có version*.
+`contracts/` không thuộc về một mini-app hay BFF nào. Nó là **ranh giới** giữa các đội. Đây là phần khác biệt cốt lõi giữa một dự án đơn lẻ và một super-app: cái mà ở dự án đơn lẻ là "API ngầm giữa các module" thì ở super-app phải *hiện ra thành tài liệu có version*.
 
 ## 2. Các contract trong repo này
 
 | Contract | Provider | Consumers | Vai trò |
 |----------|----------|-----------|---------|
-| [`payments-refund.contract.md`](payments-refund.contract.md) | Payments | Booking, Wallet | ★ API hoàn tiền — trung tâm golden thread |
+| [`bff-refund.contract.md`](bff-refund.contract.md) | BFF (đội super-app) | Booking, Wallet | ★ API hoàn tiền — trung tâm golden thread. BFF cung cấp dùng chung cho mọi mini-app |
 | [`shell-to-miniapp.contract.md`](shell-to-miniapp.contract.md) | Shell | tất cả mini-app | Vòng đời + điều hướng + auth handshake |
+
+> **Lưu ý mô hình:** NovaApp có hai loại ranh giới contract: (1) **Shell → Mini-app** (vòng đời, auth) và (2) **Mini-app → BFF** (API nghiệp vụ dùng chung như hoàn tiền). API dùng chung không thuộc về mini-app Payments hay bất kỳ mini-app nào — chúng thuộc về BFF do đội super-app sở hữu.
 
 ## 3. Vòng đời một contract
 

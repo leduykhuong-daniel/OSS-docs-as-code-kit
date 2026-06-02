@@ -10,9 +10,10 @@ Một super-app hư cấu **NovaApp** (mini-app Payments, Booking, Wallet, Rewar
 
 Có gì để nghiên cứu:
 
-- **Cấu trúc repo** super-app: `shell/`, `mini-apps/`, `contracts/`, `docs/product-docs/`.
-- **Golden thread** *(sợi chỉ vàng)* — một tính năng ("refund cần trường bắt buộc `reason`", đúng câu chuyện Minh của Lesson 1) chảy xuyên toàn bộ chuỗi BRD → PRD → FR/NFR → ADR → Epic → Story → Test → **contract**, truy vết được qua [`TRACE-matrix.md`](nova-superapp/docs/product-docs/traceability/TRACE-matrix.md).
-- **Contract-first** chống doc drift + CI minh hoạ + CODEOWNERS theo mini-app.
+- **Cấu trúc repo** super-app: `shell/`, `bff/`, `mini-apps/`, `contracts/`, `docs/product-docs/`.
+- **BFF** *(Backend-for-Frontend)* — tầng API dùng chung do đội super-app sở hữu; API hoàn tiền sống ở BFF thay vì trong mini-app Payments, vì nhiều mini-app (Booking, Wallet) cùng gọi.
+- **Golden thread** *(sợi chỉ vàng)* — một tính năng ("refund cần trường bắt buộc `reason`", đúng câu chuyện Minh của Lesson 1) chảy xuyên toàn bộ chuỗi BRD → PRD → FR/NFR → ADR → Epic → Story → Test → **contract**, truy vết được qua [`TRACE-matrix.md`](nova-superapp/docs/product-docs/traceability/TRACE-matrix.md). Provider là **BFF (đội super-app)**, consumer là Booking và Wallet.
+- **Contract-first** chống doc drift + CI minh hoạ + CODEOWNERS theo mini-app và BFF.
 
 👉 Bắt đầu ở [`nova-superapp/README.md`](nova-superapp/README.md).
 

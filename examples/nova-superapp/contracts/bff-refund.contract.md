@@ -1,12 +1,12 @@
 ---
-id: CONTRACT-payments-refund
-title: "Payments Refund API"
+id: CONTRACT-bff-refund
+title: "BFF Refund API"
 version: 2.0.0
 status: active            # draft | active | deprecated
-provider: payments
+provider: bff
 consumers: [booking, wallet]
 supersedes: 1.0.0
-owner: "@team-payments"
+owner: "@team-super-app"
 created: "2026-05-20"
 updated: "2026-06-02"
 traceability:
@@ -15,13 +15,15 @@ traceability:
     - BRD-001-refund-compliance
     - ADR-001-make-refund-reason-required
   consumed_by:
+    - bff/docs/refund-api.md
     - mini-apps/booking/docs/refund-integration.md
-    - mini-apps/payments/docs/refund-api.md
 ---
 
-# Contract — Payments Refund API (v2)
+# Contract — BFF Refund API (v2)
 
-> ★ Đây là **single source of truth** *(nguồn chân lý duy nhất)* cho API hoàn tiền của NovaApp. Cả tài liệu provider ([`payments/docs/refund-api.md`](../mini-apps/payments/docs/refund-api.md)) và tài liệu consumer ([`booking/docs/refund-integration.md`](../mini-apps/booking/docs/refund-integration.md)) đều trỏ về file này. **Không bản nào được tự mô tả lại danh sách field** — để tránh lệch (drift).
+> ★ Đây là **single source of truth** *(nguồn chân lý duy nhất)* cho API hoàn tiền của NovaApp. Cả tài liệu provider ([`bff/docs/refund-api.md`](../bff/docs/refund-api.md)) và tài liệu consumer ([`booking/docs/refund-integration.md`](../mini-apps/booking/docs/refund-integration.md)) đều trỏ về file này. **Không bản nào được tự mô tả lại danh sách field** — để tránh lệch (drift).
+>
+> **Provider:** BFF (đội super-app). API dùng chung cho mọi mini-app — consumer không gọi thẳng vào mini-app thanh toán.
 
 ## Endpoint
 
@@ -99,7 +101,7 @@ Consumer đang dùng v1 **phải thêm field `reason`** vào mọi lệnh gọi 
 
 ## Ghi chú — contract này chặn "sự cố Minh" của Lesson 1 thế nào
 
-Ở Lesson 1, đội Payments thêm `reason` rồi sửa code + test, nhưng **tài liệu API sống trên wiki, không ai đụng**. Engineer đội Booking đọc tài liệu cũ, gọi API thiếu `reason`, gây lỗi dây chuyền cuối tuần.
+Ở Lesson 1, một đội thêm `reason` rồi sửa code + test, nhưng **tài liệu API sống trên wiki, không ai đụng**. Engineer đội Booking đọc tài liệu cũ, gọi API thiếu `reason`, gây lỗi dây chuyền cuối tuần.
 
 Contract này bịt kín lỗ hổng đó vì nó:
 

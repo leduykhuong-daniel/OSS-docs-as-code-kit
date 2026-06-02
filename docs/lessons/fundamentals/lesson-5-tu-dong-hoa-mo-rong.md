@@ -330,12 +330,12 @@ Thực hiện sáu bước dưới đây theo thứ tự:
   git checkout -b test/broken-contract
   ```
 
-- **Bước 2** — Mở file `examples/nova-superapp/contracts/payments-refund.contract.md` và xoá tạm dòng `version:` trong frontmatter.
+- **Bước 2** — Mở file `examples/nova-superapp/contracts/bff-refund.contract.md` và xoá tạm dòng `version:` trong frontmatter.
 
 - **Bước 3** — Commit và push:
 
   ```bash
-  git add examples/nova-superapp/contracts/payments-refund.contract.md
+  git add examples/nova-superapp/contracts/bff-refund.contract.md
   git commit -m "test: cố ý xoá version để kiểm CI"
   git push -u origin test/broken-contract
   ```

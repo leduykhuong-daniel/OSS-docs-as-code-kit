@@ -2,7 +2,7 @@
 id: EPIC-001
 title: "Refund compliance — thêm field reason bắt buộc"
 status: in-progress       # draft | ready | in-progress | done | cancelled
-owner: "Delivery Lead (Payments)"
+owner: "Delivery Lead (super-app, Platform)"
 created: "2026-05-25"
 updated: "2026-06-02"
 traceability:
@@ -12,7 +12,7 @@ traceability:
     - NFR-001-refund-latency
   informed_by:
     - ADR-001-make-refund-reason-required
-    - CONTRACT-payments-refund
+    - CONTRACT-bff-refund
   downstream:
     - STORY-001-booking-pass-refund-reason
 ---
@@ -44,7 +44,7 @@ traceability:
 - PRD: [`PRD-001`](../../01-product/prd/PRD-001-refunds.md)
 - Requirements: [`FR-001`](../../02-requirements/functional/FR-001-refund-reason.md), [`NFR-001`](../../02-requirements/non-functional/NFR-001-refund-latency.md)
 - Design: [`ADR-001`](../../03-design/adr/ADR-001-make-refund-reason-required.md)
-- Contract: [`payments-refund` v2](../../../../contracts/payments-refund.contract.md)
+- Contract: [`bff-refund` v2](../../../../contracts/bff-refund.contract.md)
 
 ## Definition of done
 

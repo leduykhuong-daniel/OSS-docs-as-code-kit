@@ -10,6 +10,9 @@
 # Mặc định: lead maintainer (giữ tinh thần repo gốc)
 *                                       @leduykhuong-daniel
 
+# ─── BFF: đội super-app sở hữu cổng API dùng chung ───────────────────────
+/bff/                                   @team-super-app
+
 # ─── Mỗi mini-app: đội của nó sở hữu code + docs ─────────────────────────
 /mini-apps/payments/                    @team-payments
 /mini-apps/booking/                     @team-booking
@@ -24,6 +27,6 @@
 
 # ─── ⭐ Contracts: PROVIDER sở hữu, nhưng CONSUMER được gán review ─────────
 # Nhiều owner trên một dòng = tất cả được mời review.
-# Đổi contract hoàn tiền của Payments → Booking + Wallet TỰ ĐỘNG vào review.
-/contracts/payments-refund.contract.md  @team-payments @team-booking @team-wallet
+# Đổi contract hoàn tiền của BFF → Booking + Wallet TỰ ĐỘNG vào review.
+/contracts/bff-refund.contract.md       @team-super-app @team-booking @team-wallet
 /contracts/shell-to-miniapp.contract.md @team-shell @team-payments @team-booking @team-wallet @team-rewards

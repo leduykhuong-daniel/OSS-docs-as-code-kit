@@ -2,7 +2,7 @@
 id: ADR-001
 title: "Đặt field reason của API hoàn tiền là BẮT BUỘC (breaking)"
 status: accepted          # proposed | accepted | rejected | deprecated | superseded
-owner: "Tech Lead (Payments)"
+owner: "Tech Lead (super-app, Platform)"
 created: "2026-05-22"
 updated: "2026-06-02"
 traceability:
@@ -10,7 +10,7 @@ traceability:
     - FR-001-refund-reason
     - NFR-001-refund-latency
   informs:
-    - CONTRACT-payments-refund
+    - CONTRACT-bff-refund
     - EPIC-001-refund-compliance
   supersedes: []
   superseded_by: null
@@ -47,4 +47,4 @@ Lý do: tuân thủ là yêu cầu *cứng* — một field optional sẽ để 
 | Enum lý do cố định ngay v2 | Tăng phạm vi + breaking nặng hơn; hoãn sang giai đoạn sau |
 
 ---
-**Quyết định này định hình:** Contract [`payments-refund` v2](../../../../contracts/payments-refund.contract.md) (đánh dấu `reason` bắt buộc + breaking).
+**Quyết định này định hình:** Contract [`bff-refund` v2](../../../../contracts/bff-refund.contract.md) (đánh dấu `reason` bắt buộc + breaking).

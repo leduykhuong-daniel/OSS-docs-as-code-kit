@@ -40,7 +40,7 @@ jobs:
 
       # ─── ③ Contract check — tầng chống-Minh, QUAN TRỌNG NHẤT ─────────────
       # Kiểm code provider CÓ THẬT SỰ khớp contract không. Ví dụ contract
-      # payments-refund v2 khai `reason` bắt buộc → test đối chiếu handler
+      # bff-refund v2 khai `reason` bắt buộc → test đối chiếu handler
       # /refunds thật sự trả 400 khi thiếu `reason`. Lệch = CI đỏ TRƯỚC merge.
       - name: Verify code matches contracts
         run: echo "bash scripts/check-contracts.sh  # so code provider ↔ contract"
@@ -59,7 +59,7 @@ jobs:
 #
 #   ==> Verifying code matches contracts
 #     OK  contracts/shell-to-miniapp.contract.md ↔ shell/src/nav.ts
-#     ERR contracts/payments-refund.contract.md declares `reason` as REQUIRED,
+#     ERR contracts/bff-refund.contract.md declares `reason` as REQUIRED,
 #         but payments handler accepts requests without it
 #         → handler must return 400 when `reason` is missing
 #   ==> FAILED

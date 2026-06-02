@@ -2,9 +2,9 @@
 
 ## Vai trò
 
-Mini-app Wallet quản lý số dư người dùng trong hệ sinh thái NovaApp. Wallet phụ thuộc vào luồng hoàn tiền của Payments: khi một giao dịch được hoàn, số dư ví phải được cập nhật chính xác. Đây là một trong các **consumer** (bên tiêu thụ) của contract `payments-refund`.
+Mini-app Wallet quản lý số dư người dùng trong hệ sinh thái NovaApp. Wallet phụ thuộc vào luồng hoàn tiền của **BFF** (đội super-app): khi một giao dịch được hoàn, số dư ví phải được cập nhật chính xác. Đây là một trong các **consumer** (bên tiêu thụ) của contract [`bff-refund`](../../contracts/bff-refund.contract.md).
 
-> EN: Wallet mini-app manages user balance and depends on the refund flow from Payments.
+> EN: Wallet mini-app manages user balance and depends on the refund flow from the BFF (super-app team).
 
 ## Chứa gì
 
