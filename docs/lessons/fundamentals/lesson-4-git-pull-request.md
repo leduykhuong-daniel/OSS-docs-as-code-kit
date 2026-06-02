@@ -2,7 +2,7 @@
 title: "Lesson 4 — Git & Pull Request cho tài liệu"
 track: fundamentals
 lesson: 4
-status: draft
+status: published
 date: "2026-06-02"
 est_pages: 7
 language: vi
@@ -256,7 +256,9 @@ Checklist PR của repo (cũng nằm trong `CONTRIBUTING.md`) mã hoá nguyên t
 
 ## 🛠 Bài tập thực hành
 
-Bài tập này luyện trọn vòng cộng tác tài liệu cho một mini-app NovaApp giả định. Làm theo cặp: mỗi người mở một PR và review PR của người kia.
+Bài tập này luyện trọn vòng cộng tác tài liệu cho một mini-app NovaApp giả định. **Làm được theo cặp lẫn một mình** — nếu tự học, xem "Biến thể solo" ở cuối.
+
+**Chuẩn bị.** Bạn làm trong một **repo tập của riêng mình** (một thư mục bất kỳ đã `git init`). Tự tạo file `docs/rewards/earn-policy.md` với nội dung mẫu có nhắc con số cũ ở vài chỗ (mục chính + một ví dụ + một dòng FAQ) — đây là tài liệu bạn sẽ sửa.
 
 **Bối cảnh.** Mini-app **Rewards** của NovaApp vừa đổi quy tắc tích điểm: trước đây mỗi 10.000đ chi tiêu được 1 điểm, nay đổi thành mỗi 20.000đ được 1 điểm. Tài liệu cần cập nhật.
 
@@ -282,6 +284,22 @@ Bài tập này luyện trọn vòng cộng tác tài liệu cho một mini-app 
 7. Khi tác giả đã chỉnh, để lại một lời **approve** kèm một câu khen điều họ làm tốt.
 
 > **Tiêu chí hoàn thành:** Cả hai PR đều (a) có tên nhánh và commit message theo quy ước, (b) sửa *mọi* chỗ nhắc tới con số cũ (không drift), (c) nhận được ít nhất một feedback xây dựng đã được giải quyết trước khi "merge giả lập". Nếu một người lần ngược được từ PR tới *lý do kinh doanh* của thay đổi qua phần mô tả, bạn đã làm đúng tinh thần truy vết.
+
+**Biến thể solo (tự học một mình).** Sau khi xong Phần A, tự đóng vai reviewer: tạo một nhánh thứ hai, cố ý để sót **một** chỗ vẫn ghi `10.000đ`, mở PR thứ hai, rồi áp checklist Phần B lên chính PR của mình — tìm cho ra chỗ sót đó. Bạn vừa luyện cả viết lẫn review mà không cần đồng đội.
+
+> 👉 **Tham khảo đáp án:** xem [`examples/nova-superapp/CODEOWNERS`](../../../examples/nova-superapp/CODEOWNERS) để thấy cách gán owner theo mini-app, và [`mini-apps/booking/docs/refund-integration.md`](../../../examples/nova-superapp/mini-apps/booking/docs/refund-integration.md) cho một tài liệu mini-app thật.
+
+### Lỗi Git thường gặp (đọc khi vướng)
+
+Người mới dùng Git cho tài liệu hay gặp ba tình huống sau:
+
+| Tình huống | Dấu hiệu | Cách xử lý |
+|---|---|---|
+| **Push bị từ chối** | `! [rejected] ... (non-fast-forward)` | Nhánh trên server đã đi trước. Chạy `git pull --rebase` để lấy thay đổi mới về rồi push lại. |
+| **Lần đầu push một nhánh mới** | `fatal: The current branch ... has no upstream` | Dùng `git push -u origin <tên-nhánh>` — cờ `-u` gắn nhánh local với nhánh trên server cho các lần sau. |
+| **Xung đột khi merge `main`** | `CONFLICT (content): ... earn-policy.md` | Mở file, tìm khối `<<<<<<<` / `=======` / `>>>>>>>`, giữ nội dung đúng, xoá các dấu mốc, rồi `git add` + commit. Với tài liệu, xung đột thường dễ giải quyết vì là văn bản người đọc được. |
+
+> 💡 Đừng sợ các lỗi này — chúng là "phản xạ bình thường" của Git, không phải hỏng hóc. Mỗi lần gặp và xử lý xong, bạn vững thêm một bậc.
 
 ---
 

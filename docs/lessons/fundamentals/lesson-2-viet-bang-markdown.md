@@ -2,7 +2,7 @@
 title: "Lesson 2 — Viết tài liệu bằng Markdown"
 track: fundamentals
 lesson: 2
-status: draft
+status: published
 date: "2026-06-02"
 est_pages: 8
 language: vi
@@ -32,9 +32,9 @@ Sau bài học này, bạn sẽ:
 
 Tài liệu của bạn có thể viết bằng Word, Google Docs, Confluence, hoặc plain text. Trong docs-as-code, chúng ta chọn plain text — cụ thể là Markdown. Đây không phải sở thích cá nhân, mà là một quyết định kỹ thuật có bốn lý do rõ ràng.
 
-**1. Diffable (so sánh được khác biệt).** Khi bạn sửa một file Markdown, công cụ kiểm soát phiên bản như Git cho bạn thấy chính xác dòng nào thêm, dòng nào xoá. So sánh hai phiên bản tài liệu NovaApp Payments trở nên trực quan: bạn thấy ngay "đã đổi giới hạn giao dịch từ 5 triệu lên 10 triệu". Với file Word nhị phân, Git chỉ báo "file đã thay đổi" — bạn không biết đổi gì.
+**1. So sánh được (Diffable).** Khi bạn sửa một file Markdown, công cụ kiểm soát phiên bản như Git cho bạn thấy chính xác dòng nào thêm, dòng nào xoá. So sánh hai phiên bản tài liệu NovaApp Payments trở nên trực quan: bạn thấy ngay "đã đổi giới hạn giao dịch từ 5 triệu lên 10 triệu". Với file Word nhị phân, Git chỉ báo "file đã thay đổi" — bạn không biết đổi gì.
 
-**2. Greppable (tìm được bằng grep).** Plain text cho phép tìm kiếm toàn văn bằng các công cụ dòng lệnh đơn giản. Muốn biết "mini-app nào nhắc tới Wallet"? Một lệnh tìm kiếm quét toàn bộ repository (kho mã) trong tích tắc. Định dạng nhị phân giấu nội dung trong cấu trúc riêng, công cụ phổ thông không đọc được.
+**2. Tìm được bằng grep (Greppable).** Plain text cho phép tìm kiếm toàn văn bằng các công cụ dòng lệnh đơn giản. Muốn biết "mini-app nào nhắc tới Wallet"? Một lệnh tìm kiếm quét toàn bộ repository (kho mã) trong tích tắc. Định dạng nhị phân giấu nội dung trong cấu trúc riêng, công cụ phổ thông không đọc được.
 
 **3. Bền (durable).** File Markdown chỉ là các ký tự. Mở được bằng bất kỳ trình soạn thảo nào, trên bất kỳ hệ điều hành nào, sau 20 năm vẫn đọc được. Định dạng nhị phân phụ thuộc phần mềm cụ thể — phần mềm ngừng phát triển thì tài liệu có nguy cơ "chết theo".
 
@@ -308,46 +308,16 @@ Mỗi thư mục có README riêng mô tả vai trò, quy ước đặt tên, v�
 
 ---
 
-## 7. Docs song ngữ
+## 7. Khi nào cần song ngữ (tuỳ chọn)
 
-Kit này phục vụ người đọc Việt Nam là chính, nhưng vẫn cần tiếng Anh để tiếp cận cộng đồng open-source rộng hơn. Vì vậy nó dùng pattern (khuôn mẫu) **tiếng Việt chính + tiếng Anh phụ**.
+> 💡 **Đọc nhanh — chỉ cần khi dự án của bạn ra cộng đồng quốc tế.** Nếu đội bạn chỉ làm tài liệu tiếng Việt, bỏ qua mục này cũng được.
 
-### Nguyên tắc
+Kit này tiếng Việt là chính, nhưng có thêm bản tiếng Anh để tiếp cận cộng đồng open-source. Hai cách tổ chức thường gặp:
 
-- **Tiếng Việt là ngôn ngữ chính.** Mọi bài học, tài liệu cốt lõi viết tiếng Việt có dấu đầy đủ.
-- **Thuật ngữ kỹ thuật giữ tiếng Anh,** giải thích trong ngoặc lần đầu xuất hiện — như cách bài này viết "frontmatter (siêu dữ liệu YAML ở đầu file)".
-- **Tiếng Anh là bản phụ,** dành cho người đọc quốc tế, không phải bản gốc.
+- **File song song:** mỗi tài liệu có hai bản, phân biệt bằng đuôi (`README.md` tiếng Anh + `README.vi.md` tiếng Việt). Hợp khi cả hai bản đều cần đầy đủ.
+- **Khối phụ trong cùng file:** giữ một file tiếng Việt, chèn dòng `> EN: ...` tóm tắt dưới phần quan trọng. Hợp cho tài liệu nội bộ chỉ cần "chạm" tiếng Anh.
 
-### Hai cách tổ chức
-
-**Cách 1 — File song song theo hậu tố ngôn ngữ.** Mỗi tài liệu có một bản tiếng Việt và một bản tiếng Anh, phân biệt bằng đuôi `.vi.md` / `.en.md` hoặc tên file riêng:
-
-```
-README.md         # bản tiếng Anh (mặc định cho repo công khai)
-README.vi.md      # bản tiếng Việt
-```
-
-Phù hợp khi cả hai bản đều quan trọng ngang nhau và cần đầy đủ — như file README gốc của kit.
-
-**Cách 2 — Khối tiếng Anh phụ trong cùng file.** Giữ một file tiếng Việt, chèn dòng tóm tắt tiếng Anh ngắn ngay dưới phần quan trọng:
-
-```markdown
-## Tổng quan mini-app Payments
-
-Payments xử lý thanh toán và chuyển tiền trong NovaApp.
-
-> EN: Payments handles in-app payments and money transfers in NovaApp.
-```
-
-Phù hợp cho tài liệu nội bộ mà tiếng Việt là chính, chỉ cần "chạm" tiếng Anh ở các điểm then chốt.
-
-### Đồng bộ hai bản
-
-Rủi ro lớn nhất của song ngữ là drift (lệch nội dung) — bản tiếng Việt cập nhật mà bản tiếng Anh quên. Vài cách giảm rủi ro:
-
-- Dùng frontmatter `language: vi` / `language: en` để máy biết bản nào là bản nào.
-- Khi sửa một bản, mở luôn bản kia trong cùng commit (lần ghi nhận thay đổi).
-- Với tài liệu ít đổi, ưu tiên Cách 2 (một file) để khỏi phải đồng bộ hai file.
+Rủi ro lớn nhất là **drift** *(lệch nội dung)* — bản này cập nhật, bản kia quên. Cách giảm: khai báo `language:` trong frontmatter, và khi sửa một bản thì mở luôn bản kia trong cùng commit.
 
 ---
 

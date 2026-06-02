@@ -2,7 +2,7 @@
 title: "Lesson 1 — Tại sao Documentation-as-Code"
 track: fundamentals
 lesson: 1
-status: draft
+status: published
 date: "2026-06-02"
 est_pages: 7
 language: vi

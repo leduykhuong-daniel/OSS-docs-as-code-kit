@@ -2,7 +2,7 @@
 title: "Lesson 3 — Kiến trúc tài liệu sản phẩm & Traceability"
 track: fundamentals
 lesson: 3
-status: draft
+status: published
 date: "2026-06-02"
 est_pages: 8
 language: vi
@@ -314,6 +314,10 @@ Mục tiêu: tự tay đi MỘT sợi chỉ traceability hoàn chỉnh.
 5. **Cập nhật ma trận.** Thêm một hàng vào `traceability/TRACE-matrix.md` ghi lại sợi chỉ vừa tạo. Tự hỏi: có ô nào trống không? Nếu có, đó là một gap — ghi chú dưới mục "Coverage notes / gaps".
 
 > **Tiêu chí hoàn thành:** Một người khác mở ma trận của bạn, chọn một hàng, và lần được từ test ngược về nhu cầu kinh doanh chỉ bằng cách bấm theo các link — không cần hỏi bạn câu nào.
+
+<!-- -->
+
+> 👉 **Tham khảo đáp án:** [`examples/nova-superapp/docs/product-docs/`](../../../examples/nova-superapp/docs/product-docs/) có nguyên một chuỗi BRD-001 → TEST-001 đã điền + [`TRACE-matrix.md`](../../../examples/nova-superapp/docs/product-docs/traceability/TRACE-matrix.md). Làm xong bài tập rồi mở ra đối chiếu.
 
 ---
 

@@ -75,6 +75,8 @@ nova-superapp/
 └── CODEOWNERS                      gán owner theo mini-app + contract
 ```
 
+> 📌 **Phạm vi có chủ đích:** ví dụ này tập trung vào *golden thread*, nên trong `docs/product-docs/` chỉ điền các stage trên đường đi của sợi chỉ (discovery → product → requirements → design/ADR → delivery). Các stage như `architecture/`, `ux/`, `research/`, `roadmap/`, `product-brief/` được lược bớt cho gọn — xem đầy đủ ở [`templates/product-docs/`](../../templates/product-docs/). Hai mini-app Wallet + Rewards cố ý để ngắn gọn vì không nằm trên golden thread.
+
 ## 5. Map tới Lesson 6
 
 | Phần Lesson 6 | Artifact tương ứng trong ví dụ này |

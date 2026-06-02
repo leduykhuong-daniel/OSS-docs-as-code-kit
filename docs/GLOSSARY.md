@@ -33,3 +33,11 @@
 | **PRD** | Product Requirements Document — tài liệu yêu cầu sản phẩm (xây cái gì). |
 | **FR / NFR** | Functional / Non-Functional Requirements — yêu cầu chức năng / phi chức năng. |
 | **monorepo** | Một repo chứa nhiều thành phần (vd shell + nhiều mini-app + contracts + docs). |
+| **Diffable** | Tính chất "so sánh được khác biệt" — Git chỉ ra chính xác dòng nào thêm/xoá giữa hai phiên bản (plain text có, file nhị phân không). |
+| **Greppable** | Tính chất "tìm được bằng grep" — nội dung là plain text nên công cụ dòng lệnh quét toàn văn được trong tích tắc. |
+| **scope creep** | Phình phạm vi — hiện tượng xây thứ ngoài yêu cầu gốc mà không có sự đồng ý chính thức; traceability giúp phát hiện sớm. |
+| **Diátaxis** | Khung tổ chức tài liệu thành bốn loại: *tutorial* (hướng dẫn học), *how-to* (hướng dẫn làm), *reference* (tra cứu), *explanation* (giải thích lý do). Xem diataxis.fr. |
+| **Conventional Commits** | Quy ước viết commit message dạng `type(scope): mô tả` (vd `docs(booking): ...`) để lịch sử Git đọc được + tự sinh changelog. |
+| **branch protection** | Cấu hình GitHub buộc mọi thay đổi vào nhánh chính phải qua PR + ≥1 duyệt + CI xanh, kể cả maintainer. |
+| **BDFL-hybrid** | Mô hình quản trị: một lead tin cậy + core team có quyền ghi, người ngoài đóng góp qua PR công khai. |
+| **docs site** | Trang web tài liệu sinh từ Markdown (vd VitePress, Docusaurus) — chỉ dựng khi tài liệu nhiều và cần người ngoài đội tra cứu. |

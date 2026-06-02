@@ -8,6 +8,7 @@ consumers: [payments, booking, wallet, rewards]
 owner: "@team-shell"
 created: "2025-10-01"
 updated: "2026-06-02"
+language: vi
 ---
 
 # Contract — Shell ↔ Mini-app

@@ -2,7 +2,7 @@
 title: "Lesson 6 — Capstone: Chiến lược Documentation-as-Code cho Super-App"
 track: fundamentals
 lesson: 6
-status: draft
+status: published
 date: "2026-06-02"
 est_pages: 18
 language: vi
@@ -564,6 +564,8 @@ flowchart TD
 ## 8. Case study end-to-end
 
 Đây là phần *demonstrate* quan trọng nhất của bài. Ta đi **MỘT tính năng hoàn chỉnh** của NovaApp từ đầu đến cuối, và cho thấy chính sự cố Minh của Lesson 1 — giờ bị chặn ngay tại review và CI. Bối cảnh: một quy định mới buộc mọi giao dịch hoàn tiền phải ghi *lý do*. Payments phải thêm trường bắt buộc `reason` vào API hoàn tiền — đúng thay đổi đã gây ra cuối tuần cháy máy.
+
+> 📂 **Đối chiếu với ví dụ thật:** case study dưới đây dùng đường dẫn theo layout **đầy đủ-quy mô** (product-docs lồng trong mini-app, contract `contracts/payments/refund-v2.md`). Bản dựng thật ở [`examples/nova-superapp/`](../../../examples/nova-superapp/) dùng layout *đơn giản hoá* (product-docs ở gốc, contract phẳng) — cùng một golden thread, chỉ khác cách sắp xếp thư mục (xem note ở §2.1).
 
 ### Bước 1 — BRD: nêu vấn đề nghiệp vụ
 
