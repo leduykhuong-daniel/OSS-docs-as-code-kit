@@ -4,13 +4,14 @@ track: fundamentals
 lesson: 1
 status: draft
 date: "2026-06-02"
-est_pages: 6
+est_pages: 7
 language: vi
 ---
 
 # Lesson 1 — Tại sao Documentation-as-Code
 
 > Đây là bài quan trọng nhất. Nếu cả khóa bạn chỉ đọc một bài, hãy đọc bài này — nó cho bạn **lý do** để thay đổi cách cả đội viết tài liệu. Bốn bài sau chỉ là cách làm; bài này là vì sao.
+> 📖 Thuật ngữ tiếng Anh trong bài được giải thích ở [docs/GLOSSARY.md](../../GLOSSARY.md).
 
 ---
 
@@ -32,7 +33,7 @@ Kết quả: nửa ngày truy ngược nguyên nhân, một cuộc họp căng t
 
 > **"Tại sao tài liệu lại nói một đằng, code làm một nẻo?"**
 
-Minh không sai. Đội Payments cũng không lười — họ có cập nhật, chỉ là cập nhật *code* mà quên *tài liệu*. Thủ phạm thật sự là một thứ vô hình: **không có gì buộc tài liệu phải đi cùng code.** Khi cập nhật tài liệu là một việc rời, tùy hứng, nó sẽ luôn bị bỏ lại phía sau. Hiện tượng này có tên: **tài liệu mục nát** (documentation rot).
+Minh không sai. Đội Payments cũng không lười — họ có cập nhật, chỉ là cập nhật *code* mà quên *tài liệu*. Thủ phạm thật sự là một thứ vô hình: **không có gì buộc tài liệu phải đi cùng code.** Khi cập nhật tài liệu là một việc rời, tùy hứng, nó sẽ luôn bị bỏ lại phía sau. Hiện tượng này có tên: **documentation rot** *(tình trạng tài liệu cũ dần và lệch khỏi code đến mức gây hiểu sai)*.
 
 > 💡 **Hình dung:** Tài liệu tách rời code giống tấm bản đồ giấy của một thành phố đang xây. Bản đồ in hôm nay, ngày mai đã có con đường mới mà nó không biết. Bạn càng tin bản đồ cũ, bạn càng lạc sâu.
 
@@ -42,19 +43,20 @@ Tin tốt: có một cách làm khiến câu chuyện của Minh gần như khô
 
 ## Bài học này sẽ cho bạn
 
-- Gọi tên được **tài liệu mục nát** và hiểu vì sao nó nguy hiểm — nhất là khi nhiều đội làm việc cùng nhau.
+- Hiểu **documentation rot** là gì và vì sao nó nguy hiểm — nhất là khi nhiều đội làm việc cùng nhau.
 - Nắm **4 thói quen** biến tài liệu thành thứ luôn đồng bộ với code.
-- Thấy vì sao trong **super-app / mini-app**, tài liệu lỗi thời không chỉ phiền mà còn phá vỡ niềm tin giữa các đội.
+- Thấy **hình dạng một repo super-app** *(siêu ứng dụng)* tổ chức theo Docs-as-Code trông ra sao.
+- Hiểu vì sao trong **super-app / mini-app**, tài liệu lỗi thời không chỉ phiền mà còn phá vỡ niềm tin giữa các đội.
 - Nhận ra **3 cái bẫy** khiến mọi nỗ lực tài liệu thất bại.
-- Tự soi tài liệu của đội mình qua một lăng kính mới: **nguy cơ mục nát**.
+- Tự soi tài liệu của đội mình qua một lăng kính mới: **nguy cơ documentation rot**.
 
 ---
 
 ## Ý tưởng cốt lõi: coi tài liệu như mã nguồn
 
-Suốt nhiều năm, đội kỹ sư đã xây cả một bộ kỷ luật để code không "mục nát": viết ở dạng text, lưu trong Git, review trước khi gộp, và để máy tự kiểm tra. Code hiếm khi âm thầm sai trong im lặng như tài liệu của Minh — vì nó được canh giữ bởi cả một quy trình.
+Suốt nhiều năm, đội kỹ sư đã xây cả một bộ kỷ luật để code không bị hỏng dần: viết ở dạng text, lưu trong Git, review trước khi gộp, và để máy tự kiểm tra. Code hiếm khi âm thầm sai trong im lặng như tài liệu của Minh — vì nó được canh giữ bởi cả một quy trình.
 
-**Documentation-as-Code chỉ là một câu hỏi:** *Nếu bộ kỷ luật đó giữ code khỏi mục nát, sao ta không dùng luôn nó cho tài liệu?*
+**Documentation-as-Code** *(coi tài liệu như mã nguồn)* chỉ là một câu hỏi: *Nếu bộ kỷ luật đó giữ code khỏi hỏng, sao ta không dùng luôn nó cho tài liệu?*
 
 Thế là tài liệu cũng được đối xử y như code, qua **4 thói quen** dưới đây. Hãy để ý: từng thói quen bịt một lỗ hổng đã hại Minh.
 
@@ -65,10 +67,10 @@ Tài liệu viết bằng Markdown (ngôn ngữ đánh dấu văn bản đơn gi
 Tài liệu nằm trong Git, **cùng kho mã với code nó mô tả**. Mỗi lần sửa là một commit (một mốc ghi vào lịch sử). Bạn luôn trả lời được: ai sửa, sửa gì, khi nào, và vì sao.
 
 **3. Review qua pull request.**
-Mọi thay đổi tài liệu đi qua pull request / PR (đề nghị gộp thay đổi để đồng đội xem trước khi nhập vào nhánh chính). Nếu đội Payments sửa API trong một PR mà quên tài liệu, người review sẽ hỏi ngay tại cửa: *"Đổi API rồi, tài liệu đâu?"*
+Mọi thay đổi tài liệu đi qua **pull request** / PR *(đề nghị gộp thay đổi để đồng đội xem trước khi nhập vào nhánh chính)*. Nếu đội Payments sửa API trong một PR mà quên tài liệu, người review sẽ hỏi ngay tại cửa: *"Đổi API rồi, tài liệu đâu?"*
 
 **4. CI tự kiểm tra.**
-CI (Continuous Integration — máy tự chạy kiểm tra mỗi khi có thay đổi) soi tài liệu giúp bạn: link có gãy không, định dạng có đúng không, thuật ngữ có nhất quán không. Sai thì CI báo đỏ và chặn lại — y như test code thất bại.
+CI *(Continuous Integration — máy tự chạy kiểm tra mỗi khi có thay đổi)* soi tài liệu giúp bạn: link có gãy không, định dạng có đúng không, thuật ngữ có nhất quán không. Sai thì CI báo đỏ và chặn lại — y như test code thất bại.
 
 Mấu chốt nằm ở chỗ: **4 thói quen này không rời rạc — chúng khóa vào nhau thành một vòng.** Tài liệu sống cạnh code (1, 2), nên nó lọt vào cùng PR khi code đổi (3), và máy canh ở cửa (4). Bạn *không thể quên* cập nhật tài liệu, vì cả quy trình sẽ nhắc bạn. Lỗi của Minh trở thành chuyện gần như không xảy ra được.
 
@@ -91,15 +93,44 @@ Khi tài liệu đi qua review và CI như code, nó hết là "việc làm cho 
 
 ### Và trong super-app, đây không còn là "tốt nếu có"
 
-Trong một ứng dụng đơn lẻ, tài liệu mục nát gây phiền. Trong một **super-app** (siêu ứng dụng chứa nhiều mini-app) như NovaApp — với Payments, Booking, Wallet, Rewards mỗi cái một đội — hậu quả nhân lên:
+Trong một ứng dụng đơn lẻ, documentation rot gây phiền. Trong một **super-app** *(siêu ứng dụng chứa nhiều mini-app)* như NovaApp — với Payments, Booking, Wallet, Rewards mỗi cái một đội — hậu quả nhân lên:
 
-| Đặc điểm super-app | Vì sao tài liệu mục nát nguy hiểm hơn |
+| Đặc điểm super-app | Vì sao documentation rot nguy hiểm hơn |
 |---|---|
 | **Nhiều đội đọc tài liệu của nhau** | Booking xài API của Payments. Tài liệu sai của *một* đội thành lỗi của *đội khác* — đúng như Minh. |
-| **Shell dùng chung** | Mọi mini-app dựa trên "hợp đồng" của lớp vỏ chung. Tài liệu shell sai làm lệch *tất cả* mini-app cùng lúc. |
+| **shell dùng chung** | Mọi **mini-app** *(ứng dụng nhỏ chạy trong super-app)* dựa trên "hợp đồng" của **shell** *(lớp vỏ chung)*. Tài liệu shell sai làm lệch *tất cả* mini-app cùng lúc. |
 | **Vòng đời lệch nhau** | Wallet ship hằng tuần, Rewards hằng tháng. Khi nhịp khác nhau, tài liệu là **ngôn ngữ chung duy nhất** giữ mọi người đồng bộ. Nó sai là mất điểm tựa. |
 
-Trong super-app, tài liệu không phải "ghi chú cho riêng mình" — nó là **hợp đồng giao tiếp giữa các đội**. Một hợp đồng sai phá vỡ niềm tin và gây lỗi dây chuyền. Đây chính là lúc Documentation-as-Code chuyển từ "nên có" thành "bắt buộc".
+Trong super-app, tài liệu không phải "ghi chú cho riêng mình" — nó là **contract** *(hợp đồng giao tiếp giữa các đội)*. Một hợp đồng sai phá vỡ niềm tin và gây lỗi dây chuyền. Đây chính là lúc Documentation-as-Code chuyển từ "nên có" thành "bắt buộc".
+
+### Hình dạng một repo super-app theo Docs-as-Code
+
+Để dễ hình dung, đây là cách một repo super-app có thể được tổ chức — tài liệu sống **cạnh** code và **cạnh** các hợp đồng, tất cả trong cùng một **monorepo** *(một repo chứa nhiều thành phần)*:
+
+```
+nova-superapp/                          # Repo super-app (monorepo)
+├── shell/                              # Lớp vỏ dùng chung (host shell)
+│   ├── src/
+│   └── docs/                           # tài liệu của shell
+├── mini-apps/
+│   ├── payments/
+│   │   ├── src/
+│   │   └── docs/                       # tài liệu riêng của Payments
+│   ├── booking/      # (src/ + docs/)
+│   ├── wallet/       # (src/ + docs/)
+│   └── rewards/      # (src/ + docs/)
+├── contracts/                          # ★ Hợp đồng API giữa shell ↔ mini-app (versioned)
+│   ├── shell-to-miniapp.contract.md
+│   └── payments-refund.contract.md     # ← nơi trường `reason` được khai báo
+├── docs/                               # Tài liệu toàn super-app
+│   └── product-docs/                   # kiến trúc BRD → PRD → FR → Story
+├── .github/workflows/                  # CI: kiểm tra tài liệu + hợp đồng
+└── README.md
+```
+
+Hãy chú ý thư mục `contracts/` — đây là mảnh ghép biến câu chuyện Minh thành bài học khép kín. Hợp đồng API giữa các đội sống ở đây **dưới dạng tài liệu**, được versioned và review như code. Khi Payments thêm trường `reason`, họ **buộc** phải sửa `payments-refund.contract.md` trong cùng PR. Hệ thống tự gọi đội Booking vào review (bạn sẽ học cơ chế CODEOWNERS ở Lesson 4), và CI có thể kiểm tra xem code có khớp hợp đồng không. Minh được cảnh báo *trước khi* lỗi xảy ra — chứ không phải sau một cuối tuần cháy máy.
+
+> 📌 Đây mới chỉ là bức phác thảo. Lesson 3 đào sâu **kiến trúc tài liệu sản phẩm** (`product-docs/`), còn Lesson 6 dựng lại **toàn bộ chiến lược** cho super-app — gồm cả `contracts/`, Git strategy và CI/CD đầy đủ. (Ngoài monorepo, super-app cũng có thể tách thành nhiều repo riêng — Lesson 6 so sánh hai cách.)
 
 ---
 
@@ -125,7 +156,7 @@ Bài này bạn chỉ cần nắm **bức tranh lớn**: 4 mảnh ghép phối h
 Công cụ là phần dễ. Phần khó là thói quen. Dưới đây là 3 cái bẫy (anti-pattern) phải nhận ra để né.
 
 **Bẫy 1 — Viết quá nhiều (over-documentation).**
-Ghi lại cả những thứ code đã tự nói, tài liệu phình to, không ai đọc hết, và càng nhiều chữ càng nhiều thứ mục nát. *Lối ra:* chỉ viết cái code **không tự nói được** — lý do thiết kế (vì sao thêm `reason`), hợp đồng giữa các đội, bối cảnh quyết định.
+Ghi lại cả những thứ code đã tự nói, tài liệu phình to, không ai đọc hết, và càng nhiều chữ càng nhiều thứ bị documentation rot. *Lối ra:* chỉ viết cái code **không tự nói được** — lý do thiết kế (vì sao thêm `reason`), hợp đồng giữa các đội, bối cảnh quyết định.
 
 **Bẫy 2 — Để tài liệu làm sau cùng (docs-as-afterthought).**
 "Ship code trước, rảnh rồi viết tài liệu sau." Mà "rảnh" thì không bao giờ tới. *Lối ra:* tài liệu đi **cùng PR với code**, và là một phần của định nghĩa "xong".
@@ -139,7 +170,7 @@ Lập trình viên nghĩ đó là việc của người viết tài liệu; ngư
 | Tài liệu làm sau cùng | Tài liệu luôn trễ hơn code | Tài liệu vào cùng PR |
 | "Việc của người khác" | Không ai chịu trách nhiệm | Người gần code nhất sở hữu |
 
-> 💡 Cả tư duy mới gói trong một câu: **"Tài liệu chưa cập nhật thì tính năng chưa xong."** Khi cả đội thật lòng tin câu này, tài liệu mục nát gần như biến mất.
+> 💡 Cả tư duy mới gói trong một câu: **"Tài liệu chưa cập nhật thì tính năng chưa xong."** Khi cả đội thật lòng tin câu này, documentation rot gần như biến mất.
 
 ---
 
@@ -149,19 +180,19 @@ Lập trình viên nghĩ đó là việc của người viết tài liệu; ngư
 
 | Trong repo | Vai trò |
 |---|---|
-| `docs/lessons/` | Các bài học (như file này) — Markdown, có frontmatter (khối metadata giữa hai dòng `---`), sống trong Git |
+| `docs/lessons/` | Các bài học (như file này) — Markdown, có frontmatter *(khối metadata giữa hai dòng `---`)*, sống trong Git |
 | `templates/product-docs/` | Bộ mẫu tài liệu sản phẩm theo vòng đời: `00-discovery/` (BRD), `01-product/` (PRD)... cho tới `04-delivery/` |
 | `skills/docs-as-code-intro/` | Một skill (tri thức đóng gói cho trợ lý AI) tóm tắt chính phương pháp này |
 
 Mọi file ở đây đều là Markdown, đi qua Git, được review qua PR, và kiểm bởi CI (xem `.github/workflows/`). Học xong, bạn **sao chép thẳng** `templates/product-docs/` để khởi động tài liệu cho dự án của mình.
 
-> 📌 Mở thử `templates/product-docs/00-discovery/brd/_TEMPLATE-brd.md` để thấy một mẫu BRD (Business Requirements Document — tài liệu yêu cầu nghiệp vụ) thực tế trông ra sao.
+> 📌 Mở thử `templates/product-docs/00-discovery/brd/_TEMPLATE-brd.md` để thấy một mẫu BRD *(Business Requirements Document — tài liệu yêu cầu nghiệp vụ)* thực tế trông ra sao.
 
 ---
 
 ## 🛠 Bài tập thực hành
 
-Mục tiêu: tập "nhìn" tài liệu qua lăng kính **nguy cơ mục nát** — kỹ năng quan trọng nhất sau bài này.
+Mục tiêu: tập "nhìn" tài liệu qua lăng kính **nguy cơ documentation rot** — kỹ năng quan trọng nhất sau bài này.
 
 **Bước 1 — Liệt kê.** Lập danh sách tài liệu hiện có của đội bạn. Chưa có đội thật? Hãy đóng vai phụ trách mini-app **Booking** của NovaApp và liệt kê tài liệu giả định: tài liệu API đặt chỗ, hướng dẫn tích hợp hoàn tiền với Payments, mô tả luồng hủy chỗ, ghi chú cấu hình shell.
 
@@ -185,10 +216,10 @@ Mục tiêu: tập "nhìn" tài liệu qua lăng kính **nguy cơ mục nát** �
 
 ## Tóm tắt
 
-- **Tài liệu mục nát** xảy ra khi tài liệu sống tách rời code và không gì buộc chúng đồng bộ. Câu chuyện Minh ↔ trường `reason` cho thấy nó gây lỗi thật, vượt ranh giới đội.
+- **documentation rot** xảy ra khi tài liệu sống tách rời code và không gì buộc chúng đồng bộ. Câu chuyện Minh ↔ trường `reason` cho thấy nó gây lỗi thật, vượt ranh giới đội.
 - **Documentation-as-Code** coi tài liệu như mã nguồn qua **4 thói quen khóa vào nhau**: plain text (Markdown) · version control (Git) · review qua pull request · CI tự kiểm tra.
 - **Lợi ích lớn nhất:** tài liệu + code đi chung một PR → luôn đồng bộ. Kèm theo: ai cũng sửa được, và tài liệu thành sản phẩm hạng nhất.
-- **Trong super-app/mini-app:** tài liệu là *hợp đồng giữa các đội* — sai một chỗ, vỡ dây chuyền. Phương pháp này từ "nên có" thành "bắt buộc".
+- **Trong super-app/mini-app:** tài liệu là **contract** giữa các đội — sai một chỗ, vỡ dây chuyền. `contracts/` trong repo là nơi giữ hợp đồng đó an toàn. Phương pháp này từ "nên có" thành "bắt buộc".
 - **Tránh 3 bẫy:** viết quá nhiều · để tài liệu làm sau · "việc của người khác". Kim chỉ nam: *"Tài liệu chưa cập nhật thì tính năng chưa xong."*
 - **Repo này là ví dụ sống:** `docs/lessons/`, `templates/product-docs/`, `skills/docs-as-code-intro/`.
 

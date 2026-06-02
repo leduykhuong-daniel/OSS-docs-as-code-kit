@@ -31,12 +31,12 @@ Chọn theo nhu cầu của bạn:
 
 | Bạn là... | Đi đường này |
 |---|---|
-| **Mới với docs-as-code** | Đọc [5 bài học nền tảng](docs/lessons/) theo thứ tự 1 → 5 |
+| **Mới với docs-as-code** | Đọc [6 bài học nền tảng](docs/lessons/) theo thứ tự 1 → 6 |
 | **Muốn áp dụng ngay vào dự án** | Copy [`templates/product-docs/`](templates/product-docs/) vào `docs/` của repo bạn |
 | **Muốn cài công cụ vào Claude Code** | Xem [Cài đặt nhanh](#cài-đặt-nhanh-claude-code) bên dưới |
 | **Muốn hiểu toàn repo** | Mỗi thư mục có `README.md` mô tả vai trò — cứ mở thư mục là hiểu |
 
-### Lộ trình 5 bài học nền tảng (Track A)
+### Lộ trình 6 bài học nền tảng (Track A)
 
 | # | Bài học | Nội dung |
 |---|---|---|
@@ -45,6 +45,7 @@ Chọn theo nhu cầu của bạn:
 | 3 | [Kiến trúc tài liệu & Traceability](docs/lessons/fundamentals/lesson-3-kien-truc-tai-lieu-traceability.md) | BRD → PRD → FR → User Story → Test |
 | 4 | [Git & Pull Request cho docs](docs/lessons/fundamentals/lesson-4-git-pull-request.md) | Cộng tác, review docs như code |
 | 5 | [Tự động hoá & Mở rộng](docs/lessons/fundamentals/lesson-5-tu-dong-hoa-mo-rong.md) | CI/CD, docs site, rollout đội |
+| 6 | [Capstone — Chiến lược cho Super-App](docs/lessons/fundamentals/lesson-6-capstone-super-app.md) | Tổng kết + case study end-to-end (repo, contracts, Git, CI/CD) |
 
 > **Track B — Agentic Workflow** (dùng AI agent với docs-as-code): sắp ra mắt.
 
@@ -68,7 +69,7 @@ git clone https://github.com/leduykhuong-daniel/OSS-docs-as-code-kit.git
 
 | Đường dẫn | Là gì |
 |---|---|
-| [`docs/lessons/`](docs/lessons/) | **Giáo trình** — 5 bài học nền tảng (Track A) |
+| [`docs/lessons/`](docs/lessons/) | **Giáo trình** — 6 bài học nền tảng (Track A) |
 | [`templates/product-docs/`](templates/product-docs/) | **Kiến trúc tài liệu sản phẩm** (BRD → PRD → FR/NFR → Epic → Story → Test + traceability) — mỗi thư mục tự mô tả vai trò |
 | [`skills/`](skills/) | **Nguồn chân lý** — các file `SKILL.md` của Claude Code |
 | [`commands/`](commands/) | Slash command |

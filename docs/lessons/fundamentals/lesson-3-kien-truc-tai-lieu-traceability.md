@@ -11,6 +11,8 @@ language: vi
 # Lesson 3 — Kiến trúc tài liệu sản phẩm & Traceability
 
 > Học cách tổ chức tài liệu sản phẩm thành một kiến trúc có đánh số, có thể truy vết (traceability) từ nhu cầu kinh doanh tới test case — để không sót yêu cầu và onboard người mới nhanh hơn.
+>
+> 📖 Thuật ngữ tiếng Anh trong bài được giải thích ở [docs/GLOSSARY.md](../../GLOSSARY.md).
 
 ## Mục tiêu học tập
 
@@ -20,8 +22,8 @@ Sau bài học này, bạn sẽ:
 2. Mô tả được chuỗi tài liệu **BRD → PRD → FR/NFR → Epic → User Story → Test**, mỗi tầng trả lời câu hỏi nào.
 3. Đi qua được kiến trúc thật trong `templates/product-docs/`: cách đánh số `00 → 04`, mỗi thư mục chứa gì, vai trò ai sở hữu.
 4. Hiểu khái niệm **traceability** (truy vết): liên kết upstream (ngược) và downstream (xuôi), và vai trò của ma trận truy vết.
-5. Theo dõi được MỘT chuỗi hoàn chỉnh cho mini-app **Payments** của super-app hư cấu **NovaApp**.
-6. Áp dụng kiến trúc cho bối cảnh super-app: tài liệu shell, tài liệu per-mini-app, tài liệu nền tảng dùng chung.
+5. Theo dõi được MỘT chuỗi hoàn chỉnh cho **mini-app** *(ứng dụng con chạy bên trong shell)* **Payments** của **super-app** *(siêu ứng dụng)* hư cấu **NovaApp**.
+6. Áp dụng kiến trúc cho bối cảnh super-app: tài liệu **shell** *(vỏ ứng dụng chứa các mini-app)*, tài liệu per-mini-app, tài liệu nền tảng dùng chung.
 
 ---
 

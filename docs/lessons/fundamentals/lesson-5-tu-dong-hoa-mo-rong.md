@@ -11,6 +11,8 @@ language: vi
 # Lesson 5 — Tự động hoá & Mở rộng ở quy mô đội
 
 > Học cách để máy bắt lỗi tài liệu *trước* con người, dựng một docs site (trang tài liệu) khi thực sự cần, và đưa docs-as-code (tài liệu như code) lên quy mô đội 20–40 người mà không vỡ trận.
+>
+> 📖 Thuật ngữ tiếng Anh trong bài được giải thích ở [docs/GLOSSARY.md](../../GLOSSARY.md).
 
 ## Mục tiêu học tập
 
@@ -20,7 +22,7 @@ Sau bài học này, bạn sẽ:
 2. Nhận diện được ba nhóm check CI (kiểm tra tự động trong pipeline tích hợp) cho tài liệu: Markdown lint (rà lỗi định dạng), link-checker (dò liên kết hỏng), và validate frontmatter (kiểm phần metadata đầu file).
 3. Đọc hiểu và mô tả chính xác CI **thật** của repo này — `scripts/validate-skills.sh` và `.github/workflows/validate.yml`.
 4. Ra quyết định **khi nào** nâng từ README-first lên một docs site, và chọn generator (công cụ sinh trang) phù hợp bằng một bảng quyết định.
-5. Thiết kế kiến trúc tài liệu ở quy mô lớn: README vs `docs/` vs dotfolder, khung Diátaxis, và tài liệu cho một super-app nhiều mini-app.
+5. Thiết kế kiến trúc tài liệu ở quy mô lớn: README vs `docs/` vs dotfolder, khung Diátaxis, và tài liệu cho một **super-app** *(siêu ứng dụng)* nhiều **mini-app** *(ứng dụng con chạy bên trong shell)*.
 6. Lập một kế hoạch rollout (triển khai) docs-as-code 30 ngày cho một đội, kèm metrics (chỉ số đo) và các failure mode (kiểu thất bại) thường gặp.
 
 Xuyên suốt bài, chúng ta dùng một super-app **hư cấu** tên **NovaApp** — một siêu ứng dụng gồm nhiều mini-app: **Payments** (thanh toán), **Booking** (đặt chỗ), **Wallet** (ví), và **Rewards** (điểm thưởng). Mọi ví dụ về đội, repo, và quy trình đều xoay quanh NovaApp.
@@ -219,7 +221,7 @@ Ba tính năng biến một docs site từ "đống file render ra HTML" thành 
 **Site song ngữ (i18n — quốc tế hoá).** Tài liệu NovaApp đặt **tiếng Việt làm chính, tiếng Anh làm phụ**. Mẫu thực dụng nhất:
 
 - Mỗi trang có hai phiên bản, ví dụ `cancel-policy.vi.md` và `cancel-policy.en.md`, hoặc đặt theo cây thư mục ngôn ngữ (`vi/`, `en/`).
-- **Bản tiếng Việt là nguồn sự thật** (source of truth); bản tiếng Anh dịch theo sau. Khi nội dung lệch, bản Việt thắng.
+- **Bản tiếng Việt là source of truth** *(nguồn sự thật)*; bản tiếng Anh dịch theo sau. Khi nội dung lệch, bản Việt thắng.
 - Generator cung cấp một bộ chuyển ngôn ngữ (language switcher) để người đọc đổi qua lại.
 
 Lưu ý quản trị: **đừng để bản dịch chặn xuất bản.** Nếu yêu cầu "phải có cả hai ngôn ngữ mới merge", tài liệu sẽ chậm và người viết nản. Thay vào đó, cho phép merge bản tiếng Việt trước, đánh dấu bản tiếng Anh là `status: draft` hoặc thiếu, và để CI *cảnh báo* (không chặn) khi một trang thiếu bản dịch. Repo này đã làm gương cho tinh thần đó: nó có cả `README.md` (Anh) lẫn `README.vi.md` (Việt) song song, không bắt buộc đồng bộ tức thì.

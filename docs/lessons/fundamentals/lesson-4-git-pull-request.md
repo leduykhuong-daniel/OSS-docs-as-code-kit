@@ -11,6 +11,8 @@ language: vi
 # Lesson 4 — Git & Pull Request cho tài liệu
 
 > Học cách quản lý thay đổi tài liệu *như code* — qua branch (nhánh), commit, và pull request (yêu cầu hợp nhất) — để mọi sửa đổi đều được review, truy vết được, và không bao giờ rơi vào tình trạng "sửa thẳng rồi quên".
+>
+> 📖 Thuật ngữ tiếng Anh trong bài được giải thích ở [docs/GLOSSARY.md](../../GLOSSARY.md).
 
 ## Mục tiêu học tập
 
@@ -52,7 +54,7 @@ Bạn **không cần** thuộc lòng `rebase`, `cherry-pick`, hay `reset --hard`
 
 ## 2. Luồng branch → edit → pull request
 
-Phản xạ sai phổ biến nhất của người mới là **sửa thẳng lên `main`**. Cách đó có thể ổn với ghi chú cá nhân, nhưng với tài liệu chung của một super-app thì nguy hiểm: không ai review, không ai biết bạn đổi gì, và nếu bạn viết sai một yêu cầu, nó lập tức thành "sự thật" cho cả đội.
+Phản xạ sai phổ biến nhất của người mới là **sửa thẳng lên `main`**. Cách đó có thể ổn với ghi chú cá nhân, nhưng với tài liệu chung của một **super-app** *(siêu ứng dụng)* thì nguy hiểm: không ai review, không ai biết bạn đổi gì, và nếu bạn viết sai một yêu cầu, nó lập tức thành "sự thật" cho cả đội.
 
 Luồng đúng có bốn bước, và nó giống hệt cách đội kỹ thuật quản lý code:
 
@@ -60,7 +62,7 @@ Luồng đúng có bốn bước, và nó giống hệt cách đội kỹ thuậ
 1. Tạo branch  →  2. Sửa doc  →  3. Mở pull request  →  4. Review & merge
 ```
 
-Hãy đi qua một ví dụ cụ thể. Giả sử trong super-app **NovaApp**, mini-app **Booking** vừa đổi chính sách huỷ đặt chỗ: trước đây cho huỷ miễn phí trong 24 giờ, nay rút xuống còn 2 giờ. Tài liệu cần cập nhật theo.
+Hãy đi qua một ví dụ cụ thể. Giả sử trong super-app **NovaApp**, **mini-app** *(ứng dụng con chạy bên trong shell)* **Booking** vừa đổi chính sách huỷ đặt chỗ: trước đây cho huỷ miễn phí trong 24 giờ, nay rút xuống còn 2 giờ. Tài liệu cần cập nhật theo.
 
 **Bước 1 — Tạo branch.** Bạn tách một nhánh đặt tên mô tả rõ nội dung. Quy ước đặt tên: tiền tố loại thay đổi, rồi mảng, rồi mô tả ngắn bằng `kebab-case` (chữ thường nối bằng gạch ngang).
 

@@ -10,7 +10,9 @@ language: vi
 
 # Lesson 2 — Viết tài liệu bằng Markdown
 
-> Học cách dùng plain text (văn bản thuần, không định dạng nhị phân) cùng Markdown để viết tài liệu sản phẩm rõ ràng, dễ kiểm soát phiên bản, và bền vững qua thời gian — minh hoạ bằng super-app hư cấu NovaApp.
+> Học cách dùng plain text (văn bản thuần, không định dạng nhị phân) cùng Markdown để viết tài liệu sản phẩm rõ ràng, dễ kiểm soát phiên bản, và bền vững qua thời gian — minh hoạ bằng **super-app** *(siêu ứng dụng)* hư cấu NovaApp.
+>
+> 📖 Thuật ngữ tiếng Anh trong bài được giải thích ở [docs/GLOSSARY.md](../../GLOSSARY.md).
 
 ## Mục tiêu học tập
 
@@ -20,7 +22,7 @@ Sau bài học này, bạn sẽ:
 - Viết thành thạo các thành phần Markdown nền tảng: heading (tiêu đề), list (danh sách), table (bảng), code block (khối mã), link (liên kết), emphasis (nhấn mạnh).
 - Thêm frontmatter (siêu dữ liệu YAML ở đầu file) đúng chuẩn để tài liệu sẵn sàng cho tự động hoá.
 - Viết câu rõ ràng, ngắn (≤ 35 từ), và điều chỉnh ngôn ngữ theo audience (đối tượng đọc) — dev hay business.
-- Vẽ diagram-as-code (sơ đồ bằng mã) với Mermaid, ví dụ luồng shell → mini-app trong NovaApp.
+- Vẽ diagram-as-code (sơ đồ bằng mã) với Mermaid, ví dụ luồng **shell** *(vỏ ứng dụng chứa các mini-app)* → **mini-app** *(ứng dụng con chạy bên trong shell)* trong NovaApp.
 - Chọn đúng loại tài liệu (README, runbook, ADR, API doc, how-to) cho từng nhu cầu.
 - Tổ chức tài liệu song ngữ tiếng Việt chính + tiếng Anh phụ.
 
