@@ -1,0 +1,17 @@
+{
+  "name": "docs-as-code-kit",
+  "owner": {
+    "name": "Lê Duy Khương (Daniel)",
+    "url": "https://leduykhuong.com"
+  },
+  "plugins": [
+    {
+      "name": "docs-as-code-kit",
+      "source": "./",
+      "description": "Teaching kit + installable skills/agents for adopting Documentation-as-Code.",
+      "version": "0.1.0",
+      "category": "documentation",
+      "keywords": ["docs-as-code", "documentation", "training"]
+    }
+  ]
+}

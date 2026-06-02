@@ -1,0 +1,21 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Node (if a docs site is added later)
+node_modules/
+dist/
+.cache/
+
+# Docs site build output
+docs/.vitepress/dist/
+docs/_site/
+.astro/
+
+# Logs
+*.log

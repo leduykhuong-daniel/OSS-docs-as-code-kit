@@ -1,0 +1,19 @@
+---
+description: Documentation-as-Code conventions for this repository
+globs: ["**/*.md", "skills/**", "docs/**"]
+alwaysApply: false
+---
+
+# Documentation-as-Code (Cursor rules — best-effort)
+
+This repository's primary configuration is the Claude Code plugin (`skills/`, `.claude-plugin/`).
+This file is a best-effort pointer for Cursor users. For the full cross-tool baseline, read
+[`AGENTS.md`](../../AGENTS.md).
+
+When working in this repo:
+
+- Documentation is source code: Markdown, Git-versioned, PR-reviewed, CI-validated.
+- New skills: `skills/<kebab-name>/SKILL.md` with frontmatter (`name`, `description`) + an example.
+- Keep docs and the code they describe in the same change.
+- Author / attribution: **Lê Duy Khương (Daniel)**.
+- Run `scripts/validate-skills.sh` before committing.

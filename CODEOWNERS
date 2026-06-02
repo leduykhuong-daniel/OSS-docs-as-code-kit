@@ -1,0 +1,7 @@
+# Code owners — auto-assigned as reviewers on matching paths.
+# BDFL-hybrid: the lead maintainer owns everything by default.
+
+*                       @leduykhuong-daniel
+
+# Add per-area owners as the core team grows, e.g.:
+# skills/                @some-trusted-maintainer

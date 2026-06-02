@@ -1,0 +1,13 @@
+{
+  "name": "docs-as-code-kit",
+  "version": "0.1.0",
+  "description": "A teaching kit + installable tools, agents, and skills for adopting Documentation-as-Code in product teams. Claude Code first, with best-effort Cursor/Codex support.",
+  "author": {
+    "name": "Lê Duy Khương (Daniel)",
+    "url": "https://leduykhuong.com"
+  },
+  "homepage": "https://github.com/leduykhuong-daniel/OSS-docs-as-code-kit",
+  "repository": "https://github.com/leduykhuong-daniel/OSS-docs-as-code-kit",
+  "license": "MIT",
+  "keywords": ["docs-as-code", "documentation", "claude-code", "skills", "agents", "training"]
+}
