@@ -1,0 +1,68 @@
+# =============================================================================
+# CI MINH HOẠ — NovaApp super-app (file ví dụ trong examples/)
+# =============================================================================
+# ⚠️ LƯU Ý CHO NGƯỜI HỌC:
+#   - Đây là file ví dụ nằm trong examples/nova-superapp/. GitHub CHỈ chạy
+#     workflow đặt ở .github/workflows/ tại GỐC repo thật — KHÔNG chạy file này.
+#   - Mục đích: cho thấy pipeline super-app trông thế nào, mở rộng từ
+#     validate.yml + validate-skills.sh thật của kit (xem Lesson 5 + Lesson 6 §5).
+#   - Triết lý giữ nguyên: workflow MỎNG, mỗi tầng là một `bash scripts/...`
+#     chạy lại được tại máy → người đóng góp thấy đỏ/xanh trong vài giây.
+# =============================================================================
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      # ─── ① Phát hiện mini-app nào đổi (chỉ chạy phần bị đụng) ────────────
+      # Monorepo lớn không build mọi thứ mỗi PR. Ở ví dụ này ta để placeholder.
+      - name: Detect changed mini-apps
+        run: echo "ví dụ — script dò mini-apps/* và contracts/* bị đổi"
+
+      # ─── ② Validate per-mini-app (mở rộng validate-skills.sh thật) ───────
+      # Kiểm mọi doc có frontmatter hợp lệ: status ∈ {draft,review,published},
+      # có owner, có khối traceability. Cùng cờ fail, cùng exit 1.
+      - name: Validate frontmatter + status across docs
+        run: echo "bash scripts/validate-docs.sh   # gom lỗi vào 1 cờ, exit 1 khi đỏ"
+
+      # ─── ③ Contract check — tầng chống-Minh, QUAN TRỌNG NHẤT ─────────────
+      # Kiểm code provider CÓ THẬT SỰ khớp contract không. Ví dụ contract
+      # payments-refund v2 khai `reason` bắt buộc → test đối chiếu handler
+      # /refunds thật sự trả 400 khi thiếu `reason`. Lệch = CI đỏ TRƯỚC merge.
+      - name: Verify code matches contracts
+        run: echo "bash scripts/check-contracts.sh  # so code provider ↔ contract"
+
+      # ─── ④ Lint + link docs (gồm link traceability xuyên mini-app) ──────
+      - name: Markdown lint
+        run: echo 'npx markdownlint-cli2 "mini-apps/**/docs/**/*.md" "docs/**/*.md"'
+      - name: Link check
+        run: echo 'npx lychee --no-progress "**/*.md"  # bắt link traceability hỏng'
+
+      # ─── ⑤ Build docs site tổng hợp (gộp mọi mini-app) ──────────────────
+      - name: Build aggregated docs site
+        run: echo "npx vitepress build   # gộp docs/ mọi mini-app, search xuyên ecosystem"
+
+# Khi tầng ③ bắt được lỗi Minh, output trông như:
+#
+#   ==> Verifying code matches contracts
+#     OK  contracts/shell-to-miniapp.contract.md ↔ shell/src/nav.ts
+#     ERR contracts/payments-refund.contract.md declares `reason` as REQUIRED,
+#         but payments handler accepts requests without it
+#         → handler must return 400 when `reason` is missing
+#   ==> FAILED
+#
+# Đó là khoảnh khắc then chốt: lỗi của Minh giờ là một dòng ERR đỏ TRƯỚC merge,
+# không phải một cuối tuần cháy máy ở production.

@@ -33,6 +33,7 @@ Chọn theo nhu cầu của bạn:
 |---|---|
 | **Mới với docs-as-code** | Đọc [6 bài học nền tảng](docs/lessons/) theo thứ tự 1 → 6 |
 | **Muốn áp dụng ngay vào dự án** | Copy [`templates/product-docs/`](templates/product-docs/) vào `docs/` của repo bạn |
+| **Muốn xem ví dụ thật, đầy đủ** | Đọc [`examples/nova-superapp/`](examples/nova-superapp/) — một super-app docs-as-code hoàn chỉnh để nghiên cứu |
 | **Muốn cài công cụ vào Claude Code** | Xem [Cài đặt nhanh](#cài-đặt-nhanh-claude-code) bên dưới |
 | **Muốn hiểu toàn repo** | Mỗi thư mục có `README.md` mô tả vai trò — cứ mở thư mục là hiểu |
 
@@ -76,6 +77,7 @@ git clone https://github.com/leduykhuong-daniel/OSS-docs-as-code-kit.git
 | [`agents/`](agents/) | Subagent |
 | [`AGENTS.md`](AGENTS.md) | Tầng nền cross-tool (Codex/Cursor đọc file này — chuẩn [agents.md](https://agents.md)) |
 | [`docs/`](docs/) | Tài liệu bổ sung |
+| [`examples/nova-superapp/`](examples/nova-superapp/) | **Ví dụ đầy đủ** — super-app NovaApp tài liệu hoá trọn vẹn (golden thread truy vết được) |
 | [`scripts/`](scripts/) | Script kiểm tra (CI) |
 
 ## Hỗ trợ đa công cụ

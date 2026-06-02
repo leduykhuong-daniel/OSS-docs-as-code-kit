@@ -1,0 +1,29 @@
+# =============================================================================
+# CODEOWNERS — NovaApp super-app (file ví dụ, tên đội là placeholder)
+# =============================================================================
+# Cơ chế: GitHub tự gán owner của một đường dẫn làm reviewer khi PR đụng path đó.
+# Ở quy mô super-app, điểm then chốt là: CONTRACT của một provider tự gán cho
+# CẢ CONSUMER của nó → đổi contract = consumer bị kéo vào review tự động.
+# Đây chính là "khoảnh khắc cứu Minh" của Lesson 1.
+# =============================================================================
+
+# Mặc định: lead maintainer (giữ tinh thần repo gốc)
+*                                       @leduykhuong-daniel
+
+# ─── Mỗi mini-app: đội của nó sở hữu code + docs ─────────────────────────
+/mini-apps/payments/                    @team-payments
+/mini-apps/booking/                     @team-booking
+/mini-apps/wallet/                      @team-wallet
+/mini-apps/rewards/                     @team-rewards
+
+# ─── Shell: đội nền tảng ─────────────────────────────────────────────────
+/shell/                                 @team-shell
+
+# ─── Tài liệu cấp super-app (xuyên đội): BA trưởng / nền tảng ─────────────
+/docs/                                  @team-shell @leduykhuong-daniel
+
+# ─── ⭐ Contracts: PROVIDER sở hữu, nhưng CONSUMER được gán review ─────────
+# Nhiều owner trên một dòng = tất cả được mời review.
+# Đổi contract hoàn tiền của Payments → Booking + Wallet TỰ ĐỘNG vào review.
+/contracts/payments-refund.contract.md  @team-payments @team-booking @team-wallet
+/contracts/shell-to-miniapp.contract.md @team-shell @team-payments @team-booking @team-wallet @team-rewards
