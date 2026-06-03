@@ -4,9 +4,9 @@
 
 Giáo trình chia 2 track (lộ trình). **Học Track A trước** — nó là nền tảng cho Track B.
 
-## Track A — Nền tảng (Fundamentals) · 6 bài
+## Track A — Nền tảng (Fundamentals) · 7 bài
 
-Học theo đúng thứ tự 1 → 6. Bài 1–5 dài 5–8 "trang"; **bài 6 (capstone)** dài 15–20 "trang", gói toàn bộ chiến lược cho super-app. Mỗi bài có **mục tiêu học tập**, nội dung, **bài tập thực hành**.
+Học theo đúng thứ tự (Lesson 3 tách thành **3A** kiến trúc + **3B** contract). Bài 1–5 dài 5–8 "trang"; **bài 6 (capstone)** dài 15–20 "trang", gói toàn bộ chiến lược cho super-app. Mỗi bài có **mục tiêu học tập**, nội dung, **bài tập thực hành**.
 
 > 📖 Thuật ngữ tiếng Anh trong giáo trình: xem [GLOSSARY.md](../GLOSSARY.md).
 
@@ -14,7 +14,8 @@ Học theo đúng thứ tự 1 → 6. Bài 1–5 dài 5–8 "trang"; **bài 6 (c
 |---|---|---|
 | 1 | [Tại sao Documentation-as-Code](fundamentals/lesson-1-tai-sao-docs-as-code.md) | Vì sao tài liệu bị documentation rot, nguyên lý "coi docs như code", 4 thói quen cốt lõi |
 | 2 | [Viết tài liệu bằng Markdown](fundamentals/lesson-2-viet-bang-markdown.md) | Markdown, frontmatter, diagram-as-code (Mermaid), viết cho người đọc |
-| 3 | [Kiến trúc tài liệu & Traceability](fundamentals/lesson-3-kien-truc-tai-lieu-traceability.md) | Chuỗi BRD → PRD → FR/NFR → Epic → Story → Test + truy vết |
+| 3A | [Kiến trúc tài liệu & Traceability](fundamentals/lesson-3-kien-truc-tai-lieu-traceability.md) | Chuỗi BRD → PRD → FR/NFR → Epic → Story → Test + truy vết |
+| 3B | [Contract: Hợp đồng API giữa các đội](fundamentals/lesson-3b-contract-folder-repo.md) | Contract anatomy, folder/repo, versioning, vòng đời — tài liệu *giữa* các đội |
 | 4 | [Git & Pull Request cho tài liệu](fundamentals/lesson-4-git-pull-request.md) | Cộng tác qua Git, review docs như review code, CODEOWNERS |
 | 5 | [Tự động hoá & Mở rộng](fundamentals/lesson-5-tu-dong-hoa-mo-rong.md) | CI/CD cho docs, docs site, rollout cho đội 20–40 người |
 | 6 | [Capstone: Chiến lược cho Super-App](fundamentals/lesson-6-capstone-super-app.md) | **Tổng kết + case study**: cấu trúc repo, contracts, Git strategy, CI/CD, rollout 90 ngày |

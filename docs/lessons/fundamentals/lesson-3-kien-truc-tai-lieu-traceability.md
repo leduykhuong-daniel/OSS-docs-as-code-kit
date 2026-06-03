@@ -1,14 +1,14 @@
 ---
-title: "Lesson 3 — Kiến trúc tài liệu sản phẩm & Traceability"
+title: "Lesson 3A — Kiến trúc tài liệu sản phẩm & Traceability"
 track: fundamentals
-lesson: 3
+lesson: "3A"
 status: published
 date: "2026-06-02"
 est_pages: 8
 language: vi
 ---
 
-# Lesson 3 — Kiến trúc tài liệu sản phẩm & Traceability
+# Lesson 3A — Kiến trúc tài liệu sản phẩm & Traceability
 
 > Học cách tổ chức tài liệu sản phẩm thành một kiến trúc có đánh số, có thể truy vết (traceability) từ nhu cầu kinh doanh tới test case — để không sót yêu cầu và onboard người mới nhanh hơn.
 >
@@ -334,5 +334,6 @@ Mục tiêu: tự tay đi MỘT sợi chỉ traceability hoàn chỉnh.
 
 ## Đọc tiếp
 
+- **Lesson 3B — Contract: Hợp đồng API giữa các đội:** chuỗi BRD→Test ở trên sống *bên trong* một mini-app. Khi một yêu cầu chạm **ranh giới giữa các đội**, nó đi qua một **contract**. Lesson 3B dạy bạn viết contract, đặt nó vào thư mục/repo nào, và versioning khi nó đổi.
 - **Lesson 4 — Git & Pull Request:** Khi đã có kiến trúc tài liệu, bước tiếp theo là quản lý thay đổi tài liệu *như code* — qua nhánh, commit, và pull request để review. Lesson 4 sẽ chỉ cách đưa chuỗi BRD→Test của bạn qua một quy trình PR.
 - **Tham chiếu kiến trúc:** Mở `templates/product-docs/traceability/` và đọc `README.md` + `_TEMPLATE-traceability-matrix.md` để nắm vững cách duy trì ma trận khi dự án lớn lên.

@@ -30,7 +30,8 @@ product-docs/
 │   ├── epics/           # Khối công việc lớn gom nhóm các Story liên quan.
 │   ├── stories/         # User Story — đơn vị bàn giao.
 │   └── test-plans/      # Test plan và test case kiểm định yêu cầu.
-└── traceability/        # Ma trận đầu-cuối liên kết mọi tầng với nhau.
+├── traceability/        # Ma trận đầu-cuối liên kết mọi tầng với nhau.
+└── contracts/           # Hợp đồng API giữa các đội (provider ↔ consumer). Xem Lesson 3B.
 ```
 
 ---
@@ -85,5 +86,6 @@ Các tiền tố `00 → 04` mã hóa **dòng chảy SDLC** (Software Developmen
 | `03`   | Design (Thiết kế)        | Ta sẽ xây nó thế nào? |
 | `04`   | Delivery (Bàn giao)      | Nó được xây và kiểm chứng thế nào? |
 | `traceability/` | Cross-cutting (Xuyên suốt) | Mọi thứ liên kết đầu-cuối ra sao? |
+| `contracts/` | Cross-cutting (Xuyên suốt) | Hợp đồng API giữa các đội — giao kèo provider ↔ consumer (Lesson 3B). |
 
 Số thứ tự được dự trữ tới `05`, để các nhóm có thể chèn thêm một giai đoạn (ví dụ `05-operations/`) mà không cần đánh số lại các thư mục hiện có.
