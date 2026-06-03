@@ -18,3 +18,7 @@ jobs:
         run: bash scripts/validate-skills.sh
       - name: Verify contracts have required frontmatter
         run: bash scripts/check-contracts.sh
+      - name: Validate docs frontmatter (example)
+        run: bash scripts/docs-validate.sh examples/nova-superapp
+      - name: Verify traceability has no dead links (example)
+        run: bash scripts/docs-trace.sh examples/nova-superapp --check
