@@ -48,7 +48,7 @@ Chọn theo nhu cầu của bạn:
 | 5 | [Tự động hoá & Mở rộng](docs/lessons/fundamentals/lesson-5-tu-dong-hoa-mo-rong.md) | CI/CD, docs site, rollout đội |
 | 6 | [Capstone — Chiến lược cho Super-App](docs/lessons/fundamentals/lesson-6-capstone-super-app.md) | Tổng kết + case study end-to-end (repo, contracts, Git, CI/CD) |
 
-> **Track B — Agentic Workflow** (dùng AI agent với docs-as-code): sắp ra mắt.
+> **Track B — Agentic Workflow** (dùng AI agent với docs-as-code): giáo trình *sắp ra mắt*. Công cụ nền đã có — xem mục **Lệnh lifecycle docs-as-code** bên dưới.
 
 ---
 
@@ -66,14 +66,32 @@ Hoặc clone về xem cấu trúc trực tiếp:
 git clone https://github.com/leduykhuong-daniel/OSS-docs-as-code-kit.git
 ```
 
+## Lệnh lifecycle docs-as-code
+
+Skill `docs-as-code-lifecycle` đóng gói **10 lệnh `/docs-*`** tự động hoá từng giai đoạn vòng đời tài liệu — hiện thực hoá Track B. Trong Claude Code, gõ:
+
+| Lệnh | Làm gì | Giai đoạn |
+|---|---|---|
+| `/docs-init` | Dựng khung `product-docs/` | Khởi tạo |
+| `/docs-new <type> <slug>` | Tạo artifact (brd/prd/fr/nfr/adr/epic/story/test) từ template | Author |
+| `/docs-trace` | Dựng/kiểm ma trận traceability, báo gap | Trace |
+| `/docs-contract-new` · `/docs-contract-bump` | Tạo / version contract giữa các đội | Contract |
+| `/docs-validate` | Frontmatter + lint + link-check (CI-ready) | Quality |
+| `/docs-drift` | Phát hiện doc drift (tài liệu lệch khỏi code) | Quality |
+| `/docs-review-prep` | Checklist docs+code+contract cùng PR + gán reviewer | Workflow |
+| `/docs-promote <artifact>` | Chuyển status draft → active + cập nhật ngày | Lifecycle |
+| `/docs-coverage` | 4 metric sức khoẻ tài liệu | Maintain |
+
+> Lệnh là **lớp điều phối mỏng** — logic chạy được tại máy nằm trong [`scripts/`](scripts/) (đúng nguyên tắc Lesson 5: mọi check chạy được bằng một lệnh `bash`). Sau này extend Codex/Cursor qua [`AGENTS.md`](AGENTS.md) dùng *cùng* script, không viết lại.
+
 ## Bên trong có gì
 
 | Đường dẫn | Là gì |
 |---|---|
 | [`docs/lessons/`](docs/lessons/) | **Giáo trình** — 6 bài học nền tảng (Track A) |
 | [`templates/product-docs/`](templates/product-docs/) | **Kiến trúc tài liệu sản phẩm** (BRD → PRD → FR/NFR → Epic → Story → Test + traceability) — mỗi thư mục tự mô tả vai trò |
-| [`skills/`](skills/) | **Nguồn chân lý** — các file `SKILL.md` của Claude Code |
-| [`commands/`](commands/) | Slash command |
+| [`skills/`](skills/) | **2 skill** — `docs-as-code-intro` (khái niệm) + `docs-as-code-lifecycle` (router 10 lệnh vòng đời) |
+| [`commands/`](commands/) | **10 slash command `/docs-*`** — init, new, trace, contract-new/bump, validate, drift, review-prep, promote, coverage |
 | [`agents/`](agents/) | Subagent |
 | [`AGENTS.md`](AGENTS.md) | Tầng nền cross-tool (Codex/Cursor đọc file này — chuẩn [agents.md](https://agents.md)) |
 | [`docs/`](docs/) | Tài liệu bổ sung |
