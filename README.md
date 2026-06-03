@@ -31,19 +31,20 @@ Chọn theo nhu cầu của bạn:
 
 | Bạn là... | Đi đường này |
 |---|---|
-| **Mới với docs-as-code** | Đọc [6 bài học nền tảng](docs/lessons/) theo thứ tự 1 → 6 |
+| **Mới với docs-as-code** | Đọc [7 bài học nền tảng](docs/lessons/) theo thứ tự (1 · 2 · 3A · 3B · 4 · 5 · 6) |
 | **Muốn áp dụng ngay vào dự án** | Copy [`templates/product-docs/`](templates/product-docs/) vào `docs/` của repo bạn |
 | **Muốn xem ví dụ thật, đầy đủ** | Đọc [`examples/nova-superapp/`](examples/nova-superapp/) — một super-app docs-as-code hoàn chỉnh để nghiên cứu |
 | **Muốn cài công cụ vào Claude Code** | Xem [Cài đặt nhanh](#cài-đặt-nhanh-claude-code) bên dưới |
 | **Muốn hiểu toàn repo** | Mỗi thư mục có `README.md` mô tả vai trò — cứ mở thư mục là hiểu |
 
-### Lộ trình 6 bài học nền tảng (Track A)
+### Lộ trình 7 bài học nền tảng (Track A)
 
 | # | Bài học | Nội dung |
 |---|---|---|
 | 1 | [Tại sao Docs-as-Code](docs/lessons/fundamentals/lesson-1-tai-sao-docs-as-code.md) | Nguyên lý + 4 thói quen + bối cảnh super-app/mini-app |
 | 2 | [Viết bằng Markdown](docs/lessons/fundamentals/lesson-2-viet-bang-markdown.md) | Authoring, frontmatter, diagram-as-code |
-| 3 | [Kiến trúc tài liệu & Traceability](docs/lessons/fundamentals/lesson-3-kien-truc-tai-lieu-traceability.md) | BRD → PRD → FR → User Story → Test |
+| 3A | [Kiến trúc tài liệu & Traceability](docs/lessons/fundamentals/lesson-3-kien-truc-tai-lieu-traceability.md) | BRD → PRD → FR → User Story → Test |
+| 3B | [Contract: Hợp đồng API giữa các đội](docs/lessons/fundamentals/lesson-3b-contract-folder-repo.md) | Contract anatomy, folder/repo, versioning, vòng đời |
 | 4 | [Git & Pull Request cho docs](docs/lessons/fundamentals/lesson-4-git-pull-request.md) | Cộng tác, review docs như code |
 | 5 | [Tự động hoá & Mở rộng](docs/lessons/fundamentals/lesson-5-tu-dong-hoa-mo-rong.md) | CI/CD, docs site, rollout đội |
 | 6 | [Capstone — Chiến lược cho Super-App](docs/lessons/fundamentals/lesson-6-capstone-super-app.md) | Tổng kết + case study end-to-end (repo, contracts, Git, CI/CD) |
@@ -88,7 +89,7 @@ Skill `docs-as-code-lifecycle` đóng gói **10 lệnh `/docs-*`** tự động 
 
 | Đường dẫn | Là gì |
 |---|---|
-| [`docs/lessons/`](docs/lessons/) | **Giáo trình** — 6 bài học nền tảng (Track A) |
+| [`docs/lessons/`](docs/lessons/) | **Giáo trình** — 7 bài học nền tảng (Track A) |
 | [`templates/product-docs/`](templates/product-docs/) | **Kiến trúc tài liệu sản phẩm** (BRD → PRD → FR/NFR → Epic → Story → Test + traceability) — mỗi thư mục tự mô tả vai trò |
 | [`skills/`](skills/) | **2 skill** — `docs-as-code-intro` (khái niệm) + `docs-as-code-lifecycle` (router 10 lệnh vòng đời) |
 | [`commands/`](commands/) | **10 slash command `/docs-*`** — init, new, trace, contract-new/bump, validate, drift, review-prep, promote, coverage |
