@@ -1,6 +1,6 @@
 ---
 name: docs-as-code-lifecycle
-description: Use when operating a Documentation-as-Code lifecycle — scaffolding product docs, authoring BRD/PRD/FR/NFR/ADR/Epic/Story/Test artifacts, building a traceability matrix, managing inter-team API contracts, validating frontmatter/links, detecting documentation drift, preparing a docs pull request, promoting a doc's status, or measuring docs coverage. Routes to the /docs-* commands.
+description: Use when operating a Documentation-as-Code lifecycle — introducing/teaching docs-as-code, assessing and scaffolding a repo, authoring BRD/PRD/FR/NFR/ADR/Epic/Story/Test artifacts, building a traceability matrix, managing inter-team API contracts, validating frontmatter/links, auditing gaps and drift, preparing a docs pull request, or promoting a doc's status. Routes to the docs-as-code:* commands.
 ---
 
 # Docs-as-Code Lifecycle
@@ -10,20 +10,19 @@ docs-as-code lifecycle. The commands are **thin wrappers** — the runnable logi
 `scripts/` so every check also runs locally in one `bash` command (Lesson 5), and Cursor/Codex
 can reuse the same scripts via `AGENTS.md` without re-implementing anything.
 
-## Lifecycle → command map
+## Lifecycle → command map (`docs-as-code:*`)
 
-| Stage | Command | What it does | Lesson |
-|-------|---------|--------------|--------|
-| **Init** | `/docs-init` | Scaffold the `product-docs/` structure into a repo | 3 |
-| **Author** | `/docs-new <type> <slug>` | Create an artifact from its template, frontmatter pre-filled, upstream auto-linked | 2, 3 |
-| **Trace** | `/docs-trace` | Build/verify the traceability matrix; surface gaps, dead links, orphans | 3 |
-| **Contract** | `/docs-contract-new <provider> <api>` | Create a versioned inter-team API contract (SSOT) | 6 |
-| **Contract** | `/docs-contract-bump <contract>` | Version a contract: breaking → major + deprecate + notify consumers | 6 |
-| **Quality** | `/docs-validate` | Frontmatter + Markdown lint + link check (CI-ready, exits non-zero) | 5 |
-| **Quality** | `/docs-drift` | Detect doc drift: stale-vs-code, status mismatch, contract↔code mismatch | 1, 5 |
-| **Workflow** | `/docs-review-prep` | "docs + code + contract in one PR" checklist + assign consumer reviewers | 4 |
-| **Lifecycle** | `/docs-promote <artifact>` | Transition status draft → review → active/deprecated, bump date, log | 5 |
-| **Maintain** | `/docs-coverage` | Four metrics: coverage / freshness / contribution / contract-sync | 5, 6 |
+| Stage | Command | What it does | Script | Lesson |
+|-------|---------|--------------|--------|--------|
+| **Learn** | `docs-as-code:learn` | Introduce + teach docs-as-code; walk the curriculum | — (teaching) | 1 |
+| **Init** | `docs-as-code:init` | Assess repo readiness, then scaffold `product-docs/` + CI | `docs-init.sh` | 3 |
+| **Author** | `docs-as-code:new <type> <slug>` | Create an artifact from its template, frontmatter pre-filled | `docs-new.sh` | 2, 3 |
+| **Trace** | `docs-as-code:trace` | Build/verify the traceability matrix; gaps, dead links, orphans | `docs-trace.sh` | 3 |
+| **Contract** | `docs-as-code:contract new\|bump` | Create or version an inter-team API contract | `docs-contract.sh` | 3B, 6 |
+| **Quality** | `docs-as-code:validate` | Frontmatter + Markdown lint + link check (CI-ready) | `docs-validate.sh` | 5 |
+| **Audit** | `docs-as-code:audit` | Health rollup: gaps + drift + four metrics | `docs-audit.sh` | 1, 5, 6 |
+| **Workflow** | `docs-as-code:review` | "docs + code + contract in one PR" check + assign reviewers | `docs-review-prep.sh` | 4 |
+| **Lifecycle** | `docs-as-code:promote <artifact>` | Transition status draft → review → active/deprecated | `docs-promote.sh` | 5 |
 
 ## Principles
 
@@ -34,21 +33,17 @@ can reuse the same scripts via `AGENTS.md` without re-implementing anything.
 - **Surface, don't hide.** Gaps, drift, and broken links are reported, never silently skipped.
   A missing Test cell is a coverage hole shown on purpose.
 - **Cross-tool by design.** Claude Code first. `AGENTS.md` exposes the same `scripts/` to
-  Cursor/Codex (added in P4) so there is one implementation, three front-ends.
+  Cursor/Codex so there is one implementation, several front-ends.
 
 ## How to route
 
-When the user describes intent, map it to the command above and invoke it. If the user names a
-command directly (`/docs-trace`), run it. If the request spans several stages ("set up docs from
-scratch and add a contract"), sequence the commands (`/docs-init` → `/docs-new` → `/docs-contract-new`).
-
-## Progressive disclosure
-
-Per-command detail and the `scripts/` contracts (inputs, outputs, exit codes) live in
-`references/` — added in **P2** together with the scripts. In **P1** the command files are the
-specification the scripts will implement.
+Map the user's intent to a command and invoke it. Someone *new* → `docs-as-code:learn`. Setting
+up a repo → `docs-as-code:init`. Day-to-day authoring → `new` / `trace` / `contract`. Before a
+release or weekly review → `audit`. Shipping a change → `review` → `promote`. A multi-stage
+request ("set up docs and add a contract") → sequence: `init` → `new` → `contract`.
 
 ## Worked example
 
-Every command targets the structure shown in [`examples/nova-superapp/`](../../examples/nova-superapp/)
-and the templates in [`templates/product-docs/`](../../templates/product-docs/).
+Every command targets the structure in [`examples/nova-superapp/`](../../examples/nova-superapp/)
+and the templates in [`templates/product-docs/`](../../templates/product-docs/). All scripts are
+tested against that example.

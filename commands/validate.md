@@ -2,7 +2,7 @@
 description: Validate docs — required frontmatter fields, Markdown lint, and internal/external link checks across product-docs and contracts. Reports file:line for each issue and exits non-zero on failure (CI-ready).
 ---
 
-# /docs-validate
+# /docs-as-code:validate
 
 Run the machine-checkable quality gate (Lesson 5) — let the machine catch the mechanical errors
 so reviewers can focus on judgement.

@@ -25,3 +25,7 @@ docs/_site/
 
 # Obsidian per-user workspace config — not part of the kit
 .obsidian/
+
+# Python bytecode from scripts/
+__pycache__/
+*.pyc

@@ -6,10 +6,10 @@
   },
   "plugins": [
     {
-      "name": "docs-as-code-kit",
+      "name": "docs-as-code",
       "source": "./",
       "description": "Teaching kit + installable skills/agents for adopting Documentation-as-Code.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "category": "documentation",
       "keywords": ["docs-as-code", "documentation", "training"]
     }

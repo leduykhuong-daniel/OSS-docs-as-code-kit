@@ -2,7 +2,7 @@
 description: Prepare a docs pull request — verify docs+code+(contract) changed together, assign the right reviewers (CODEOWNERS, including contract consumers), and generate a PR description (what/why/impact/migration).
 ---
 
-# /docs-review-prep
+# /docs-as-code:review
 
 Get a docs change ready for review the same way code is (Lesson 4) — so doc drift is caught at
 the gate, not after.

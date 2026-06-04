@@ -3,7 +3,7 @@ description: Create a new product-docs artifact (brd|prd|fr|nfr|adr|epic|story|t
 argument-hint: <type> <slug>
 ---
 
-# /docs-new
+# /docs-as-code:new
 
 Create one new product-docs artifact, correctly placed, named, and linked.
 

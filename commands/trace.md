@@ -2,7 +2,7 @@
 description: Build or verify the cross-artifact traceability matrix from frontmatter — surface gaps (a missing Test = an unverified requirement), broken ID links, and orphaned artifacts.
 ---
 
-# /docs-trace
+# /docs-as-code:trace
 
 Build/refresh the traceability matrix for the product-docs in this repo, or verify an existing one.
 

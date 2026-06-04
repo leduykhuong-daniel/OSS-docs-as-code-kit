@@ -58,7 +58,7 @@ Chọn theo nhu cầu của bạn:
 ```bash
 # Thêm marketplace rồi cài plugin
 /plugin marketplace add leduykhuong-daniel/OSS-docs-as-code-kit
-/plugin install docs-as-code-kit
+/plugin install docs-as-code
 ```
 
 Hoặc clone về xem cấu trúc trực tiếp:
@@ -69,19 +69,19 @@ git clone https://github.com/leduykhuong-daniel/OSS-docs-as-code-kit.git
 
 ## Lệnh lifecycle docs-as-code
 
-Skill `docs-as-code-lifecycle` đóng gói **10 lệnh `/docs-*`** tự động hoá từng giai đoạn vòng đời tài liệu — hiện thực hoá Track B. Trong Claude Code, gõ:
+Skill `docs-as-code-lifecycle` đóng gói **9 lệnh `docs-as-code:*`** tự động hoá từng giai đoạn vòng đời tài liệu. Trong Claude Code, gõ:
 
 | Lệnh | Làm gì | Giai đoạn |
 |---|---|---|
-| `/docs-init` | Dựng khung `product-docs/` | Khởi tạo |
-| `/docs-new <type> <slug>` | Tạo artifact (brd/prd/fr/nfr/adr/epic/story/test) từ template | Author |
-| `/docs-trace` | Dựng/kiểm ma trận traceability, báo gap | Trace |
-| `/docs-contract-new` · `/docs-contract-bump` | Tạo / version contract giữa các đội | Contract |
-| `/docs-validate` | Frontmatter + lint + link-check (CI-ready) | Quality |
-| `/docs-drift` | Phát hiện doc drift (tài liệu lệch khỏi code) | Quality |
-| `/docs-review-prep` | Checklist docs+code+contract cùng PR + gán reviewer | Workflow |
-| `/docs-promote <artifact>` | Chuyển status draft → active + cập nhật ngày | Lifecycle |
-| `/docs-coverage` | 4 metric sức khoẻ tài liệu | Maintain |
+| `docs-as-code:learn` | Claude giới thiệu + hướng dẫn bạn về docs-as-code | Learn |
+| `docs-as-code:init` | Đánh giá repo + dựng khung `product-docs/` + CI | Khởi tạo |
+| `docs-as-code:new <type> <slug>` | Tạo artifact (brd/prd/fr/nfr/adr/epic/story/test) từ template | Author |
+| `docs-as-code:trace` | Dựng/kiểm ma trận traceability, báo gap | Trace |
+| `docs-as-code:contract new\|bump` | Tạo / version contract giữa các đội | Contract |
+| `docs-as-code:validate` | Frontmatter + lint + link-check (CI-ready) | Quality |
+| `docs-as-code:audit` | Gap + drift + 4 metric sức khoẻ (health rollup) | Audit |
+| `docs-as-code:review` | Checklist docs+code+contract cùng PR + gán reviewer | Workflow |
+| `docs-as-code:promote <artifact>` | Chuyển status draft → active + cập nhật ngày | Lifecycle |
 
 > Lệnh là **lớp điều phối mỏng** — logic chạy được tại máy nằm trong [`scripts/`](scripts/) (đúng nguyên tắc Lesson 5: mọi check chạy được bằng một lệnh `bash`). Sau này extend Codex/Cursor qua [`AGENTS.md`](AGENTS.md) dùng *cùng* script, không viết lại.
 
@@ -91,9 +91,9 @@ Skill `docs-as-code-lifecycle` đóng gói **10 lệnh `/docs-*`** tự động 
 |---|---|
 | [`docs/lessons/`](docs/lessons/) | **Giáo trình** — 7 bài học nền tảng (Track A) |
 | [`templates/product-docs/`](templates/product-docs/) | **Kiến trúc tài liệu sản phẩm** (BRD → PRD → FR/NFR → Epic → Story → Test + traceability) — mỗi thư mục tự mô tả vai trò |
-| [`skills/`](skills/) | **2 skill** — `docs-as-code-intro` (khái niệm) + `docs-as-code-lifecycle` (router 10 lệnh vòng đời) |
-| [`commands/`](commands/) | **10 slash command `/docs-*`** — init, new, trace, contract-new/bump, validate, drift, review-prep, promote, coverage |
-| [`agents/`](agents/) | Subagent |
+| [`skills/`](skills/) | **2 skill** — `docs-as-code-intro` (khái niệm) + `docs-as-code-lifecycle` (router 9 lệnh vòng đời) |
+| [`commands/`](commands/) | **9 lệnh `docs-as-code:*`** — learn, init, new, trace, contract, validate, audit, review, promote |
+| [`agents/`](agents/) | **1 agent** — `docs-reviewer` (review docs PR → BLOCK/FLAG/PASS) |
 | [`AGENTS.md`](AGENTS.md) | Tầng nền cross-tool (Codex/Cursor đọc file này — chuẩn [agents.md](https://agents.md)) |
 | [`docs/`](docs/) | Tài liệu bổ sung |
 | [`examples/nova-superapp/`](examples/nova-superapp/) | **Ví dụ đầy đủ** — super-app NovaApp tài liệu hoá trọn vẹn (golden thread truy vết được) |

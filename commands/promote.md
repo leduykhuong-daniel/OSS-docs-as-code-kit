@@ -3,7 +3,7 @@ description: Promote a doc through its lifecycle status (draft → review → ac
 argument-hint: <artifact-path> [target-status]
 ---
 
-# /docs-promote
+# /docs-as-code:promote
 
 Move one artifact along its lifecycle with a valid, logged transition (Lesson 5).
 
