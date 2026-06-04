@@ -1,6 +1,6 @@
 {
   "name": "docs-as-code",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "A teaching kit + installable tools, agents, and skills for adopting Documentation-as-Code in product teams. Claude Code first, with best-effort Cursor/Codex support.",
   "author": {
     "name": "Lê Duy Khương (Daniel)",

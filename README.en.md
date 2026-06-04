@@ -8,6 +8,12 @@
 [![Content: CC BY 4.0](https://img.shields.io/badge/Content-CC--BY--4.0-lightgrey.svg)](LICENSE-CONTENT)
 [![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-plugin-7C3AED.svg)](.claude-plugin/plugin.json)
 
+<p align="center">
+  <img src="assets/cheatsheet.png" alt="Documentation-as-Code cheatsheet — principle, the golden thread BRD→…→Test, 13 commands, 4 health metrics, 5 agents" width="720">
+  <br>
+  <sub><em>Whole-topic cheatsheet · text version (reference / accessibility): <a href="docs/CHEATSHEET.md">docs/CHEATSHEET.md</a></em></sub>
+</p>
+
 [Tiếng Việt](README.md) | **English**
 
 > **Note:** This project's primary language is **Vietnamese** ([README.md](README.md)). This English version is a secondary mirror for international reach. Lesson content is currently Vietnamese-first.

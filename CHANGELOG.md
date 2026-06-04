@@ -4,6 +4,14 @@ All notable changes to this project are documented here. Format based on
 [Keep a Changelog](https://keepachangelog.com/); versioning follows
 [Semantic Versioning](https://semver.org/).
 
+## [0.4.1] - 2026-06-04
+
+### Added
+- **Cheatsheet** — `docs/CHEATSHEET.md` (text SSOT: principle, golden thread, 13 commands, status
+  lifecycle, 4 health metrics, 5 agents, contracts, 7 lessons) and a rendered hero image
+  `assets/cheatsheet.png`, injected at the top of both READMEs (VI + EN) with a text-version link
+  for reference/accessibility.
+
 ## [0.4.0] - 2026-06-04
 
 ### Added
