@@ -33,6 +33,7 @@ In Claude Code these are slash commands (`docs-as-code:<name>`). In any other to
 | Intent | Claude Code | Run anywhere |
 |--------|-------------|--------------|
 | Learn / teach docs-as-code | `docs-as-code:learn` | read `skills/docs-as-code-intro/SKILL.md` + `docs/lessons/` |
+| Onboard a team (maturity → roadmap) | `docs-as-code:onboard` | Claude-driven (assess via `docs-init.sh`, then `onboarding-coach` agent) |
 | Assess + scaffold a repo | `docs-as-code:init` | `bash scripts/docs-init.sh --assess [PATH]` |
 | Migrate a legacy doc in | `docs-as-code:migrate` | Claude-driven (classify → convert → `bash scripts/docs-new.sh ...`) |
 | Create an artifact | `docs-as-code:new` | `bash scripts/docs-new.sh <type> <slug> [--root PATH]` |
@@ -42,6 +43,8 @@ In Claude Code these are slash commands (`docs-as-code:<name>`). In any other to
 | Health audit (gaps+drift+metrics) | `docs-as-code:audit` | `bash scripts/docs-audit.sh [PATH]` |
 | Prepare a docs PR | `docs-as-code:review` | `bash scripts/docs-review-prep.sh [--base REF]` |
 | Promote a doc's status | `docs-as-code:promote` | `bash scripts/docs-promote.sh <path> [status]` |
+| Traceability diagram (Mermaid) | `docs-as-code:diagram` | `bash scripts/docs-diagram.sh [PATH] [--write FILE]` |
+| Build a static docs site | `docs-as-code:publish` | Claude-driven (scaffold VitePress/MkDocs over `docs/`) |
 
 All scripts are Python 3 standard library only (no install) and exit non-zero on failure where
 relevant, so they drop straight into any CI.

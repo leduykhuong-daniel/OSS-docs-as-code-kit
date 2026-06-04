@@ -69,11 +69,12 @@ git clone https://github.com/leduykhuong-daniel/OSS-docs-as-code-kit.git
 
 ## Lệnh lifecycle docs-as-code
 
-Skill `docs-as-code-lifecycle` đóng gói **10 lệnh `docs-as-code:*`** tự động hoá từng giai đoạn vòng đời tài liệu. Trong Claude Code, gõ:
+Skill `docs-as-code-lifecycle` đóng gói **13 lệnh `docs-as-code:*`** tự động hoá từng giai đoạn vòng đời tài liệu. Trong Claude Code, gõ:
 
 | Lệnh | Làm gì | Giai đoạn |
 |---|---|---|
 | `docs-as-code:learn` | Claude giới thiệu + hướng dẫn bạn về docs-as-code | Learn |
+| `docs-as-code:onboard` | Đánh giá độ trưởng thành của team → lộ trình adopt riêng | Onboard |
 | `docs-as-code:init` | Đánh giá repo + dựng khung `product-docs/` + CI | Khởi tạo |
 | `docs-as-code:migrate <source>` | Đưa tài liệu cũ (Word/PDF/Confluence) vào cấu trúc product-docs | Migrate |
 | `docs-as-code:new <type> <slug>` | Tạo artifact (brd/prd/fr/nfr/adr/epic/story/test) từ template | Author |
@@ -83,6 +84,8 @@ Skill `docs-as-code-lifecycle` đóng gói **10 lệnh `docs-as-code:*`** tự �
 | `docs-as-code:audit` | Gap + drift + 4 metric sức khoẻ (health rollup) | Audit |
 | `docs-as-code:review` | Checklist docs+code+contract cùng PR + gán reviewer | Workflow |
 | `docs-as-code:promote <artifact>` | Chuyển status draft → active + cập nhật ngày | Lifecycle |
+| `docs-as-code:diagram` | Vẽ sơ đồ traceability (Mermaid) từ frontmatter | Visualize |
+| `docs-as-code:publish` | Build docs site tĩnh (VitePress/MkDocs) từ `docs/` | Publish |
 
 > Lệnh là **lớp điều phối mỏng** — logic chạy được tại máy nằm trong [`scripts/`](scripts/) (đúng nguyên tắc Lesson 5: mọi check chạy được bằng một lệnh `bash`). Sau này extend Codex/Cursor qua [`AGENTS.md`](AGENTS.md) dùng *cùng* script, không viết lại.
 
@@ -92,9 +95,9 @@ Skill `docs-as-code-lifecycle` đóng gói **10 lệnh `docs-as-code:*`** tự �
 |---|---|
 | [`docs/lessons/`](docs/lessons/) | **Giáo trình** — 7 bài học nền tảng (Track A) |
 | [`templates/product-docs/`](templates/product-docs/) | **Kiến trúc tài liệu sản phẩm** (BRD → PRD → FR/NFR → Epic → Story → Test + traceability) — mỗi thư mục tự mô tả vai trò |
-| [`skills/`](skills/) | **2 skill** — `docs-as-code-intro` (khái niệm) + `docs-as-code-lifecycle` (router 10 lệnh vòng đời) |
-| [`commands/`](commands/) | **10 lệnh `docs-as-code:*`** — learn, init, migrate, new, trace, contract, validate, audit, review, promote |
-| [`agents/`](agents/) | **1 agent** — `docs-reviewer` (review docs PR → BLOCK/FLAG/PASS) |
+| [`skills/`](skills/) | **5 skill** — `docs-as-code-intro` (khái niệm), `docs-as-code-lifecycle` (router 13 lệnh), `docs-as-code-ci-setup`, `docs-as-code-at-scale`, `docs-as-code-metrics` |
+| [`commands/`](commands/) | **13 lệnh `docs-as-code:*`** — learn, onboard, init, migrate, new, trace, contract, validate, audit, review, promote, diagram, publish |
+| [`agents/`](agents/) | **5 agent** — `docs-reviewer`, `traceability-auditor`, `contract-breaking-detector`, `migration-planner`, `onboarding-coach` |
 | [`AGENTS.md`](AGENTS.md) | Tầng nền cross-tool (Codex/Cursor đọc file này — chuẩn [agents.md](https://agents.md)) |
 | [`docs/`](docs/) | Tài liệu bổ sung |
 | [`examples/nova-superapp/`](examples/nova-superapp/) | **Ví dụ đầy đủ** — super-app NovaApp tài liệu hoá trọn vẹn (golden thread truy vết được) |

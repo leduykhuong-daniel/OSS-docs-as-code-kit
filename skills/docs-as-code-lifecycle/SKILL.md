@@ -15,6 +15,7 @@ can reuse the same scripts via `AGENTS.md` without re-implementing anything.
 | Stage | Command | What it does | Script | Lesson |
 |-------|---------|--------------|--------|--------|
 | **Learn** | `docs-as-code:learn` | Introduce + teach docs-as-code; walk the curriculum | — (teaching) | 1 |
+| **Onboard** | `docs-as-code:onboard` | Assess a team's maturity → tailored adoption roadmap | `docs-init.sh` | 1 |
 | **Init** | `docs-as-code:init` | Assess repo readiness, then scaffold `product-docs/` + CI | `docs-init.sh` | 3 |
 | **Migrate** | `docs-as-code:migrate <source>` | Bring a legacy doc (Word/PDF/Confluence) into the structure | `docs-new.sh` | 3 |
 | **Author** | `docs-as-code:new <type> <slug>` | Create an artifact from its template, frontmatter pre-filled | `docs-new.sh` | 2, 3 |
@@ -24,6 +25,14 @@ can reuse the same scripts via `AGENTS.md` without re-implementing anything.
 | **Audit** | `docs-as-code:audit` | Health rollup: gaps + drift + four metrics | `docs-audit.sh` | 1, 5, 6 |
 | **Workflow** | `docs-as-code:review` | "docs + code + contract in one PR" check + assign reviewers | `docs-review-prep.sh` | 4 |
 | **Lifecycle** | `docs-as-code:promote <artifact>` | Transition status draft → review → active/deprecated | `docs-promote.sh` | 5 |
+| **Visualize** | `docs-as-code:diagram` | Render the traceability chains as a Mermaid flowchart | `docs-diagram.sh` | 3 |
+| **Publish** | `docs-as-code:publish` | Build a static docs site (VitePress/MkDocs) from `docs/` | — (generator) | 5, 6 |
+
+This skill routes between **13 commands**. Five specialist **agents** go deeper than a command:
+`docs-reviewer` (per-PR review), `traceability-auditor` (whole-repo trace audit),
+`contract-breaking-detector` (classify a contract change), `migration-planner` (sequence a bulk
+migration), and `onboarding-coach` (tailor a team's adoption). Three topic **skills** add depth:
+`docs-as-code-ci-setup`, `docs-as-code-at-scale`, and `docs-as-code-metrics`.
 
 ## Principles
 

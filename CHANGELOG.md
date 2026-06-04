@@ -4,6 +4,27 @@ All notable changes to this project are documented here. Format based on
 [Keep a Changelog](https://keepachangelog.com/); versioning follows
 [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-06-04
+
+### Added
+- **4 specialist agents** (1 → 5):
+  - `traceability-auditor` — whole-repo trace audit with a coverage scorecard and a
+    READY/AT-RISK/BLOCKED verdict (deeper than the per-PR `docs-reviewer`).
+  - `contract-breaking-detector` — classifies a contract change breaking/non-breaking, lists
+    affected consumers, and produces the migration-notification checklist.
+  - `migration-planner` — surveys a legacy doc corpus and produces a tier-sequenced migration plan.
+  - `onboarding-coach` — assesses a team's maturity and delivers a tailored 2–4 week adoption roadmap.
+- **3 topic skills** (2 → 5): `docs-as-code-ci-setup` (wire the validate gate into GitHub Actions /
+  GitLab / generic CI, with copyable `references/ci-examples.md`), `docs-as-code-at-scale`
+  (multi-team / super-app patterns), `docs-as-code-metrics` (the four health metrics, how each is
+  computed and what to do when it slips).
+- **3 commands** (10 → 13): `docs-as-code:diagram` (render the traceability chains as a Mermaid
+  flowchart — backed by the new `scripts/docs-diagram.sh`, tested against the example),
+  `docs-as-code:publish` (build a static docs site with VitePress/MkDocs), and `docs-as-code:onboard`
+  (delegates to the `onboarding-coach` agent).
+- `scripts/docs-diagram.sh` + `docs-diagram.py` — Mermaid traceability renderer (stdlib only,
+  reuses `_docs_lib`).
+
 ## [0.3.0] - 2026-06-04
 
 ### Added

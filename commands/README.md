@@ -5,8 +5,9 @@
 ## Chứa gì
 
 - Mỗi command = một file `.md` với frontmatter `description`.
-- 10 lệnh: `learn`, `init`, [`migrate`](migrate.md), `new`, `trace`, `contract`, `validate`,
-  `audit`, `review`, `promote`. Ví dụ: [`init.md`](init.md) — bootstrap docs-as-code cho một repo.
+- 13 lệnh: `learn`, [`onboard`](onboard.md), `init`, [`migrate`](migrate.md), `new`, `trace`,
+  `contract`, `validate`, `audit`, `review`, `promote`, [`diagram`](diagram.md), [`publish`](publish.md).
+  Ví dụ: [`init.md`](init.md) — bootstrap docs-as-code cho một repo.
 
 ## Quy ước
 
