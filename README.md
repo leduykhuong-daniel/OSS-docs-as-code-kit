@@ -126,3 +126,13 @@ Dual-license để cân bằng adoption và ghi danh:
 ## Tác giả
 
 **Lê Duy Khương (Daniel)** — [leduykhuong.com](https://leduykhuong.com) · [GitHub](https://github.com/leduykhuong-daniel)
+
+---
+
+## 📚 Thêm tài nguyên
+
+Đây là một trong những tài nguyên mã nguồn mở mình chia sẻ với cộng đồng. Sắp tới sẽ có thêm nhiều bộ training material + công cụ khác — về docs-as-code, agentic AI, và kỹ thuật xây dựng sản phẩm.
+
+Theo dõi các dự án + nội dung chất lượng tại **[leduykhuong.com](https://leduykhuong.com)**.
+
+— **Lê Duy Khương (Daniel)**
