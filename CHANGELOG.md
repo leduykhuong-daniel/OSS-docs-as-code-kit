@@ -9,8 +9,8 @@ All notable changes to this project are documented here. Format based on
 ### Added
 - **Cheatsheet** — `docs/CHEATSHEET.md` (text SSOT: principle, golden thread, 13 commands, status
   lifecycle, 4 health metrics, 5 agents, contracts, 7 lessons) and a rendered hero image
-  `assets/cheatsheet.png`, injected at the top of both READMEs (VI + EN) with a text-version link
-  for reference/accessibility.
+  `assets/cheatsheet.webp` (WebP, ~136 KB — compressed from the 1.3 MB PNG, visually identical),
+  injected at the top of both READMEs (VI + EN) with a text-version link for reference/accessibility.
 
 ## [0.4.0] - 2026-06-04
 

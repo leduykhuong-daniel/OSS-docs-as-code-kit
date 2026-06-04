@@ -9,7 +9,7 @@
 [![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-plugin-7C3AED.svg)](.claude-plugin/plugin.json)
 
 <p align="center">
-  <img src="assets/cheatsheet.png" alt="Documentation-as-Code cheatsheet — nguyên tắc, golden thread BRD→…→Test, 13 lệnh, 4 health metric, 5 agent" width="720">
+  <img src="assets/cheatsheet.webp" alt="Documentation-as-Code cheatsheet — nguyên tắc, golden thread BRD→…→Test, 13 lệnh, 4 health metric, 5 agent" width="720">
   <br>
   <sub><em>Cheatsheet toàn topic · bản chữ (tra cứu / accessibility): <a href="docs/CHEATSHEET.md">docs/CHEATSHEET.md</a></em></sub>
 </p>
