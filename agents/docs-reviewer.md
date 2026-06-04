@@ -11,9 +11,9 @@ You review a documentation change for Documentation-as-Code quality. Be specific
 
 When invoked (target path defaults to the repo root or the changed subtree):
 
-1. **Validate** — `bash scripts/docs-validate.sh <path>`: frontmatter, Markdown lint, links.
-2. **Trace** — `bash scripts/docs-trace.sh <path> --check`: traceability gaps, dead links, orphans.
-3. **Drift** — `bash scripts/docs-drift.sh <path>`: docs older than code, contract↔code mismatch.
+1. **Validate** — `bash "${CLAUDE_PLUGIN_ROOT}/scripts/docs-validate.sh" <path>`: frontmatter, Markdown lint, links.
+2. **Trace** — `bash "${CLAUDE_PLUGIN_ROOT}/scripts/docs-trace.sh" <path> --check`: traceability gaps, dead links, orphans.
+3. **Drift** — `bash "${CLAUDE_PLUGIN_ROOT}/scripts/docs-drift.sh" <path>`: docs older than code, contract↔code mismatch.
 4. **Changed-together rule** — from the diff (use `git diff --name-only` if available): if code/API
    changed, is the related contract updated? if a contract changed, are the FR/test updated?
 5. **Verdict** — return one of:

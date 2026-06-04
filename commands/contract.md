@@ -20,4 +20,5 @@ it; consumer docs point here and never re-describe the fields.
 
 Golden rule: **adding a required field is ALWAYS breaking** — the exact Lesson 1 mistake.
 
-Logic: `bash scripts/docs-contract.sh new|bump ...`. Reference the `docs-as-code-lifecycle` skill.
+Scaffolding and version bumps run via `bash "${CLAUDE_PLUGIN_ROOT}/scripts/docs-contract.sh" new|bump ...`.
+Reference the `docs-as-code-lifecycle` skill.

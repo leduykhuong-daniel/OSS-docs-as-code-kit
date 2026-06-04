@@ -17,5 +17,6 @@ When invoked:
 4. For a super-app, add **Mini-app** and **Contract** columns so you can see which team owns a
    thread and who consumes which contract (filter by contract = the migration list).
 
-Mirror the lesson: a gap in the matrix is surfaced, never silently passed. Defer the scan/build
-logic to `scripts/docs-trace.sh` (P2). Reference the `docs-as-code-lifecycle` skill.
+Mirror the lesson: a gap in the matrix is surfaced, never silently passed. The scan/build logic
+runs via `bash "${CLAUDE_PLUGIN_ROOT}/scripts/docs-trace.sh" <path>`.
+Reference the `docs-as-code-lifecycle` skill.

@@ -18,4 +18,5 @@ When invoked (operating on the current branch diff):
 4. **Checklist** — print the three boxes: code↔contract together, contract↔docs together,
    breaking → consumers assigned + deadline set.
 
-Reference the `docs-as-code-lifecycle` skill. Logic → `scripts/docs-review-prep.sh` (P2).
+The diff analysis and PR-description scaffold run via
+`bash "${CLAUDE_PLUGIN_ROOT}/scripts/docs-review-prep.sh"`. Reference the `docs-as-code-lifecycle` skill.

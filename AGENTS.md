@@ -45,6 +45,10 @@ In Claude Code these are slash commands (`docs-as-code:<name>`). In any other to
 All scripts are Python 3 standard library only (no install) and exit non-zero on failure where
 relevant, so they drop straight into any CI.
 
+> The `bash scripts/…` paths above assume your working directory is a checkout of this kit. When
+> the kit is consumed as an installed Claude Code plugin, the slash commands resolve the scripts
+> via `${CLAUDE_PLUGIN_ROOT}` automatically — you do not need to.
+
 ## How to help in this repo
 
 - Keep docs and the code they describe in the **same** change (one PR).

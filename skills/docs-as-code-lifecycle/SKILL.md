@@ -1,6 +1,6 @@
 ---
 name: docs-as-code-lifecycle
-description: Use when operating a Documentation-as-Code lifecycle — introducing/teaching docs-as-code, assessing and scaffolding a repo, authoring BRD/PRD/FR/NFR/ADR/Epic/Story/Test artifacts, building a traceability matrix, managing inter-team API contracts, validating frontmatter/links, auditing gaps and drift, preparing a docs pull request, or promoting a doc's status. Routes to the docs-as-code:* commands.
+description: Use when acting on an existing or in-progress Documentation-as-Code repo — assessing and scaffolding it, authoring or promoting a BRD/PRD/FR/NFR/ADR/Epic/Story/Test artifact, building a traceability matrix, versioning an inter-team API contract, validating frontmatter/links, auditing gaps and drift, or preparing a docs pull request. Routes the request to the right docs-as-code:* command. For a first-time conceptual introduction, defer to the docs-as-code-intro skill.
 ---
 
 # Docs-as-Code Lifecycle
@@ -27,9 +27,11 @@ can reuse the same scripts via `AGENTS.md` without re-implementing anything.
 ## Principles
 
 - **Thin wrapper.** Commands orchestrate; the logic lives in `scripts/` and is runnable
-  locally (`bash scripts/docs-*.sh`). A check you cannot run at your terminal is not done.
+  locally (`bash "${CLAUDE_PLUGIN_ROOT}/scripts/docs-*.sh"`, or `bash scripts/docs-*.sh` from a
+  checkout of this kit). A check you cannot run at your terminal is not done.
 - **Frontmatter is the source of truth.** Traceability, status, and ownership are all read
-  from YAML frontmatter — never from a side database.
+  from YAML frontmatter — never from a side database. Required fields are listed in
+  [`references/frontmatter-schema.md`](references/frontmatter-schema.md).
 - **Surface, don't hide.** Gaps, drift, and broken links are reported, never silently skipped.
   A missing Test cell is a coverage hole shown on purpose.
 - **Cross-tool by design.** Claude Code first. `AGENTS.md` exposes the same `scripts/` to
@@ -41,6 +43,11 @@ Map the user's intent to a command and invoke it. Someone *new* → `docs-as-cod
 up a repo → `docs-as-code:init`. Day-to-day authoring → `new` / `trace` / `contract`. Before a
 release or weekly review → `audit`. Shipping a change → `review` → `promote`. A multi-stage
 request ("set up docs and add a contract") → sequence: `init` → `new` → `contract`.
+
+To make the gate run on every PR, copy the example CI step
+[`examples/nova-superapp/.github/workflows/validate.yml`](../../examples/nova-superapp/.github/workflows/validate.yml)
+— it calls `docs-validate.sh` and blocks the merge on failure. Reviewer assignment comes from
+`CODEOWNERS` (a contract's `consumers` are its required reviewers) plus the `owner` frontmatter field.
 
 ## Worked example
 

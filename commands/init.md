@@ -8,10 +8,10 @@ Set up Documentation-as-Code on the current repository — assess first, then sc
 
 When invoked:
 
-1. **Assess** — run `bash scripts/docs-init.sh --assess` (or inspect manually): is this a git
-   repo? is there a `docs/` folder? a CI workflow? are the product-docs templates present? a
-   `CONTRIBUTING.md`? Report a short readiness checklist before changing anything.
-2. **Scaffold** — copy `templates/product-docs/` into the repo's `docs/` (00-discovery →
+1. **Assess** — run `bash "${CLAUDE_PLUGIN_ROOT}/scripts/docs-init.sh" --assess` (or inspect
+   manually): is this a git repo? is there a `docs/` folder? a CI workflow? are the product-docs
+   templates present? a `CONTRIBUTING.md`? Report a short readiness checklist before changing anything.
+2. **Scaffold** — copy `${CLAUDE_PLUGIN_ROOT}/templates/product-docs/` into the repo's `docs/` (00-discovery →
    04-delivery + traceability), add a `docs/index.md`, and a `CONTRIBUTING.md` skeleton
    describing the PR-based docs workflow.
 3. **CI** — propose one CI check (markdownlint, a link-checker, or `/docs-as-code:validate`)

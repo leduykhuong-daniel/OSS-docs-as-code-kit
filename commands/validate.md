@@ -17,5 +17,5 @@ When invoked:
 4. Aggregate everything into **one** failure flag; print `file:line` per issue; **exit non-zero**
    if anything failed (so CI can block the merge).
 
-This generalizes the repo's own `scripts/validate-skills.sh`. Defer to `scripts/docs-validate.sh`
-(P2). Reference the `docs-as-code-lifecycle` skill.
+The checks are implemented by `bash "${CLAUDE_PLUGIN_ROOT}/scripts/docs-validate.sh" <path>` (so
+the same gate runs locally and in CI). Reference the `docs-as-code-lifecycle` skill.

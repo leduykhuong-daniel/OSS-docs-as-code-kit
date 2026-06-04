@@ -9,7 +9,7 @@ Create one new product-docs artifact, correctly placed, named, and linked.
 
 When invoked with `<type> <slug>`:
 
-1. Resolve `<type>` → template + folder under `templates/product-docs/`:
+1. Resolve `<type>` → template + folder under `${CLAUDE_PLUGIN_ROOT}/templates/product-docs/`:
    `brd`→`00-discovery/brd`, `prd`→`01-product/prd`, `fr`→`02-requirements/functional`,
    `nfr`→`02-requirements/non-functional`, `adr`→`03-design/adr`,
    `epic`→`04-delivery/epics`, `story`→`04-delivery/stories`, `test`→`04-delivery/test-plans`.
@@ -20,5 +20,6 @@ When invoked with `<type> <slug>`:
    (e.g. a new FR links to the latest PRD). Ask the user if the upstream is ambiguous.
 5. Open the file and tell the user which fields to fill next.
 
-Keep it minimal; do not invent content the author must own. Defer numbering + auto-link logic
-to `scripts/docs-new.sh` (P2). Reference the `docs-as-code-lifecycle` skill.
+Keep it minimal; do not invent content the author must own. Numbering and upstream auto-linking
+are handled by `bash "${CLAUDE_PLUGIN_ROOT}/scripts/docs-new.sh" <type> <slug>`.
+Reference the `docs-as-code-lifecycle` skill.

@@ -4,6 +4,45 @@ All notable changes to this project are documented here. Format based on
 [Keep a Changelog](https://keepachangelog.com/); versioning follows
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.1] - 2026-06-04
+
+### Fixed
+- **Plugin portability (ship-blocker)** — every command and the `docs-reviewer` agent invoked its
+  scripts with a relative path (`bash scripts/docs-*.sh`), which only resolved when running from a
+  checkout of this kit. Installed via a marketplace the cwd is the *user's* repo, so the scripts
+  were never found. All script and template references now use `${CLAUDE_PLUGIN_ROOT}/…` (the user's
+  `<path>` argument still targets their own repo).
+
+### Changed
+- **Command copy cleanup** — removed internal planning vocabulary ("(P2)", "Logic →", "Defer to",
+  "generalizes the repo's own") that was leaking into user-facing command bodies.
+- **`docs-as-code-lifecycle` skill description** — reframed from "operating a lifecycle" (which
+  claimed teaching and collided with `docs-as-code-intro` + the `learn` command) to "acting on a
+  repo", with an explicit deferral to `docs-as-code-intro` for first-time introductions.
+- **`marketplace.json`** — trimmed the plugin entry to `name`/`source`/`category`; `plugin.json` is
+  now the single source of truth for version/description/keywords (removes drift).
+
+### Added
+- `skills/docs-as-code-lifecycle/references/frontmatter-schema.md` — the required-field contract
+  enforced by `docs-validate.sh` (title/status + owner/traceability for product-docs artifacts,
+  the full allowed `status` set, and the `traceability` block shape).
+- CI-wiring + CODEOWNERS pointer in the lifecycle skill's routing section.
+
+## [0.2.0] - 2026-06-02
+
+### Added
+- **`docs-as-code:*` command suite (9)** — `init`, `learn`, `new`, `trace`, `contract`, `validate`,
+  `audit`, `review`, `promote`: one thin command per lifecycle stage, backed by runnable `scripts/`.
+- **`docs-as-code-lifecycle` skill** — routes intent to the right command; documents the
+  lifecycle → command → script map.
+- **`docs-reviewer` agent** — BLOCK/FLAG/PASS review of a docs change (validate + trace + drift +
+  the docs/code/contract "changed together" rule).
+- **Lesson 3B — Contract** — inter-team API contracts (folder/repo layout, anatomy, versioning).
+
+### Changed
+- Namespaced the plugin to `docs-as-code:*`; consolidated to 9 commands.
+- `AGENTS.md` + Cursor rules now map `docs-as-code:*` to the underlying `scripts/`.
+
 ## [0.1.0] - 2026-06-02
 
 ### Added

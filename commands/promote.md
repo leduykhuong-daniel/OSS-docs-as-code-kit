@@ -17,4 +17,6 @@ When invoked with `<artifact-path> [target-status]`:
 4. For `deprecated`: require a migration deadline and flag the consumers.
 5. Log the transition (one line) for audit.
 
-Reference the `docs-as-code-lifecycle` skill. Logic → `scripts/docs-promote.sh` (P2).
+Status transitions and the audit-log line are written by
+`bash "${CLAUDE_PLUGIN_ROOT}/scripts/docs-promote.sh" <artifact-path> [target-status]`.
+Reference the `docs-as-code-lifecycle` skill.
