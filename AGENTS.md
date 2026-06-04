@@ -2,14 +2,15 @@
 
 > Cross-tool baseline for AI coding agents (Codex, Cursor, Copilot, Gemini, Aider, and others
 > that follow the [agents.md](https://agents.md) standard). Claude Code reads its richer
-> configuration from the plugin structure (`.claude-plugin/`, `skills/`); this file is the
-> portable lowest-common-denominator so other tools still get useful context.
+> configuration from the plugin structure (`.claude-plugin/`, `skills/`, `commands/`); this file
+> is the portable lowest-common-denominator so other tools still get useful context **and the
+> same runnable tooling**.
 
 ## Project
 
-**docs-as-code-kit** — a teaching kit and installable tooling for adopting
-Documentation-as-Code. The repository is a self-exemplifying reference: its own structure,
-git history, and CI demonstrate the practice it teaches.
+**docs-as-code** — a teaching kit and installable tooling for adopting Documentation-as-Code.
+The repository is a self-exemplifying reference: its own structure, git history, and CI
+demonstrate the practice it teaches.
 
 ## Core principle
 
@@ -19,9 +20,30 @@ pull requests, validated by CI.
 ## Where things live
 
 - `skills/<name>/SKILL.md` — source of truth for each lesson/tool (Claude Code skill format).
-- `commands/`, `agents/` — Claude Code slash commands and subagents.
-- `docs/` — supplementary documentation.
-- `examples/` — worked examples.
+- `commands/`, `agents/` — Claude Code slash commands and the `docs-reviewer` subagent.
+- `scripts/` — **the runnable logic** (Python stdlib + bash wrappers). This is what every tool
+  shares; the Claude Code commands are thin wrappers over these.
+- `docs/`, `examples/`, `templates/` — curriculum, worked example, copyable structure.
+
+## Docs-as-Code lifecycle tooling (run these directly)
+
+In Claude Code these are slash commands (`docs-as-code:<name>`). In any other tool, run the
+**same** script — one implementation, every front-end:
+
+| Intent | Claude Code | Run anywhere |
+|--------|-------------|--------------|
+| Learn / teach docs-as-code | `docs-as-code:learn` | read `skills/docs-as-code-intro/SKILL.md` + `docs/lessons/` |
+| Assess + scaffold a repo | `docs-as-code:init` | `bash scripts/docs-init.sh --assess [PATH]` |
+| Create an artifact | `docs-as-code:new` | `bash scripts/docs-new.sh <type> <slug> [--root PATH]` |
+| Traceability matrix | `docs-as-code:trace` | `bash scripts/docs-trace.sh [PATH] [--check]` |
+| Create / version a contract | `docs-as-code:contract` | `bash scripts/docs-contract.sh new\|bump ...` |
+| Validate (CI gate) | `docs-as-code:validate` | `bash scripts/docs-validate.sh [PATH]` |
+| Health audit (gaps+drift+metrics) | `docs-as-code:audit` | `bash scripts/docs-audit.sh [PATH]` |
+| Prepare a docs PR | `docs-as-code:review` | `bash scripts/docs-review-prep.sh [--base REF]` |
+| Promote a doc's status | `docs-as-code:promote` | `bash scripts/docs-promote.sh <path> [status]` |
+
+All scripts are Python 3 standard library only (no install) and exit non-zero on failure where
+relevant, so they drop straight into any CI.
 
 ## How to help in this repo
 
@@ -29,12 +51,12 @@ pull requests, validated by CI.
 - New skills go under `skills/<kebab-name>/SKILL.md` with valid frontmatter (`name`,
   `description`) and at least one worked example.
 - Prefer clarity over cleverness — this is a teaching artifact; readers are learning.
-- Run `scripts/validate-skills.sh` before opening a PR.
+- Before opening a PR: `bash scripts/docs-validate.sh` and `bash scripts/docs-trace.sh --check`.
 
 ## Conventions
 
 - Markdown, sentence-length kept readable.
-- Bilingual where audience-facing (English + Vietnamese).
+- Bilingual where audience-facing (English + Vietnamese); lessons are Vietnamese-primary.
 - Author / attribution string: **Lê Duy Khương (Daniel)**.
 
 ## License

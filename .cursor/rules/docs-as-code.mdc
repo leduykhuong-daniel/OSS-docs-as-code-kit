@@ -16,4 +16,7 @@ When working in this repo:
 - New skills: `skills/<kebab-name>/SKILL.md` with frontmatter (`name`, `description`) + an example.
 - Keep docs and the code they describe in the same change.
 - Author / attribution: **Lê Duy Khương (Daniel)**.
-- Run `scripts/validate-skills.sh` before committing.
+- Lifecycle tooling: `bash scripts/docs-*.sh` (init / new / trace / contract / validate / audit /
+  review / promote) — the same logic Claude Code's `docs-as-code:*` commands run. See the table
+  in [`AGENTS.md`](../../AGENTS.md).
+- Before committing: `bash scripts/docs-validate.sh` and `bash scripts/docs-trace.sh --check`.
