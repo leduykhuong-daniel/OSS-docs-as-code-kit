@@ -4,6 +4,23 @@ All notable changes to this project are documented here. Format based on
 [Keep a Changelog](https://keepachangelog.com/); versioning follows
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-06-04
+
+### Added
+- **`docs-as-code:migrate <source>` command (10th)** — bring an existing legacy document
+  (Word / PDF / Confluence export / scattered Markdown) into the product-docs structure: classify
+  the artifact type, convert to Markdown, scaffold via `docs-new.sh`, link traceability, and report
+  a needs-human-review list. Closes the "we already have docs in Word/Confluence" onboarding gap
+  that `init` only gestured at.
+- **`templates/CONTRIBUTING.md`** — a product-docs PR-workflow skeleton that `docs-as-code:init`
+  copies to the target repo root (the golden "changed-together" rule, the new→validate→review→promote
+  flow, CODEOWNERS/consumer review, and a pre-push checklist).
+
+### Verified
+- Portability fix (0.2.1) confirmed end-to-end by running the scripts from a foreign cwd with
+  `CLAUDE_PLUGIN_ROOT` set: `init --assess` and `new brd` resolved and operated on the target repo,
+  while the old relative path reproduced the original "No such file or directory" failure.
+
 ## [0.2.1] - 2026-06-04
 
 ### Fixed

@@ -5,9 +5,11 @@
 ## Chứa gì
 
 - Mỗi command = một file `.md` với frontmatter `description`.
-- Ví dụ: [`docs-init.md`](docs-init.md) — bootstrap docs-as-code cho một repo.
+- 10 lệnh: `learn`, `init`, [`migrate`](migrate.md), `new`, `trace`, `contract`, `validate`,
+  `audit`, `review`, `promote`. Ví dụ: [`init.md`](init.md) — bootstrap docs-as-code cho một repo.
 
 ## Quy ước
 
 - Tên file: kebab-case, trùng tên lệnh.
-- Command là lớp mỏng — logic chính nằm ở `skills/`.
+- Command là lớp mỏng — logic chạy được nằm ở `scripts/` (gọi qua `${CLAUDE_PLUGIN_ROOT}`);
+  `skills/docs-as-code-lifecycle` điều phối việc chọn lệnh.

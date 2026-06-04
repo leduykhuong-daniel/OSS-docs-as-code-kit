@@ -16,6 +16,7 @@ can reuse the same scripts via `AGENTS.md` without re-implementing anything.
 |-------|---------|--------------|--------|--------|
 | **Learn** | `docs-as-code:learn` | Introduce + teach docs-as-code; walk the curriculum | — (teaching) | 1 |
 | **Init** | `docs-as-code:init` | Assess repo readiness, then scaffold `product-docs/` + CI | `docs-init.sh` | 3 |
+| **Migrate** | `docs-as-code:migrate <source>` | Bring a legacy doc (Word/PDF/Confluence) into the structure | `docs-new.sh` | 3 |
 | **Author** | `docs-as-code:new <type> <slug>` | Create an artifact from its template, frontmatter pre-filled | `docs-new.sh` | 2, 3 |
 | **Trace** | `docs-as-code:trace` | Build/verify the traceability matrix; gaps, dead links, orphans | `docs-trace.sh` | 3 |
 | **Contract** | `docs-as-code:contract new\|bump` | Create or version an inter-team API contract | `docs-contract.sh` | 3B, 6 |
@@ -40,9 +41,10 @@ can reuse the same scripts via `AGENTS.md` without re-implementing anything.
 ## How to route
 
 Map the user's intent to a command and invoke it. Someone *new* → `docs-as-code:learn`. Setting
-up a repo → `docs-as-code:init`. Day-to-day authoring → `new` / `trace` / `contract`. Before a
-release or weekly review → `audit`. Shipping a change → `review` → `promote`. A multi-stage
-request ("set up docs and add a contract") → sequence: `init` → `new` → `contract`.
+up a repo → `docs-as-code:init`. Bringing existing Word/Confluence docs in → `migrate`. Day-to-day
+authoring → `new` / `trace` / `contract`. Before a release or weekly review → `audit`. Shipping a
+change → `review` → `promote`. A multi-stage request ("set up docs and add a contract") →
+sequence: `init` → `new` → `contract`.
 
 To make the gate run on every PR, copy the example CI step
 [`examples/nova-superapp/.github/workflows/validate.yml`](../../examples/nova-superapp/.github/workflows/validate.yml)

@@ -34,6 +34,7 @@ In Claude Code these are slash commands (`docs-as-code:<name>`). In any other to
 |--------|-------------|--------------|
 | Learn / teach docs-as-code | `docs-as-code:learn` | read `skills/docs-as-code-intro/SKILL.md` + `docs/lessons/` |
 | Assess + scaffold a repo | `docs-as-code:init` | `bash scripts/docs-init.sh --assess [PATH]` |
+| Migrate a legacy doc in | `docs-as-code:migrate` | Claude-driven (classify → convert → `bash scripts/docs-new.sh ...`) |
 | Create an artifact | `docs-as-code:new` | `bash scripts/docs-new.sh <type> <slug> [--root PATH]` |
 | Traceability matrix | `docs-as-code:trace` | `bash scripts/docs-trace.sh [PATH] [--check]` |
 | Create / version a contract | `docs-as-code:contract` | `bash scripts/docs-contract.sh new\|bump ...` |
