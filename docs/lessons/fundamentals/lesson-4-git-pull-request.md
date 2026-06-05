@@ -14,6 +14,12 @@ language: vi
 >
 > 📖 Thuật ngữ tiếng Anh trong bài được giải thích ở [docs/GLOSSARY.md](../../GLOSSARY.md).
 
+<p align="center">
+  <img src="../../../assets/lesson-4.webp" alt="Tóm tắt Lesson 4: Git căn bản (repo, commit, branch, history), 4 lệnh đủ cho 90% việc tài liệu, luồng branch → edit → pull request → review & merge, commit message cho docs, checklist review, CODEOWNERS + branch protection, chống doc drift" width="820">
+  <br>
+  <sub><em>Tóm tắt Lesson 4 dạng infographic — nội dung chữ đầy đủ bên dưới</em></sub>
+</p>
+
 ## Mục tiêu học tập
 
 Sau bài học này, bạn sẽ:

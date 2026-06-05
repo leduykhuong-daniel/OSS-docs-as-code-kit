@@ -14,6 +14,12 @@ language: vi
 >
 > 📖 Thuật ngữ tiếng Anh trong bài được giải thích ở [docs/GLOSSARY.md](../../GLOSSARY.md).
 
+<p align="center">
+  <img src="../../../assets/lesson-2.webp" alt="Tóm tắt Lesson 2: vì sao plain text thắng (diffable, greppable, durable, tool-agnostic), Markdown nền tảng, frontmatter & metadata, viết cho người đọc, diagram-as-code bằng Mermaid, chọn đúng loại tài liệu" width="820">
+  <br>
+  <sub><em>Tóm tắt Lesson 2 dạng infographic — nội dung chữ đầy đủ bên dưới</em></sub>
+</p>
+
 ## Mục tiêu học tập
 
 Sau bài học này, bạn sẽ:

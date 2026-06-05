@@ -13,6 +13,12 @@ language: vi
 > Lesson 3A dạy bạn tổ chức tài liệu *bên trong* một mini-app (chuỗi BRD→Test). Bài này dạy bạn loại tài liệu sống *giữa* các đội: **contract** *(hợp đồng API)*. Đây là tài liệu quan trọng nhất — và nguy hiểm nhất — của một hệ nhiều đội: đúng chỗ "sự cố Minh" ở Lesson 1 xảy ra.
 > 📖 Thuật ngữ tiếng Anh: xem [docs/GLOSSARY.md](../../GLOSSARY.md).
 
+<p align="center">
+  <img src="../../../assets/lesson-3b.webp" alt="Tóm tắt Lesson 3B: contract là gì (versioned, reviewed, CI-checked, sống cạnh code), 3 loại ranh giới có contract, anatomy một contract (frontmatter + thân), folder/repo layout, versioning semver, vòng đời draft → removed" width="820">
+  <br>
+  <sub><em>Tóm tắt Lesson 3B dạng infographic — nội dung chữ đầy đủ bên dưới</em></sub>
+</p>
+
 ---
 
 ## Mục tiêu học tập

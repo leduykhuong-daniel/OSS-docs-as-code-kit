@@ -12,6 +12,12 @@ language: vi
 
 > Bài này gói cả khóa thành **một chiến lược chạy được**: lấy năm mảnh rời của Lesson 1–5 và ghép chúng thành một hệ thống tài liệu hoàn chỉnh cho cả một **super-app** *(siêu ứng dụng chứa nhiều mini-app bên trong)* — có cấu trúc repo, **contract** *(hợp đồng API giữa các đội)*, git strategy, CI/CD, traceability, governance, một case study đầu-cuối, và kế hoạch rollout 90 ngày.
 
+<p align="center">
+  <img src="../../../assets/lesson-6.webp" alt="Tóm tắt Lesson 6 (Capstone): 6 mảnh ghép thành 1 hệ thống, cấu trúc repo super-app, monorepo vs multi-repo, contract-first là trái tim, git strategy xuyên đội, CI/CD 6 tầng, traceability + governance, rollout 90 ngày 4 phase" width="820">
+  <br>
+  <sub><em>Tóm tắt Lesson 6 dạng infographic — nội dung chữ đầy đủ bên dưới</em></sub>
+</p>
+
 ## Mục tiêu học tập
 
 Sau bài học này, bạn sẽ:
