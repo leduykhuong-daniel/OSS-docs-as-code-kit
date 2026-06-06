@@ -55,6 +55,20 @@ Chọn theo nhu cầu của bạn:
 | 5 | [Tự động hoá & Mở rộng](docs/lessons/fundamentals/lesson-5-tu-dong-hoa-mo-rong.md) | CI/CD, docs site, rollout đội |
 | 6 | [Capstone — Chiến lược cho Super-App](docs/lessons/fundamentals/lesson-6-capstone-super-app.md) | Tổng kết + case study end-to-end (repo, contracts, Git, CI/CD) |
 
+### 🖼️ Tóm tắt bằng hình (infographic)
+
+<p align="center">
+  <a href="docs/lessons/fundamentals/lesson-1-tai-sao-docs-as-code.md"><img src="assets/lesson-1.webp" width="150" alt="Tóm tắt Lesson 1 — Tại sao Docs-as-Code"></a>
+  <a href="docs/lessons/fundamentals/lesson-2-viet-bang-markdown.md"><img src="assets/lesson-2.webp" width="150" alt="Tóm tắt Lesson 2 — Viết bằng Markdown"></a>
+  <a href="docs/lessons/fundamentals/lesson-3-kien-truc-tai-lieu-traceability.md"><img src="assets/lesson-3a.webp" width="150" alt="Tóm tắt Lesson 3A — Kiến trúc tài liệu & Traceability"></a>
+  <a href="docs/lessons/fundamentals/lesson-3b-contract-folder-repo.md"><img src="assets/lesson-3b.webp" width="150" alt="Tóm tắt Lesson 3B — Contract giữa các đội"></a>
+  <a href="docs/lessons/fundamentals/lesson-4-git-pull-request.md"><img src="assets/lesson-4.webp" width="150" alt="Tóm tắt Lesson 4 — Git & Pull Request"></a>
+  <a href="docs/lessons/fundamentals/lesson-5-tu-dong-hoa-mo-rong.md"><img src="assets/lesson-5.webp" width="150" alt="Tóm tắt Lesson 5 — Tự động hoá & Mở rộng"></a>
+  <a href="docs/lessons/fundamentals/lesson-6-capstone-super-app.md"><img src="assets/lesson-6.webp" width="150" alt="Tóm tắt Lesson 6 — Capstone Super-App"></a>
+  <br>
+  <sub><em>Bấm vào ảnh để mở bài học tương ứng.</em></sub>
+</p>
+
 > **Track B — Agentic Workflow** (dùng AI agent với docs-as-code): giáo trình *sắp ra mắt*. Công cụ nền đã có — xem mục **Lệnh lifecycle docs-as-code** bên dưới.
 
 ---

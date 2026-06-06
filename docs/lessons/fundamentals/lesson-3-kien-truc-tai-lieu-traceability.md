@@ -14,6 +14,12 @@ language: vi
 >
 > 📖 Thuật ngữ tiếng Anh trong bài được giải thích ở [docs/GLOSSARY.md](../../GLOSSARY.md).
 
+<p align="center">
+  <img src="../../../assets/lesson-3a.webp" alt="Tóm tắt Lesson 3A: chuỗi tài liệu BRD → PRD → FR/NFR → Epic → Story → Test, kiến trúc thư mục 00→04, traceability upstream/downstream/informed-by, ma trận truy vết, ví dụ xuyên suốt Payments QR" width="820">
+  <br>
+  <sub><em>Tóm tắt Lesson 3A dạng infographic — nội dung chữ đầy đủ bên dưới</em></sub>
+</p>
+
 ## Mục tiêu học tập
 
 Sau bài học này, bạn sẽ:

@@ -13,6 +13,12 @@ language: vi
 > Để **máy** canh chất lượng tài liệu giúp bạn, và giữ cho cách làm này chạy được khi đội lớn dần.
 > 📖 Thuật ngữ tiếng Anh trong bài được giải thích ở [docs/GLOSSARY.md](../../GLOSSARY.md).
 
+<p align="center">
+  <img src="../../../assets/lesson-5.webp" alt="Tóm tắt Lesson 5: vì sao cần CI, 3 loại kiểm tra (lint, link-check, frontmatter), chạy local trước khi mở PR, workflow GitHub Actions, 3 chỉ số sức khoẻ tài liệu (coverage, freshness, contribution)" width="820">
+  <br>
+  <sub><em>Tóm tắt Lesson 5 dạng infographic — nội dung chữ đầy đủ bên dưới</em></sub>
+</p>
+
 ---
 
 ## Khi CI bắt được thứ mà mắt người bỏ sót

@@ -13,6 +13,12 @@ language: vi
 > Đây là bài quan trọng nhất. Nếu cả khóa bạn chỉ đọc một bài, hãy đọc bài này — nó cho bạn **lý do** để thay đổi cách cả đội viết tài liệu. Bốn bài sau chỉ là cách làm; bài này là vì sao.
 > 📖 Thuật ngữ tiếng Anh trong bài được giải thích ở [docs/GLOSSARY.md](../../GLOSSARY.md).
 
+<p align="center">
+  <img src="../../../assets/lesson-1.webp" alt="Tóm tắt Lesson 1: 4 thói quen cốt lõi (plain text, version control, review qua pull request, CI tự kiểm tra) khóa thành một vòng; 3 cái bẫy gây documentation rot; cấu trúc repo super-app theo golden thread BRD→…→Test" width="820">
+  <br>
+  <sub><em>Tóm tắt Lesson 1 dạng infographic — nội dung chữ đầy đủ bên dưới</em></sub>
+</p>
+
 ---
 
 ## Một lỗi không ai nhìn thấy suốt cả cuối tuần
