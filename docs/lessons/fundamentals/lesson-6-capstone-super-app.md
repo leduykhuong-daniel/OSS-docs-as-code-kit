@@ -35,7 +35,7 @@ Sau bài học này, bạn sẽ:
 
 ## 1. Mở đầu: từ 5 mảnh rời → một chiến lược
 
-Bạn đã đi hết Track A. Hãy dừng lại một nhịp và nhìn lại những gì đã có trong tay — không phải để ôn bài, mà để thấy một điều quan trọng: **năm bài đó không phải năm kỹ thuật rời rạc. Chúng là năm mảnh của *một* hệ thống.**
+Bạn đã đi hết Track A. Hãy dừng lại một nhịp và nhìn lại những gì đã có trong tay. Không phải để ôn bài, mà để thấy một điều quan trọng: **năm bài đó không phải năm kỹ thuật rời rạc. Chúng là năm mảnh của *một* hệ thống.**
 
 | Lesson | Mảnh ghép | Câu một dòng |
 |--------|-----------|--------------|
@@ -51,7 +51,7 @@ Mỗi mảnh tự nó đã hữu ích. Nhưng câu hỏi của bài Capstone nà
 
 Đây không còn là chuyện "viết tài liệu cho đẹp". Như Lesson 1 đã chỉ ra, trong super-app tài liệu là **hợp đồng giao tiếp giữa các đội** — một câu sai phá vỡ niềm tin và gây lỗi dây chuyền. Bài này dạy bạn dựng cái hệ thống khiến lỗi đó *gần như không thể xảy ra*.
 
-Chúng ta tiếp tục dùng super-app **hư cấu NovaApp**, gồm bốn mini-app generic: **Payments** (thanh toán/QR), **Booking** (đặt chỗ), **Wallet** (ví), **Rewards** (điểm thưởng). Và xuyên suốt bài, ta sẽ quay lại **câu chuyện Minh** của Lesson 1 — lập trình viên đội Booking gọi API hoàn tiền thiếu trường bắt buộc `reason` vì tài liệu lỗi thời — để cho thấy: với chiến lược đầy đủ trong bài này, sự cố đó bị chặn **ngay tại review và CI**, không bao giờ ra tới production.
+Chúng ta tiếp tục dùng super-app **hư cấu NovaApp**, gồm bốn mini-app generic: **Payments** (thanh toán/QR), **Booking** (đặt chỗ), **Wallet** (ví), **Rewards** (điểm thưởng). Và xuyên suốt bài, ta sẽ quay lại **câu chuyện Minh** của Lesson 1. Minh — lập trình viên đội Booking — gọi API hoàn tiền thiếu trường bắt buộc `reason` vì tài liệu lỗi thời. Với chiến lược đầy đủ trong bài này, sự cố đó bị chặn **ngay tại review và CI**, không bao giờ ra tới production.
 
 ---
 
@@ -161,9 +161,9 @@ Cây trên là một **monorepo** — tất cả trong một kho. Lựa chọn c
 | **Onboard người mới** | ✅ Clone một kho thấy cả ecosystem | ⚠️ Phải clone nhiều kho, hiểu cách chúng nối |
 | **Quy mô tổ chức hợp** | Đội vừa, nhiều liên kết chéo, muốn nhất quán | Đội rất lớn, mini-app độc lập cao, cần tách bạch tuyệt đối |
 
-**Khuyến nghị cho hầu hết super-app tài liệu-trung tâm: bắt đầu monorepo.** Lý do nằm ở chính trái tim của khóa học này — quy tắc **"docs + code trong cùng PR"** (Lesson 4) là tuyến phòng thủ chính chống doc drift, và monorepo làm nó *tự nhiên*. Trong multi-repo, đổi contract ở một kho và đổi code ở kho khác là *hai PR ở hai nơi* — và "việc thứ hai bị quên" chính là nguyên nhân gốc của sự cố Minh.
+**Khuyến nghị cho hầu hết super-app tài liệu-trung tâm: bắt đầu monorepo.** Lý do nằm ở chính trái tim của khóa học này. Quy tắc **"docs + code trong cùng PR"** (Lesson 4) là tuyến phòng thủ chính chống doc drift, và monorepo làm nó *tự nhiên*. Trong multi-repo, đổi contract ở một kho và đổi code ở kho khác là *hai PR ở hai nơi* — và "việc thứ hai bị quên" chính là nguyên nhân gốc của sự cố Minh.
 
-Có một mẫu lai phổ biến đáng biết: **monorepo cho docs + contracts, multi-repo cho code mini-app nặng.** Tức là contract và toàn bộ tài liệu sống chung một kho (để traceability + cùng-PR dễ), còn code của những mini-app rất lớn tách ra repo riêng. Đây là điểm cân bằng hợp lý khi code phình to nhưng bạn vẫn muốn tài liệu thống nhất.
+Có một mẫu lai phổ biến đáng biết: **monorepo cho docs + contracts, multi-repo cho code mini-app nặng.** Tức là contract và toàn bộ tài liệu sống chung một kho — để traceability và cùng-PR dễ. Còn code của những mini-app rất lớn thì tách ra repo riêng. Đây là điểm cân bằng hợp lý khi code phình to nhưng bạn vẫn muốn tài liệu thống nhất.
 
 ```mermaid
 flowchart LR
@@ -222,7 +222,7 @@ Nhớ lại sự cố Minh ở Lesson 1: đội super-app thêm trường bắt 
 
 Câu hỏi gốc: **vì sao tài liệu API lại sống *tách rời* code API?** Câu trả lời của super-app là một artifact tên **contract**.
 
-Một **contract** là tài liệu mô tả **giao kèo của một API giữa bên cung cấp (provider) và bên tiêu dùng (consumer)**: endpoint nào, nhận trường gì, trường nào bắt buộc, trả về gì, lỗi ra sao. Nó *chính là* "tài liệu API" — nhưng được nâng lên thành một artifact docs-as-code đúng nghĩa:
+Một **contract** là tài liệu mô tả **giao kèo của một API giữa bên cung cấp (provider) và bên tiêu dùng (consumer)**. Nó nói rõ: endpoint nào, nhận trường gì, trường nào bắt buộc, trả về gì, lỗi ra sao. Nó *chính là* "tài liệu API" — nhưng được nâng lên thành một artifact docs-as-code đúng nghĩa:
 
 - **Versioned** *(có phiên bản, lưu trong Git)* — `refund-v1.md`, `refund-v2.md`, không phải một trang wiki bị ghi đè im lặng.
 - **Reviewed** — mọi thay đổi contract đi qua PR; người tiêu dùng (consumer) được mời review.
@@ -371,7 +371,7 @@ PR thông thường (Lesson 4) chỉ cần đội của mình review. PR xuyên 
 /contracts/shell-host/          @team-super-app @team-payments @team-booking @team-wallet @team-rewards
 ```
 
-Dòng `/contracts/bff/` là tinh túy của cả chiến lược: **đổi contract hoàn tiền của BFF → Booking và Wallet tự động bị kéo vào review.** Không ai phải nhớ "Booking đang dùng API này" — Git nhớ giúp, đúng như Lesson 4 đã hứa, nhưng giờ ở quy mô liên đội.
+Dòng `/contracts/bff/` là tinh túy của cả chiến lược: **đổi contract hoàn tiền của BFF → Booking và Wallet tự động bị kéo vào review.** Không ai phải nhớ "Booking đang dùng API này" — Git nhớ giúp. Đúng như Lesson 4 đã hứa, nhưng giờ ở quy mô liên đội.
 
 ### 4.4 Docs + code + contract trong CÙNG một PR
 
@@ -413,7 +413,7 @@ Gói lại toàn bộ phần 4 bằng quy trình đầu-cuối khi đội super-
 | 5 | Đội super-app | Merge; v1 thành `deprecated` kèm hạn `2026-07-01` | Branch protection |
 | 6 | Booking + Wallet | Mở PR riêng thêm `reason`, trước hạn | Vòng đời migration |
 
-So với Lesson 1 — nơi mọi thứ này *không* tồn tại và hậu quả là cuối tuần cháy máy — đây là khác biệt giữa "tài liệu là ghi chú tùy hứng" và "tài liệu là hợp đồng có hiệu lực".
+Hãy so với Lesson 1, nơi mọi thứ này *không* tồn tại — và hậu quả là cuối tuần cháy máy. Đây là khác biệt giữa "tài liệu là ghi chú tùy hứng" và "tài liệu là hợp đồng có hiệu lực".
 
 ---
 
@@ -451,11 +451,13 @@ flowchart TD
 
 **① Phát hiện thay đổi có chọn lọc.** Monorepo lớn không nên build *mọi thứ* mỗi PR. CI dò xem PR đụng `mini-apps/booking/` hay `bff/` rồi chỉ chạy phần đó (cộng các consumer của contract bị đổi). Đây là điểm khác lớn nhất so với repo đơn lẻ.
 
-**② Validate per-mini-app.** Đây *chính là* `validate-skills.sh` được tổng quát hóa: thay vì chỉ kiểm `skills/`, nó kiểm mọi file trong `mini-apps/*/docs/` và `bff/docs/` có frontmatter hợp lệ (`status` ∈ `{draft, review, published}`, có `owner`, có khối `traceability`). Cùng cờ `fail`, cùng `exit 1`.
+**② Validate per-mini-app.** Đây *chính là* `validate-skills.sh` được tổng quát hóa. Thay vì chỉ kiểm `skills/`, nó kiểm mọi file trong `mini-apps/*/docs/` và `bff/docs/` có frontmatter hợp lệ: `status` ∈ `{draft, review, published}`, có `owner`, và có khối `traceability`. Cùng cờ `fail`, cùng `exit 1`.
 
-**③ Contract check — tầng chống-Minh.** Đây là tầng *mới và quan trọng nhất* của super-app. Nó kiểm: **code của provider có thực sự khớp contract không?** Ví dụ contract `refund-v2.md` khai `reason` bắt buộc → một test đối chiếu đảm bảo handler `/refunds` trong BFF *thật sự từ chối* request thiếu `reason`. Nếu code và contract lệch, CI đỏ. Đây là phiên bản tự động của câu hỏi mà đáng lẽ đội super-app phải tự hỏi ở Lesson 1.
+**③ Contract check — tầng chống-Minh.** Đây là tầng *mới và quan trọng nhất* của super-app. Nó kiểm: **code của provider có thực sự khớp contract không?**
 
-**④ Lint + link docs.** Đúng Lesson 5: `markdownlint-cli2` rà định dạng, `lychee` dò link hỏng — gồm cả link *traceability xuyên mini-app* (một FR Booking trỏ tới `NFR-PLATFORM-003` mà file đó bị xóa → link đỏ).
+Ví dụ contract `refund-v2.md` khai `reason` bắt buộc. Một test đối chiếu sẽ đảm bảo handler `/refunds` trong BFF *thật sự từ chối* request thiếu `reason`. Nếu code và contract lệch, CI đỏ. Đây là phiên bản tự động của câu hỏi mà đáng lẽ đội super-app phải tự hỏi ở Lesson 1.
+
+**④ Lint + link docs.** Đúng Lesson 5: `markdownlint-cli2` rà định dạng, `lychee` dò link hỏng. Nó gồm cả link *traceability xuyên mini-app* — ví dụ một FR Booking trỏ tới `NFR-PLATFORM-003` mà file đó bị xóa thì link sẽ đỏ.
 
 **⑤ Build docs site tổng hợp.** Generator (Starlight/VitePress, Lesson 5) gộp `docs/product-docs/` của *mọi* mini-app + `bff/docs/` + `docs/platform/` thành một site duy nhất, có search Pagefind xuyên toàn ecosystem. Người đọc gõ "hoàn tiền" và tới thẳng contract BFF, bất kể đội nào viết.
 
@@ -515,7 +517,7 @@ Khi đội super-app mở PR thêm `reason` vào BFF nhưng *quên* cập nhật
 ==> FAILED
 ```
 
-Đây là khoảnh khắc then chốt của cả khóa: **lỗi của Minh — giờ là một dòng `ERR` đỏ trong CI, *trước khi* merge, chứ không phải một cuối tuần cháy máy ở production.** Docs-as-code không "nhắc nhở" bạn cập nhật tài liệu — nó *chặn* bạn ship khi tài liệu (contract) và code lệch nhau.
+Đây là khoảnh khắc then chốt của cả khóa: **lỗi của Minh giờ là một dòng `ERR` đỏ trong CI, *trước khi* merge.** Không còn một cuối tuần cháy máy ở production. Docs-as-code không "nhắc nhở" bạn cập nhật tài liệu — nó *chặn* bạn ship khi tài liệu (contract) và code lệch nhau.
 
 ---
 
@@ -727,7 +729,7 @@ Vài ngày sau, Booking mở PR riêng (`feat/booking/refund-add-reason`) thêm 
 
 ## 9. Rollout 90 ngày cho đội 20–40 người
 
-Có chiến lược rồi, làm sao *đưa vào* một tổ chức thật mà không vỡ trận? Như Lesson 5 đã cảnh báo: **ép cả đội 30 người đổi cách làm cùng lúc gần như luôn thất bại.** Dùng **phased adoption** *(triển khai theo giai đoạn)* — đây là bản 90 ngày, mở rộng kế hoạch 30 ngày của Lesson 5 lên quy mô super-app.
+Có chiến lược rồi, làm sao *đưa vào* một tổ chức thật mà không vỡ trận? Như Lesson 5 đã cảnh báo: **ép cả đội 30 người đổi cách làm cùng lúc gần như luôn thất bại.** Thay vào đó, dùng **phased adoption** *(triển khai theo giai đoạn)*. Đây là bản 90 ngày, mở rộng kế hoạch 30 ngày của Lesson 5 lên quy mô super-app.
 
 ```mermaid
 flowchart LR
@@ -792,7 +794,9 @@ flowchart TD
     L6 -. "khép vòng: chặn sự cố Minh" .-> L1
 ```
 
-Sáu bài là một vòng khép kín. Lesson 1 đặt ra một câu hỏi đau — *"tại sao tài liệu nói một đằng, code làm một nẻo?"* Năm bài sau xây từng tầng câu trả lời. Và Lesson 6 *khép vòng*: với contract-first + cùng-PR + CI contract check + traceability xuyên đội, sự cố Minh không còn là chuyện "có thể xảy ra rồi rút kinh nghiệm" — nó là **một lỗi CI đỏ trước khi merge.**
+Sáu bài là một vòng khép kín. Lesson 1 đặt ra một câu hỏi đau — *"tại sao tài liệu nói một đằng, code làm một nẻo?"* Năm bài sau xây từng tầng câu trả lời.
+
+Và Lesson 6 *khép vòng*. Với contract-first + cùng-PR + CI contract check + traceability xuyên đội, sự cố Minh không còn là chuyện "có thể xảy ra rồi rút kinh nghiệm". Nó là **một lỗi CI đỏ trước khi merge.**
 
 Năm nguyên tắc gói cả khóa:
 
@@ -808,17 +812,17 @@ Năm nguyên tắc gói cả khóa:
 
 ## 🛠 Bài tập Capstone
 
-Mục tiêu: **thiết kế một chiến lược docs-as-code đầy đủ cho một super-app giả định của riêng bạn.** Đây là bài tập tổng kết — nó gom mọi thứ sáu bài. Đừng dùng super-app thật của tổ chức bạn trong giáo trình mở này; hãy nghĩ ra một super-app hư cấu với **3 mini-app tùy chọn** (ví dụ một super-app giao đồ ăn với mini-app *Order*, *Delivery*, *Loyalty*).
+Mục tiêu: **thiết kế một chiến lược docs-as-code đầy đủ cho một super-app giả định của riêng bạn.** Đây là bài tập tổng kết — nó gom mọi thứ sáu bài. Đừng dùng super-app thật của tổ chức bạn trong giáo trình mở này. Hãy nghĩ ra một super-app hư cấu với **3 mini-app tùy chọn** — ví dụ một super-app giao đồ ăn với mini-app *Order*, *Delivery*, *Loyalty*.
 
 Sản phẩm bàn giao là **một tài liệu chiến lược** (3–5 trang) gồm năm phần:
 
 **Phần 1 — Cấu trúc repo.** Vẽ cây thư mục super-app của bạn (theo mẫu phần 2.1): `shell/`, `mini-apps/{ba-mini-app}/`, `contracts/`, `docs/`. Quyết định **monorepo hay multi-repo** và viết 2–3 câu giải thích lựa chọn dựa trên bảng trade-off phần 2.3.
 
-**Phần 2 — Một contract mẫu.** Viết *một* contract đầy đủ (theo mẫu phần 3.2): frontmatter (`version`, `provider`, `consumers`, `traceability`), bảng trường request (đánh dấu trường bắt buộc), response thành công + bảng lỗi, và một mục "Migration". Chọn một API thật sự *chạm ranh giới* hai mini-app của bạn.
+**Phần 2 — Một contract mẫu.** Viết *một* contract đầy đủ theo mẫu phần 3.2. Nó gồm: frontmatter (`version`, `provider`, `consumers`, `traceability`), bảng trường request (đánh dấu trường bắt buộc), response thành công + bảng lỗi, và một mục "Migration". Chọn một API thật sự *chạm ranh giới* hai mini-app của bạn.
 
-**Phần 3 — Git strategy.** Viết quy ước đặt tên nhánh; một đoạn `CODEOWNERS` gán mỗi mini-app + gán consumer review cho contract (theo phần 4.3); và checklist PR ba ô "docs + code + contract cùng PR" (phần 4.4).
+**Phần 3 — Git strategy.** Viết quy ước đặt tên nhánh. Thêm một đoạn `CODEOWNERS` gán mỗi mini-app, và gán consumer review cho contract (theo phần 4.3). Cuối cùng, viết checklist PR ba ô "docs + code + contract cùng PR" (phần 4.4).
 
-**Phần 4 — CI checklist.** Liệt kê các tầng CI bạn sẽ bật (theo 6 tầng phần 5.2), đánh dấu tầng nào *block* và tầng nào chỉ *warn*, và giải thích **tầng contract check (③)** sẽ kiểm gì cho contract ở Phần 2.
+**Phần 4 — CI checklist.** Liệt kê các tầng CI bạn sẽ bật (theo 6 tầng phần 5.2), đánh dấu tầng nào *block* và tầng nào chỉ *warn*. Rồi giải thích **tầng contract check (③)** sẽ kiểm gì cho contract ở Phần 2.
 
 **Phần 5 — Kế hoạch rollout 90 ngày.** Một bảng 4 phase (theo phần 9): mỗi phase nêu mục tiêu, sản phẩm bàn giao, milestone. Chỉ rõ *ai là champion*, *4 metric với cách đo*, và *2 failure mode bạn dự phòng cùng cách tránh*.
 
@@ -844,7 +848,9 @@ Sản phẩm bàn giao là **một tài liệu chiến lược** (3–5 trang) g
 
 Đây là **bài cuối của Track A — Fundamentals**. Bạn đã có đủ *hạ tầng* để đưa một super-app thật vào nếp docs-as-code: từ lý do, cú pháp, kiến trúc, quy trình, tự động hóa, tới một chiến lược hoàn chỉnh cho nhiều đội.
 
-**Sắp ra mắt — Track B: Agentic Workflow (luồng làm việc cùng trợ lý AI).** Nếu Track A dạy bạn *hạ tầng*, Track B dạy bạn *đòn bẩy*: dùng các trợ lý AI (như Claude Code) để **sinh, rà soát, và bảo trì** tài liệu ở quy mô — sinh nháp BRD/PRD/FR từ template, kiểm tính nhất quán giữa code và contract, đề xuất sửa khi phát hiện drift, và tự động cập nhật ma trận traceability — tất cả *có người giám sát*. Chính cây repo, contract, và CI bạn dựng trong bài này sẽ là *nền* để trợ lý AI làm việc trên đó.
+**Sắp ra mắt — Track B: Agentic Workflow (luồng làm việc cùng trợ lý AI).** Nếu Track A dạy bạn *hạ tầng*, Track B dạy bạn *đòn bẩy*. Ý tưởng: dùng các trợ lý AI (như Claude Code) để **sinh, rà soát, và bảo trì** tài liệu ở quy mô.
+
+Chúng sinh nháp BRD/PRD/FR từ template và kiểm tính nhất quán giữa code và contract. Khi phát hiện drift, chúng đề xuất sửa và tự động cập nhật ma trận traceability — tất cả *có người giám sát*. Chính cây repo, contract, và CI bạn dựng trong bài này sẽ là *nền* để trợ lý AI làm việc trên đó.
 
 Trong lúc chờ Track B, hãy củng cố nền tảng:
 

@@ -39,11 +39,11 @@ Nếu bạn chưa từng dùng Git, đừng lo. Để cộng tác tài liệu, b
 
 **Repo (repository — kho chứa).** Một thư mục dự án mà Git đang theo dõi. Nó chứa toàn bộ file *và* toàn bộ lịch sử thay đổi của chúng. Repo `docs-as-code-kit` mà bạn đang học chính là một repo. Khi bạn `git clone` (sao về máy), bạn nhận được cả lịch sử, không chỉ bản mới nhất.
 
-**Commit (bản ghi thay đổi).** Một "ảnh chụp" các thay đổi tại một thời điểm, kèm một thông điệp giải thích *vì sao* bạn thay đổi. Hãy nghĩ commit như một mục trong nhật ký: "Hôm nay tôi đã sửa đoạn này, vì lý do kia." Mỗi commit có một mã định danh và gắn tên tác giả — nên về sau bất kỳ ai cũng biết ai đã đổi gì, khi nào, và tại sao.
+**Commit (bản ghi thay đổi).** Một "ảnh chụp" các thay đổi tại một thời điểm, kèm một thông điệp giải thích *vì sao* bạn thay đổi. Hãy nghĩ commit như một mục trong nhật ký: "Hôm nay tôi đã sửa đoạn này, vì lý do kia." Mỗi commit có một mã định danh và gắn tên tác giả. Nhờ vậy, về sau ai cũng biết ai đã đổi gì, khi nào, và tại sao.
 
-**Branch (nhánh).** Một dòng làm việc song song, tách ra từ `main`. Bạn tạo nhánh để sửa tài liệu mà **không đụng** tới bản chính thức, cho tới khi sửa xong và được duyệt. Hãy hình dung `main` là bản thảo "đã xuất bản" đặt trong tủ kính, còn branch là bản photocopy bạn cầm về bàn để viết tay lên — sửa thoải mái, hỏng cũng không sao, vì bản trong tủ kính vẫn nguyên vẹn.
+**Branch (nhánh).** Một dòng làm việc song song, tách ra từ `main`. Bạn tạo nhánh để sửa tài liệu mà **không đụng** tới bản chính thức, cho tới khi sửa xong và được duyệt. Hãy hình dung `main` là bản thảo "đã xuất bản" đặt trong tủ kính, còn branch là bản photocopy bạn cầm về bàn để viết tay lên. Sửa thoải mái, hỏng cũng không sao — bản trong tủ kính vẫn nguyên vẹn.
 
-**History (lịch sử).** Chuỗi tất cả commit theo thời gian. Đây là điều khiến Git mạnh hơn Google Docs cho tài liệu kỹ thuật: bạn trả lời được "đoạn này thêm lúc nào, bởi ai, trong PR nào?" chỉ bằng cách đọc lịch sử — vô giá với tài liệu sản phẩm, nơi một câu sai có thể khiến đội dev build nhầm.
+**History (lịch sử).** Chuỗi tất cả commit theo thời gian. Đây là điều khiến Git mạnh hơn Google Docs cho tài liệu kỹ thuật: bạn trả lời được "đoạn này thêm lúc nào, bởi ai, trong PR nào?" chỉ bằng cách đọc lịch sử. Với tài liệu sản phẩm thì điều đó vô giá — một câu sai có thể khiến cả đội dev build nhầm.
 
 Bốn lệnh đủ cho 90% công việc tài liệu:
 
@@ -60,7 +60,7 @@ Bạn **không cần** thuộc lòng `rebase`, `cherry-pick`, hay `reset --hard`
 
 ## 2. Luồng branch → edit → pull request
 
-Phản xạ sai phổ biến nhất của người mới là **sửa thẳng lên `main`**. Cách đó có thể ổn với ghi chú cá nhân, nhưng với tài liệu chung của một **super-app** *(siêu ứng dụng)* thì nguy hiểm: không ai review, không ai biết bạn đổi gì, và nếu bạn viết sai một yêu cầu, nó lập tức thành "sự thật" cho cả đội.
+Phản xạ sai phổ biến nhất của người mới là **sửa thẳng lên `main`**. Cách đó có thể ổn với ghi chú cá nhân. Nhưng với tài liệu chung của một **super-app** *(siêu ứng dụng)* thì nguy hiểm: không ai review, không ai biết bạn đổi gì. Tệ hơn, nếu bạn viết sai một yêu cầu, nó lập tức thành "sự thật" cho cả đội.
 
 Luồng đúng có bốn bước, và nó giống hệt cách đội kỹ thuật quản lý code:
 
@@ -68,7 +68,7 @@ Luồng đúng có bốn bước, và nó giống hệt cách đội kỹ thuậ
 1. Tạo branch  →  2. Sửa doc  →  3. Mở pull request  →  4. Review & merge
 ```
 
-Hãy đi qua một ví dụ cụ thể. Giả sử trong super-app **NovaApp**, **mini-app** *(ứng dụng con chạy bên trong shell)* **Booking** vừa đổi chính sách huỷ đặt chỗ: trước đây cho huỷ miễn phí trong 24 giờ, nay rút xuống còn 2 giờ. Tài liệu cần cập nhật theo.
+Hãy đi qua một ví dụ cụ thể. Giả sử trong super-app **NovaApp**, **mini-app** *(ứng dụng con chạy bên trong shell)* **Booking** vừa đổi chính sách huỷ đặt chỗ. Trước đây cho huỷ miễn phí trong 24 giờ, nay rút xuống còn 2 giờ. Tài liệu cần cập nhật theo.
 
 **Bước 1 — Tạo branch.** Bạn tách một nhánh đặt tên mô tả rõ nội dung. Quy ước đặt tên: tiền tố loại thay đổi, rồi mảng, rồi mô tả ngắn bằng `kebab-case` (chữ thường nối bằng gạch ngang).
 
@@ -80,7 +80,7 @@ git checkout -b docs/booking-cancel-window
 
 Tên nhánh `docs/booking-cancel-window` nói ngay cho người khác biết: đây là thay đổi *tài liệu*, thuộc mảng *booking*, về *cửa sổ thời gian huỷ*. Tránh tên mơ hồ như `fix`, `update`, hay `branch-cua-toi`.
 
-**Bước 2 — Sửa doc.** Bạn mở file tài liệu của Booking và cập nhật nội dung. Quan trọng: bạn sửa **cả tài liệu lẫn mọi thứ liên quan trong cùng nhánh** — ví dụ nếu có một bảng tham số cấu hình `cancel_window_hours: 24`, bạn đổi luôn thành `2` ở đây, để tài liệu và cấu hình không lệch nhau (xem mục 6).
+**Bước 2 — Sửa doc.** Bạn mở file tài liệu của Booking và cập nhật nội dung. Quan trọng: bạn sửa **cả tài liệu lẫn mọi thứ liên quan trong cùng nhánh**. Ví dụ nếu có một bảng tham số cấu hình `cancel_window_hours: 24`, bạn đổi luôn thành `2` ở đây — để tài liệu và cấu hình không lệch nhau (xem mục 6).
 
 ```bash
 # (bạn chỉnh sửa trong editor)
@@ -107,7 +107,7 @@ Phần mô tả PR nên trả lời ba câu: *thay đổi gì*, *vì sao*, *cầ
 
 **Bước 4 — Review & merge.** Một maintainer (hoặc đồng đội được `CODEOWNERS` gán) sẽ đọc, để lại nhận xét, yêu cầu chỉnh nếu cần, rồi *approve* (duyệt). Khi đã có ít nhất một lượt duyệt và CI (kiểm tra tự động) xanh, PR được **merge** (hợp nhất) vào `main`. Lúc đó — và chỉ lúc đó — thay đổi của bạn mới thành chính thức.
 
-Lợi ích của vòng này: mọi thay đổi tài liệu đều có **một người thứ hai nhìn qua**, có **bối cảnh ghi lại** trong mô tả PR, và có **đường lui** — nếu sai, chỉ cần revert (hoàn tác) đúng PR đó, không ảnh hưởng phần còn lại.
+Lợi ích của vòng này: mọi thay đổi tài liệu đều có **một người thứ hai nhìn qua**, có **bối cảnh ghi lại** trong mô tả PR, và có **đường lui**. Nếu sai, chỉ cần revert (hoàn tác) đúng PR đó, không ảnh hưởng phần còn lại.
 
 ---
 
@@ -220,9 +220,9 @@ docs/booking/           @booking-maintainer
 - **Ít nhất một lượt duyệt** trước khi merge.
 - **CI phải xanh** — các kiểm tra tự động (ví dụ `scripts/validate-skills.sh`) phải pass.
 
-Ba điều này biến "review docs như code" từ một lời khuyên thành một **rào cản kỹ thuật**: dù bạn vội đến đâu, hệ thống vẫn buộc thay đổi đi qua một lượt mắt thứ hai.
+Ba điều này biến "review docs như code" từ một lời khuyên thành một **rào cản kỹ thuật**. Dù bạn vội đến đâu, hệ thống vẫn buộc thay đổi đi qua một lượt mắt thứ hai.
 
-**Mô hình quản trị BDFL-hybrid.** Repo này theo mô hình *BDFL-hybrid* — kết hợp một *lead maintainer* (BDFL — "nhà độc tài nhân từ trọn đời", người ra quyết định cuối) với một *core team* tin cậy và đóng góp công khai từ cộng đồng:
+**Mô hình quản trị BDFL-hybrid.** Repo này theo mô hình *BDFL-hybrid*. BDFL là "nhà độc tài nhân từ trọn đời" — một *lead maintainer* ra quyết định cuối. Mô hình này kết hợp ba thành phần:
 
 - **Core team** (xem `MAINTAINERS.md`) có quyền ghi, được review và merge PR.
 - **Người ngoài** đóng góp qua PR từ một bản fork; PR qua CI rồi maintainer review và merge.
@@ -242,7 +242,7 @@ Ba tài liệu quản trị bạn nên đọc trước khi đóng góp lần đ�
 
 *Doc drift* (lệch tài liệu) là khi tài liệu và sản phẩm thật dần dần "trôi" ra xa nhau. Code đổi, tài liệu thì không — và sau vài tháng, tài liệu trở thành thông tin sai, tệ hơn cả không có tài liệu, vì nó khiến người đọc *tin nhầm*.
 
-Nguyên nhân gốc gần như luôn giống nhau: **thay đổi code và cập nhật tài liệu được tách thành hai việc, hai thời điểm — và việc thứ hai bị quên.** "Để mai cập nhật doc" là câu mở đầu của mọi tài liệu lỗi thời.
+Nguyên nhân gốc gần như luôn giống nhau: **thay đổi code và cập nhật tài liệu bị tách thành hai việc, hai thời điểm.** Và việc thứ hai thường bị quên. "Để mai cập nhật doc" là câu mở đầu của mọi tài liệu lỗi thời.
 
 Giải pháp của docs-as-code đơn giản đến mức dễ bị xem thường:
 
@@ -291,7 +291,7 @@ Bài tập này luyện trọn vòng cộng tác tài liệu cho một mini-app 
 
 > **Tiêu chí hoàn thành:** Cả hai PR đều (a) có tên nhánh và commit message theo quy ước, (b) sửa *mọi* chỗ nhắc tới con số cũ (không drift), (c) nhận được ít nhất một feedback xây dựng đã được giải quyết trước khi "merge giả lập". Nếu một người lần ngược được từ PR tới *lý do kinh doanh* của thay đổi qua phần mô tả, bạn đã làm đúng tinh thần truy vết.
 
-**Biến thể solo (tự học một mình).** Sau khi xong Phần A, tự đóng vai reviewer: tạo một nhánh thứ hai, cố ý để sót **một** chỗ vẫn ghi `10.000đ`, mở PR thứ hai, rồi áp checklist Phần B lên chính PR của mình — tìm cho ra chỗ sót đó. Bạn vừa luyện cả viết lẫn review mà không cần đồng đội.
+**Biến thể solo (tự học một mình).** Sau khi xong Phần A, tự đóng vai reviewer. Tạo một nhánh thứ hai, cố ý để sót **một** chỗ vẫn ghi `10.000đ`, rồi mở PR thứ hai. Áp checklist Phần B lên chính PR của mình để tìm cho ra chỗ sót đó. Bạn vừa luyện cả viết lẫn review mà không cần đồng đội.
 
 > 👉 **Tham khảo đáp án:** xem [`examples/nova-superapp/CODEOWNERS`](../../../examples/nova-superapp/CODEOWNERS) để thấy cách gán owner theo mini-app, và [`mini-apps/booking/docs/refund-integration.md`](../../../examples/nova-superapp/mini-apps/booking/docs/refund-integration.md) cho một tài liệu mini-app thật.
 
