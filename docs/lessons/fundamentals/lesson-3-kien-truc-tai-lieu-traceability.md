@@ -45,7 +45,7 @@ Vấn đề không phải Markdown. Markdown rất tốt — gọn, dễ đọc,
 
 - **Onboard nhanh.** Một người mới mở thư mục `product-docs/`, thấy các thư mục đánh số `00 → 04`, và lập tức hiểu dòng chảy: bắt đầu từ discovery, kết thúc ở delivery. Mỗi thư mục có một `README.md` tự mô tả vai trò. Không cần ai giải thích miệng.
 
-Hãy nghĩ về kiến trúc tài liệu giống như **hệ thống số nhà của một thành phố**. Bạn có thể đặt mỗi căn nhà một cái tên ngẫu nhiên ("nhà của chú Ba"), nhưng khi thành phố lớn lên, bạn cần số nhà có thứ tự để bất kỳ ai cũng tìm được đường — kể cả người chưa từng tới. `00-discovery`, `01-product`, `02-requirements` chính là số nhà của tài liệu.
+Hãy nghĩ về kiến trúc tài liệu giống như **hệ thống số nhà của một thành phố**. Bạn có thể đặt mỗi căn nhà một cái tên ngẫu nhiên ("nhà của chú Ba"). Nhưng khi thành phố lớn lên, bạn cần số nhà có thứ tự để bất kỳ ai cũng tìm được đường — kể cả người chưa từng tới. `00-discovery`, `01-product`, `02-requirements` chính là số nhà của tài liệu.
 
 ---
 
@@ -104,7 +104,7 @@ product-docs/
 
 ### Vì sao đánh số `00 → 04`
 
-Tiền tố số không phải để trang trí. Chúng **mã hoá dòng chảy SDLC** (Software Development Life Cycle — vòng đời phát triển phần mềm) để các thư mục tự sắp xếp đúng thứ tự vòng đời, dù bạn nhìn trên đĩa, trong IDE hay trên GitHub:
+Tiền tố số không phải để trang trí. Chúng **mã hoá dòng chảy SDLC** (Software Development Life Cycle — vòng đời phát triển phần mềm). Nhờ đó các thư mục tự sắp xếp đúng thứ tự vòng đời, dù bạn nhìn trên đĩa, trong IDE hay trên GitHub:
 
 | Tiền tố | Giai đoạn | Câu hỏi |
 |---------|-----------|---------|
@@ -295,7 +295,7 @@ NovaApp không chỉ có Payments. Nó có shell (vỏ ứng dụng chứa các 
 
 - **Shared platform docs.** Các năng lực dùng chung (đăng nhập một lần, ví danh tính, hạ tầng thông báo) có bộ tài liệu riêng. Mini-app *tham chiếu* (reference) tới yêu cầu nền tảng bằng link traceability thay vì sao chép — ví dụ một FR của Payments có thể khai báo `informed_by: NFR-PLATFORM-003-auth-latency`.
 
-Lợi ích lớn nhất ở quy mô super-app: **kiến trúc lặp lại đồng nhất.** Vì mọi đội dùng `00-discovery → 04-delivery` với cùng quy ước, lãnh đạo sản phẩm có thể tổng hợp ma trận traceability của tất cả mini-app để xem **bức tranh phủ sóng toàn ecosystem** — yêu cầu nào chưa có test, story nào không có yêu cầu — bất kể đội nào viết. Một kiến trúc, nhiều đội, một ngôn ngữ chung.
+Lợi ích lớn nhất ở quy mô super-app: **kiến trúc lặp lại đồng nhất.** Vì mọi đội dùng `00-discovery → 04-delivery` với cùng quy ước, lãnh đạo sản phẩm có thể tổng hợp ma trận traceability của tất cả mini-app. Họ xem được **bức tranh phủ sóng toàn ecosystem** — yêu cầu nào chưa có test, story nào không có yêu cầu — bất kể đội nào viết. Một kiến trúc, nhiều đội, một ngôn ngữ chung.
 
 ---
 

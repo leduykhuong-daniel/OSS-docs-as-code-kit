@@ -27,7 +27,7 @@ Ba tháng sau sự cố hoàn tiền của Minh (Lesson 1), đội Payments đã
 
 Một reviewer kỳ cựu của đội đang duyệt PR cập nhật hướng dẫn tích hợp hoàn tiền cho mini-app Booking. Anh đọc kỹ nội dung, kiểm tra tất cả các trường API, để lại vài nhận xét nhỏ, rồi nhấn Approve. Nhưng ngay lúc đó, CI bật đèn đỏ — `validate-skills.sh` báo lỗi: một link trong phần "Xem thêm" trỏ tới file `refund-v1-legacy.md` đã bị xoá từ sprint trước.
 
-Reviewer ngạc nhiên. Anh đọc tài liệu hai lần mà không để ý một link ở cuối trang. Nếu không có CI, link gãy đó sẽ lọt vào nhánh chính — và nhà phát triển nào đó trong đội Booking sẽ bấm vào nó, nhận thông báo 404, rồi mất niềm tin vào toàn bộ hướng dẫn tích hợp.
+Reviewer ngạc nhiên. Anh đọc tài liệu hai lần mà không để ý một link ở cuối trang. Nếu không có CI, link gãy đó sẽ lọt vào nhánh chính. Một nhà phát triển trong đội Booking sẽ bấm vào nó, nhận thông báo 404, rồi mất niềm tin vào toàn bộ hướng dẫn tích hợp.
 
 Lần này không có sự cố. Chỉ có một dòng lỗi đỏ, một lần sửa nhỏ, và một PR được merge đúng giờ.
 
@@ -89,7 +89,7 @@ Tạo file cấu hình `.markdownlint.json` ở gốc repo để kiểm soát qu
 }
 ```
 
-Giải thích hai dòng tắt: `MD013` là giới hạn độ dài dòng (thường tắt vì tài liệu hay có bảng và link dài), `MD033` là cấm HTML inline (tắt nếu bạn dùng callout HTML đôi khi). Các quy tắc còn lại (`default: true`) đều bật.
+Giải thích hai dòng tắt. `MD013` là giới hạn độ dài dòng (thường tắt vì tài liệu hay có bảng và link dài). `MD033` là cấm HTML inline (tắt nếu bạn dùng callout HTML đôi khi). Các quy tắc còn lại (`default: true`) đều bật.
 
 Chạy kiểm tra toàn bộ Markdown trong repo:
 
@@ -191,7 +191,7 @@ jobs:
         run: bash scripts/check-contracts.sh
 ```
 
-Đọc file này như một câu văn: *"Mỗi khi có pull request — hoặc có ai đó push vào nhánh `main` — hãy khởi một máy chủ Ubuntu, lấy toàn bộ code về, cài Python 3, rồi lần lượt chạy `validate-skills.sh` và `check-contracts.sh`."*
+Đọc file này như hai câu văn: *"Mỗi khi có pull request — hoặc có người push vào `main` — hãy khởi một máy chủ Ubuntu và lấy toàn bộ code về. Cài Python 3, rồi lần lượt chạy `validate-skills.sh` và `check-contracts.sh`."*
 
 Vài điểm đáng chú ý:
 
@@ -276,7 +276,7 @@ Không cần công cụ phức tạp — ba lệnh trên chạy được ngay. M
 
 Lúc đầu, đọc Markdown thẳng trên GitHub là đủ. Giao diện GitHub render Markdown đẹp, có thanh điều hướng file, tìm kiếm cơ bản, và hoạt động tốt cho đội kỹ sư nội bộ.
 
-Bạn **nên cân nhắc dựng docs site** khi có ít nhất hai dấu hiệu này cùng lúc: tài liệu nhiều đến mức khó tra cứu; có người ngoài đội kỹ sư (đối tác, khách hàng, người dùng cuối) cần đọc thường xuyên. Lúc đó, một công cụ như **VitePress** hoặc **Docusaurus** sẽ giúp ích.
+Bạn **nên cân nhắc dựng docs site** khi có ít nhất hai dấu hiệu này cùng lúc. Một: tài liệu nhiều đến mức khó tra cứu. Hai: có người ngoài đội kỹ sư (đối tác, khách hàng, người dùng cuối) cần đọc thường xuyên. Lúc đó, một công cụ như **VitePress** hoặc **Docusaurus** sẽ giúp ích.
 
 Với VitePress, ba lệnh để bắt đầu:
 
