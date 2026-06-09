@@ -25,7 +25,7 @@ language: vi
 
 Chiều thứ Sáu. Minh — lập trình viên mới của đội **Booking** (đặt chỗ) — cần làm tính năng hoàn tiền cho khách hủy đặt chỗ.
 
-May quá, super-app đã có sẵn API hoàn tiền **dùng chung** — do **đội nền tảng** *(đội super-app, lo các dịch vụ back-end chung cho mọi mini-app)* cung cấp — lại có hẳn tài liệu trên Confluence (wiki nội bộ). Minh mở tài liệu, làm đúng từng chữ: gọi `POST /refunds` với hai trường `order_id` và `amount`. Chạy thử trên máy: ổn. Ship.
+May quá, super-app đã có sẵn API hoàn tiền **dùng chung** do **đội nền tảng** *(đội super-app, lo các dịch vụ back-end chung cho mọi mini-app)* cung cấp. API này lại có hẳn tài liệu trên Confluence (wiki nội bộ). Minh mở tài liệu, làm đúng từng chữ: gọi `POST /refunds` với hai trường `order_id` và `amount`. Chạy thử trên máy: ổn. Ship.
 
 Thứ Hai, tổng đài cháy máy. Hàng trăm khách hủy chỗ cuối tuần nhưng **không ai nhận được tiền hoàn**.
 
@@ -60,7 +60,7 @@ Tin tốt: có một cách làm khiến câu chuyện của Minh gần như khô
 
 ## Ý tưởng cốt lõi: coi tài liệu như mã nguồn
 
-Suốt nhiều năm, đội kỹ sư đã xây cả một bộ kỷ luật để code không bị hỏng dần: viết ở dạng text, lưu trong Git, review trước khi gộp, và để máy tự kiểm tra. Code hiếm khi âm thầm sai trong im lặng như tài liệu của Minh — vì nó được canh giữ bởi cả một quy trình.
+Suốt nhiều năm, đội kỹ sư đã xây cả một bộ kỷ luật để code không bị hỏng dần. Cụ thể: viết ở dạng text, lưu trong Git, review trước khi gộp, và để máy tự kiểm tra. Code hiếm khi âm thầm sai trong im lặng như tài liệu của Minh — vì nó được canh giữ bởi cả một quy trình.
 
 **Documentation-as-Code** *(coi tài liệu như mã nguồn)* chỉ là một câu hỏi: *Nếu bộ kỷ luật đó giữ code khỏi hỏng, sao ta không dùng luôn nó cho tài liệu?*
 
@@ -89,7 +89,10 @@ Mấu chốt nằm ở chỗ: **4 thói quen này không rời rạc — chúng 
 Khi tài liệu sống như code, ba điều giá trị xuất hiện — và cái đầu tiên là cả lý do tồn tại của phương pháp này.
 
 **① Tài liệu luôn đồng bộ — vì đi chung một PR với code.**
-Đây là lợi ích lớn nhất, lớn hơn tất cả phần còn lại cộng lại. Khi đội nền tảng thêm trường `reason`, họ sửa code **và** sửa tài liệu **trong cùng một pull request**. Người review thấy cả hai cùng lúc. Tài liệu lỗi thời không còn chỗ để âm thầm tồn tại. Câu chuyện của Minh sẽ kết thúc khác: anh đọc tài liệu đã đúng, thêm `reason`, xong.
+
+Đây là lợi ích lớn nhất, lớn hơn tất cả phần còn lại cộng lại. Khi đội nền tảng thêm trường `reason`, họ sửa code **và** sửa tài liệu **trong cùng một pull request**. Người review thấy cả hai cùng lúc.
+
+Tài liệu lỗi thời không còn chỗ để âm thầm tồn tại. Câu chuyện của Minh sẽ kết thúc khác: anh đọc tài liệu đã đúng, thêm `reason`, xong.
 
 **② Ai cũng sửa được — rào cản gần như bằng không.**
 Thấy tài liệu sai? Sửa một file text, mở PR, 2 phút. Không cần xin quyền Confluence, không cần "liên hệ người quản lý trang". Tài liệu thành tài sản chung mà cả đội cùng chăm.
@@ -111,7 +114,7 @@ Trong super-app, tài liệu không phải "ghi chú cho riêng mình" — nó l
 
 ### Hình dạng một repo super-app theo Docs-as-Code
 
-Để dễ hình dung, đây là cách một repo super-app có thể được tổ chức — tài liệu sống **cạnh** code và **cạnh** các hợp đồng, tất cả trong cùng một **monorepo** *(một repo chứa nhiều thành phần)*:
+Để dễ hình dung, đây là cách một repo super-app có thể được tổ chức. Tài liệu sống **cạnh** code và **cạnh** các hợp đồng, tất cả trong cùng một **monorepo** *(một repo chứa nhiều thành phần)*:
 
 ```
 nova-superapp/                          # Repo super-app (monorepo)
@@ -137,7 +140,11 @@ nova-superapp/                          # Repo super-app (monorepo)
 └── README.md
 ```
 
-Hai thư mục đáng chú ý. **`bff/`** là **BFF** *(Backend-for-Frontend — cổng API back-end dùng chung do đội super-app sở hữu)*: API mà *nhiều* mini-app cùng cần — như hoàn tiền (Booking hủy chỗ, Wallet hoàn vào ví) — sống ở đây, thay vì nhét trong một mini-app. **`contracts/`** là mảnh ghép biến câu chuyện Minh thành bài học khép kín: hợp đồng API giữa các đội sống ở đây **dưới dạng tài liệu**, versioned và review như code. Khi đội nền tảng thêm trường `reason`, họ **buộc** phải sửa `bff-refund.contract.md` trong cùng PR. Hệ thống tự gọi đội Booking (đội tiêu dùng) vào review (bạn sẽ học cơ chế CODEOWNERS ở Lesson 4), và CI có thể kiểm tra xem code có khớp hợp đồng không. Minh được cảnh báo *trước khi* lỗi xảy ra — chứ không phải sau một cuối tuần cháy máy.
+Hai thư mục đáng chú ý. **`bff/`** là **BFF** *(Backend-for-Frontend — cổng API back-end dùng chung do đội super-app sở hữu)*. Các API mà *nhiều* mini-app cùng cần — như hoàn tiền (Booking hủy chỗ, Wallet hoàn vào ví) — sống ở đây, thay vì nhét trong một mini-app.
+
+**`contracts/`** là mảnh ghép biến câu chuyện Minh thành bài học khép kín: hợp đồng API giữa các đội sống ở đây **dưới dạng tài liệu**, versioned và review như code. Khi đội nền tảng thêm trường `reason`, họ **buộc** phải sửa `bff-refund.contract.md` trong cùng PR.
+
+Hệ thống tự gọi đội Booking (đội tiêu dùng) vào review (bạn sẽ học cơ chế CODEOWNERS ở Lesson 4), và CI có thể kiểm tra xem code có khớp hợp đồng không. Minh được cảnh báo *trước khi* lỗi xảy ra — chứ không phải sau một cuối tuần cháy máy.
 
 > 📌 Đây mới chỉ là bức phác thảo. Lesson 3 đào sâu **kiến trúc tài liệu sản phẩm** (`product-docs/`), còn Lesson 6 dựng lại **toàn bộ chiến lược** cho super-app — gồm cả `contracts/`, Git strategy và CI/CD đầy đủ. (Ngoài monorepo, super-app cũng có thể tách thành nhiều repo riêng — Lesson 6 so sánh hai cách.)
 
@@ -207,7 +214,7 @@ Mọi file ở đây đều là Markdown, đi qua Git, được review qua PR, v
 
 Mục tiêu: tập "nhìn" tài liệu qua lăng kính **nguy cơ documentation rot** — kỹ năng quan trọng nhất sau bài này.
 
-**Bước 1 — Liệt kê.** Lập danh sách tài liệu hiện có của đội bạn. Chưa có đội thật? Hãy đóng vai phụ trách mini-app **Booking** của NovaApp và liệt kê tài liệu giả định: tài liệu API đặt chỗ, hướng dẫn tích hợp hoàn tiền với BFF, mô tả luồng hủy chỗ, ghi chú cấu hình shell.
+**Bước 1 — Liệt kê.** Lập danh sách tài liệu hiện có của đội bạn. Chưa có đội thật? Hãy đóng vai phụ trách mini-app **Booking** của NovaApp và liệt kê tài liệu giả định. Ví dụ: tài liệu API đặt chỗ, hướng dẫn tích hợp hoàn tiền với BFF, mô tả luồng hủy chỗ, ghi chú cấu hình shell.
 
 **Bước 2 — Chấm nguy cơ.** Mỗi tài liệu gán **Cao / Trung / Thấp** kèm lý do ngắn. Gợi ý:
 

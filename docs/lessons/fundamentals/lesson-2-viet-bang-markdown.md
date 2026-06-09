@@ -40,7 +40,9 @@ Tài liệu của bạn có thể viết bằng Word, Google Docs, Confluence, h
 
 **1. So sánh được (Diffable).** Khi bạn sửa một file Markdown, công cụ kiểm soát phiên bản như Git cho bạn thấy chính xác dòng nào thêm, dòng nào xoá. So sánh hai phiên bản tài liệu NovaApp Payments trở nên trực quan: bạn thấy ngay "đã đổi giới hạn giao dịch từ 5 triệu lên 10 triệu". Với file Word nhị phân, Git chỉ báo "file đã thay đổi" — bạn không biết đổi gì.
 
-**2. Tìm được bằng grep (Greppable).** Plain text cho phép tìm kiếm toàn văn bằng các công cụ dòng lệnh đơn giản. Muốn biết "mini-app nào nhắc tới Wallet"? Một lệnh tìm kiếm quét toàn bộ repository (kho mã) trong tích tắc. Định dạng nhị phân giấu nội dung trong cấu trúc riêng, công cụ phổ thông không đọc được.
+**2. Tìm được bằng grep (Greppable).** Plain text cho phép tìm kiếm toàn văn bằng các công cụ dòng lệnh đơn giản. Muốn biết "mini-app nào nhắc tới Wallet"? Một lệnh tìm kiếm quét toàn bộ repository (kho mã) trong tích tắc.
+
+Định dạng nhị phân thì giấu nội dung trong cấu trúc riêng — công cụ phổ thông không đọc được.
 
 **3. Bền (durable).** File Markdown chỉ là các ký tự. Mở được bằng bất kỳ trình soạn thảo nào, trên bất kỳ hệ điều hành nào, sau 20 năm vẫn đọc được. Định dạng nhị phân phụ thuộc phần mềm cụ thể — phần mềm ngừng phát triển thì tài liệu có nguy cơ "chết theo".
 
@@ -331,7 +333,7 @@ Rủi ro lớn nhất là **drift** *(lệch nội dung)* — bản này cập n
 
 **Mục tiêu:** chuyển một runbook (hoặc một tài liệu Word có sẵn) sang Markdown chuẩn docs-as-code, cho một mini-app NovaApp giả định.
 
-**Bối cảnh:** Bạn được giao một runbook viết kiểu văn xuôi: "Khi dịch vụ Booking của NovaApp bị treo, kỹ thuật viên cần kiểm tra log, khởi động lại tiến trình, xác nhận dịch vụ hồi phục, rồi báo cho đội trực."
+**Bối cảnh:** Bạn được giao một runbook viết kiểu văn xuôi. Nội dung: "Khi dịch vụ Booking của NovaApp bị treo, kỹ thuật viên cần kiểm tra log, khởi động lại tiến trình, xác nhận dịch vụ hồi phục, rồi báo cho đội trực."
 
 **Yêu cầu:**
 
