@@ -22,7 +22,7 @@ Tầng khám phá của NovaApp ghi nhận **lý do** các tính năng nên tồ
 
 ## Template tham chiếu
 
-[`../../../../templates/product-docs/00-discovery/README.md`](../../../../templates/product-docs/00-discovery/README.md)
+[`../../../../../templates/product-docs/00-discovery/README.md`](../../../../../templates/product-docs/00-discovery/README.md)
 
 ## Người sở hữu
 

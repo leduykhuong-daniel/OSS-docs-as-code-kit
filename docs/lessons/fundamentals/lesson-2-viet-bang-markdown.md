@@ -6,6 +6,8 @@ status: published
 date: "2026-06-02"
 est_pages: 8
 language: vi
+duration: 60 min
+trace_id: FR-001
 ---
 
 # Lesson 2 — Viết tài liệu bằng Markdown
@@ -128,10 +130,10 @@ Với mã ngắn nằm trong câu, dùng một dấu backtick: gọi hàm `launc
 
 ### Link (liên kết)
 
-Cú pháp `[chữ hiển thị](đường-dẫn)`. Liên kết được tới file khác trong repo (đường dẫn tương đối) hoặc tới URL bên ngoài.
+Cú pháp: đặt chữ hiển thị trong ngoặc vuông, rồi đặt đường dẫn trong ngoặc tròn. Liên kết được tới file khác trong repo (đường dẫn tương đối) hoặc tới URL bên ngoài.
 
 ```markdown
-Xem thêm [kiến trúc tài liệu](../architecture/lesson-3.md) và
+Xem thêm [kiến trúc tài liệu](lesson-3-kien-truc-tai-lieu-traceability.md) và
 [trang chủ Mermaid](https://mermaid.js.org).
 ```
 

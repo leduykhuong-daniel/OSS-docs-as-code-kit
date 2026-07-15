@@ -17,7 +17,7 @@ Một User Story là **đơn vị bàn giao**: một lát chức năng nhỏ, c�
 
 ## Template tham chiếu
 
-[`../../../../../templates/product-docs/04-delivery/stories/README.md`](../../../../../templates/product-docs/04-delivery/stories/README.md)
+[`../../../../../../../templates/product-docs/04-delivery/stories/README.md`](../../../../../../templates/product-docs/04-delivery/stories/README.md)
 
 ## Người sở hữu
 

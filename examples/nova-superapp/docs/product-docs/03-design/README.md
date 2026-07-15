@@ -21,7 +21,7 @@ Tầng thiết kế của NovaApp trả lời câu hỏi **"làm thế nào"** �
 
 ## Template tham chiếu
 
-[`../../../../templates/product-docs/03-design/README.md`](../../../../templates/product-docs/03-design/README.md)
+[`../../../../../templates/product-docs/03-design/README.md`](../../../../../templates/product-docs/03-design/README.md)
 
 ## Người sở hữu
 

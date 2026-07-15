@@ -6,6 +6,8 @@ status: published
 date: "2026-06-02"
 est_pages: 6
 language: vi
+duration: 60 min
+trace_id: FR-001
 ---
 
 # Lesson 3B — Contract: Hợp đồng API giữa các đội

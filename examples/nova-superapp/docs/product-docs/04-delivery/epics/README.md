@@ -17,7 +17,7 @@ Một Epic là **một khối công việc lớn** gom nhóm các User Story li�
 
 ## Template tham chiếu
 
-[`../../../../../templates/product-docs/04-delivery/epics/README.md`](../../../../../templates/product-docs/04-delivery/epics/README.md)
+[`../../../../../../../templates/product-docs/04-delivery/epics/README.md`](../../../../../../templates/product-docs/04-delivery/epics/README.md)
 
 ## Người sở hữu
 

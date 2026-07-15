@@ -26,4 +26,4 @@ Tính năng minh hoạ: Refund API của mini-app Payments bắt buộc trườn
 
 ## Template tham chiếu
 
-[`../../../../templates/product-docs/README.md`](../../../../templates/product-docs/README.md)
+[`../../../../../templates/product-docs/README.md`](../../../../templates/product-docs/README.md)

@@ -27,7 +27,7 @@ Vị trí trong chuỗi: `BRD → PRD → FR/NFR → **Epic → Story → Test**
 
 ## Template tham chiếu
 
-[`../../../../templates/product-docs/04-delivery/README.md`](../../../../templates/product-docs/04-delivery/README.md)
+[`../../../../../templates/product-docs/04-delivery/README.md`](../../../../../templates/product-docs/04-delivery/README.md)
 
 ## Người sở hữu
 

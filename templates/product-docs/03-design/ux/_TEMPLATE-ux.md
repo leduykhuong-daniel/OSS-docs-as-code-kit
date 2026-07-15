@@ -78,7 +78,7 @@ flowchart TD
 
 - **Mục đích:** <Người dùng nhìn thấy gì, cần làm gì>
 - **Thành phần chính (UI components):** <Danh sách nút, biểu mẫu, thông báo, …>
-- **Liên kết thiết kế:** [Xem trên Figma](<URL Figma>) _(hoặc xem file `wireframes/<tên-file>`)_
+- **Liên kết thiết kế:** `URL Figma thật` _(hoặc xem file `wireframes/<tên-file>`)_
 
 ### Màn hình 2 — <Tên màn hình>
 

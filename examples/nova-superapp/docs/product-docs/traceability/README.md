@@ -17,7 +17,7 @@ Thư mục này lưu giữ **bản đồ đầu-cuối (end-to-end) duy nhất**
 
 ## Template tham chiếu
 
-[`../../../../templates/product-docs/traceability/README.md`](../../../../templates/product-docs/traceability/README.md)
+[`../../../../../templates/product-docs/traceability/README.md`](../../../../../templates/product-docs/traceability/README.md)
 
 ## Người sở hữu
 

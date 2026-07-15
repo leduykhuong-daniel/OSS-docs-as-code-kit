@@ -17,7 +17,7 @@ Một ADR (Architecture Decision Record — bản ghi quyết định kiến tr�
 
 ## Template tham chiếu
 
-[`../../../../../templates/product-docs/03-design/adr/README.md`](../../../../../templates/product-docs/03-design/adr/README.md)
+[`../../../../../../../templates/product-docs/03-design/adr/README.md`](../../../../../../templates/product-docs/03-design/adr/README.md)
 
 ## Người sở hữu
 

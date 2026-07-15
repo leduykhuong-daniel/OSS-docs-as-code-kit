@@ -19,7 +19,7 @@ Vị trí trong chuỗi: đây là **điểm khởi đầu** của `BRD → PRD 
 
 ## Template tham chiếu
 
-[`../../../../../templates/product-docs/00-discovery/brd/README.md`](../../../../../templates/product-docs/00-discovery/brd/README.md)
+[`../../../../../../../templates/product-docs/00-discovery/brd/README.md`](../../../../../../templates/product-docs/00-discovery/brd/README.md)
 
 ## Người sở hữu
 

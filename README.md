@@ -20,7 +20,7 @@
 
 ## Đây là gì?
 
-`docs-as-code-kit` là một **bản triển khai mẫu dạy bằng ví dụ**. Bản thân repo này là một minh hoạ chạy được của Documentation-as-Code: cấu trúc thư mục, lịch sử commit, luồng pull request (PR) và CI đều là nội dung bài học.
+`docs-as-code-kit` là một **bản triển khai mẫu dạy bằng ví dụ** và là **ví dụ sống** của chính phương pháp này. Bản thân repo này là một minh hoạ chạy được của Documentation-as-Code: cấu trúc thư mục, lịch sử commit, luồng pull request (PR) và CI đều là nội dung bài học.
 
 Phục vụ hai mục đích cùng lúc:
 

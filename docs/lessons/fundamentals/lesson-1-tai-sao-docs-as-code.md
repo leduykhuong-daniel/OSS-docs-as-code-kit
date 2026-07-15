@@ -6,6 +6,8 @@ status: published
 date: "2026-06-02"
 est_pages: 7
 language: vi
+duration: 60 min
+trace_id: BR-001
 ---
 
 # Lesson 1 — Tại sao Documentation-as-Code

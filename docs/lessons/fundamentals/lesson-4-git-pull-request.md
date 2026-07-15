@@ -6,6 +6,8 @@ status: published
 date: "2026-06-02"
 est_pages: 7
 language: vi
+duration: 60 min
+trace_id: US-001
 ---
 
 # Lesson 4 — Git & Pull Request cho tài liệu

@@ -17,7 +17,7 @@ FR (Functional Requirements — yêu cầu chức năng) mô tả **hành vi c�
 
 ## Template tham chiếu
 
-[`../../../../../templates/product-docs/02-requirements/functional/README.md`](../../../../../templates/product-docs/02-requirements/functional/README.md)
+[`../../../../../../../templates/product-docs/02-requirements/functional/README.md`](../../../../../../templates/product-docs/02-requirements/functional/README.md)
 
 ## Người sở hữu
 

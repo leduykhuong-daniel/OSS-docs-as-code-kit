@@ -6,6 +6,8 @@ status: published
 date: "2026-06-02"
 est_pages: 5
 language: vi
+duration: 60 min
+trace_id: NFR-001
 ---
 
 # Lesson 5 — Tự động hoá & Mở rộng

@@ -6,6 +6,12 @@ status: published
 date: "2026-06-02"
 est_pages: 18
 language: vi
+duration: 120 min
+type: capstone
+capstone: 1
+builds_on: null
+produces: CAP-001
+trace_id: FR-001
 ---
 
 # Lesson 6 — Capstone: Chiến lược Documentation-as-Code cho Super-App

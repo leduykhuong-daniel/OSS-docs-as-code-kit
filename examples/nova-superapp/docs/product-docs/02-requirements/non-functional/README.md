@@ -17,7 +17,7 @@ NFR (Non-Functional Requirements — yêu cầu phi chức năng) mô tả các 
 
 ## Template tham chiếu
 
-[`../../../../../templates/product-docs/02-requirements/non-functional/README.md`](../../../../../templates/product-docs/02-requirements/non-functional/README.md)
+[`../../../../../../../templates/product-docs/02-requirements/non-functional/README.md`](../../../../../../templates/product-docs/02-requirements/non-functional/README.md)
 
 ## Người sở hữu
 

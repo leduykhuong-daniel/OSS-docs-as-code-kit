@@ -17,7 +17,7 @@ Một Test Plan định nghĩa **cách kiểm chứng các yêu cầu và Story*
 
 ## Template tham chiếu
 
-[`../../../../../templates/product-docs/04-delivery/test-plans/README.md`](../../../../../templates/product-docs/04-delivery/test-plans/README.md)
+[`../../../../../../../templates/product-docs/04-delivery/test-plans/README.md`](../../../../../../templates/product-docs/04-delivery/test-plans/README.md)
 
 ## Người sở hữu
 
