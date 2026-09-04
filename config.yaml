@@ -1,0 +1,13 @@
+component_id: OSS-docs-as-code-kit
+id: OSS-docs-as-code-kit
+name: docs-as-code-kit
+description: Bộ giáo cụ + công cụ, agent, skill để áp dụng Documentation-as-Code cho đội sản phẩm
+type: library
+org: LDK
+version: 0.1.0
+status: pushed-private
+lifecycle:
+  current_stage: alpha
+consumes:
+  packs: []
+  engines: []
