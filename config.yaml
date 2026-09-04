@@ -11,3 +11,4 @@ lifecycle:
 consumes:
   packs: []
   engines: []
+  standalone: true
